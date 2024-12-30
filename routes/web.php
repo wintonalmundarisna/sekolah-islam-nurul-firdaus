@@ -4,6 +4,7 @@ use App\Http\Controllers\FasilitasController;
 use App\Models\FieldTrip;
 use App\Models\SkPenerimaanPpdb;
 use App\Models\Guru;
+use App\Models\Pesan;
 use App\Models\KalenderAkademik;
 use App\Models\InformasiPpdb;
 use App\Models\TataTertib;
@@ -214,6 +215,18 @@ Route::get('/pengumuman', function () {
     return view('pengumuman', [
         'data' => SkPenerimaanPpdb::get()
     ]);
+});
+
+Route::post('/pesan', function (Request $request) {
+    $data = [
+        'nama'  => $request['nama'],
+        'email' => $request['email'],
+        'judul' => $request['judul'],
+        'pesan' => $request['pesan'],
+    ];
+
+    Pesan::create($data);
+    return redirect('kontak')->with('success', 'Pesan berhasil dikirimkan.');
 });
 
 Route::get('/show-pdf/{id}', function (Request $request, $id) {
