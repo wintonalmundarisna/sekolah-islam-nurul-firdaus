@@ -129,8 +129,26 @@
                 <div class="max-w-sm py-4 rounded-lg card" data-category="filed-trip">
                     <div class="bg-white rounded-md">
                         <a class="relative flex items-center justify-center cursor-default bg-cover bg-no-repeat bg-center overflow-hidden h-[150px]">
-                            <img class="w-full bg-cover bg-no-repeat bg-center rounded-t-lg overflow-hidden" src="{{ asset('storage/' . $d->dokumentasi) }}"
-                                alt="foto {{ $d->judul }}" />
+                            {{-- Cek apakah file adalah gambar atau video --}}
+                            @php
+                                $fileExtension = pathinfo($d->dokumentasi, PATHINFO_EXTENSION);
+                                $isImage = in_array($fileExtension, ['JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'jpg', 'jpeg', 'png', 'gif', 'webp']);
+                                $isVideo = in_array($fileExtension, ['MP4', 'MOV', 'AVI', 'MKV', 'WEBM', 'mp4', 'mov', 'avi', 'mkv', 'webm']);
+                            @endphp
+                            @if ($isImage)
+                                {{-- Jika file adalah gambar --}}
+                                <img class="w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-t-lg"
+                                    src="{{ asset('storage/' . $d->dokumentasi) }}"
+                                    alt="foto {{ $d->judul }}" />
+                            @elseif ($isVideo)
+                                {{-- Jika file adalah video --}}
+                                <video class="w-full rounded-t-lg" controls>
+                                    <source src="{{ asset('storage/' . $d->dokumentasi) }}" type="video/{{ $fileExtension }}">
+                                    Your browser does not support the video tag.
+                                </video>
+                            @endif
+                            {{-- <img class="w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-t-lg" src="{{ asset('storage/' . $d->dokumentasi) }}"
+                                alt="foto {{ $d->judul }}" /> --}}
                             <img class="absolute bottom-0 w-full" src="/assets/aksesoris-2.png" alt="wave">
                             <img class="absolute top-0 w-full" src="/assets/aksesoris-1.png" alt="wave">
                         </a>

@@ -13,7 +13,7 @@ class PesanPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return true;
     }
 
     /**
@@ -21,7 +21,7 @@ class PesanPolicy
      */
     public function view(User $user, Pesan $pesan): bool
     {
-        //
+        return true;
     }
 
     /**
@@ -29,7 +29,7 @@ class PesanPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return true;
     }
 
     /**
@@ -37,7 +37,7 @@ class PesanPolicy
      */
     public function update(User $user, Pesan $pesan): bool
     {
-        //
+        return true;
     }
 
     /**
@@ -45,7 +45,7 @@ class PesanPolicy
      */
     public function delete(User $user, Pesan $pesan): bool
     {
-        //
+        return true;
     }
 
     /**
@@ -53,7 +53,7 @@ class PesanPolicy
      */
     public function restore(User $user, Pesan $pesan): bool
     {
-        //
+        return true;
     }
 
     /**
@@ -61,6 +61,6 @@ class PesanPolicy
      */
     public function forceDelete(User $user, Pesan $pesan): bool
     {
-        //
+        return true;
     }
 }

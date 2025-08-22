@@ -116,7 +116,7 @@ class GuruResource extends Resource
                         TextInput::make('agama')
                             ->required()
                             ->maxLength(30),
-                        TextArea::make('alamat')
+                        TextInput::make('alamat')
                             ->required()
                             ->maxLength(65535),
                         TextInput::make('rt')

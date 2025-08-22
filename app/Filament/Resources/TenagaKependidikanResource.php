@@ -107,7 +107,7 @@ class TenagaKependidikanResource extends Resource
                             ->label('Jabatan'),
                         TextInput::make('agama')
                             ->required(),
-                        Textarea::make('alamat')
+                        TextInput::make('alamat')
                             ->required()
                             ->columnSpanFull(),
                         TextInput::make('rt')

@@ -104,7 +104,7 @@ class PesertaDidikResource extends Resource
                             // ->required(),
                         TextInput::make('agama')
                             ->required(),
-                        Textarea::make('alamat')
+                        TextInput::make('alamat')
                             ->required()
                             ->columnSpanFull(),
                         TextInput::make('rt')

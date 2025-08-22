@@ -127,10 +127,10 @@
         </ul>
       </div>
       {{-- mobile --}}
-      <a class="lg:hidden"><img src="./assets/logo_new.png" alt="Logo" width="150"></a>
+      <a class="lg:hidden"><img src="./assets/logo-new.png" alt="Logo" width="150"></a>
       {{-- desktop --}}
       <div class="hidden navbar-center lg:flex">
-        <a class="text-xl"><img src="./assets/logo_new.png" alt="Logo" width="150"></a>
+        <a class="text-xl"><img src="./assets/logo-new.png" alt="Logo" width="150"></a>
         <ul class="px-1 font-semibold menu menu-horizontal">
           <li><a href="/" class="font-outfit hover:text-colorprimaryorange text-colorprimaryblack">Beranda</a></li>
           <li>
