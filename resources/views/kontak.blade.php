@@ -186,7 +186,7 @@
                                 <p class="text-neutral font-outfit text-normal">thenurulfirdaus@gmail.com</p>
                             </div>
                             <button class="w-full text-background btn btn-md bg-secondary hover:bg-secondary">
-                                <a href="https://maps.app.goo.gl/47vDGkmN68tkfDux9" target="_blank">Maps </a>
+                                <a href="https://share.google/oqxigiRiKNUYeqbZH" target="_blank">Maps </a>
                                 <i class="text-background fa-solid fa-location-dot"></i>
                             </button>
                         </div>
