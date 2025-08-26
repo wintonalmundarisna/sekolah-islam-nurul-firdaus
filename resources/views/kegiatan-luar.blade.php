@@ -3,7 +3,11 @@
   <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<<<<<<< HEAD
         <title>Kegiatan Luar Sekolah | ISLAM NURUL FIRDAUS</title>
+=======
+        <title>Kegiatan Luar Sekolah | SD ISLAM NURUL FIRDAUS</title>
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
 
         {{-- font outfit --}}
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,12 +18,24 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 
         <!-- fontawesome -->
         <link rel="stylesheet" href="/fontawesome/css/all.min.css" />
 
         <!-- favicon -->
         <link rel="icon" type="image/svg+xml" href="/assets/fav-icon.png">
+=======
+        
+        <!-- fontawesome -->
+        <link rel="stylesheet" href="/fontawesome/css/all.min.css" />
+
+        {{-- AOS --}}
+        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+        <!-- favicon -->
+        <link rel="icon" type="image/svg+xml" href="/assets/icon.png">
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
 
         {{-- Flowbite --}}
         @vite(['resources/css/app.css','resources/js/app.js'])
@@ -33,6 +49,7 @@
     {{-- navbar --}}
 
     {{-- Kegitan luar --}}
+<<<<<<< HEAD
     <section class="mb-20">
         <div class="bg-no-repeat bg-cover bg-[url(/public/assets/bg-pattern.png)] pt-10" style="background-position: center;">
             <div class="w-full px-4 md:px-10 lg:px-20">
@@ -62,11 +79,76 @@
             </div>
             {{-- kegiatan luar --}}
         </div>
+=======
+    <section class="mt-6 !overflow-hidden lg:mt-10">
+      <div class="container">
+        <div class="flex items-center justify-center gap-2 py-4">
+          <img data-aos="fade-right"
+              data-aos-delay="30"
+              data-aos-duration="500"
+              data-aos-easing="ease-in-out"
+              data-aos-mirror="true"
+              data-aos-once="false"
+              data-aos-anchor-placement="top-center" 
+              src="/assets/illustrasi03.png" alt="illustrasi" class="w-6">
+          <h1 data-aos="fade-up"
+              data-aos-delay="30"
+              data-aos-duration="500"
+              data-aos-easing="ease-in-out"
+              data-aos-mirror="true"
+              data-aos-once="false"
+              data-aos-anchor-placement="top-center" 
+              class="text-2xl font-bold text-center lg:text-3xl text-colorprimarytosca font-outfit">Kegiatan Luar Sekolah</h1>
+          <img data-aos="fade-left"
+              data-aos-delay="30"
+              data-aos-duration="500"
+              data-aos-easing="ease-in-out"
+              data-aos-mirror="true"
+              data-aos-once="false"
+              data-aos-anchor-placement="top-center" 
+              src="/assets/illustrasi02.png" alt="illustrasi"class="w-6">
+        </div>
+        {{-- Kegitan luar --}}
+        <div class="grid grid-cols-2 gap-5 md:grid-cols-4">
+            {{-- card --}}
+            @foreach ($data as $d)  
+            <div data-aos="fade-up"
+            data-aos-delay="40"
+            data-aos-duration="500"
+            data-aos-easing="ease-in-out"
+            data-aos-mirror="true"
+            data-aos-once="false"
+            data-aos-anchor-placement="top-center"
+            class="max-w-sm py-4 rounded-lg card">
+              <div class="bg-white rounded-md">
+                <a href="#" class="relative flex items-center justify-center">
+                  <img class="w-full rounded-t-lg" src="{{ asset('storage/'. $d->foto_kegiatan) }}" alt="foto-ujian"/>
+                  <img class="absolute bottom-0 w-full" src="/assets/wave-card.png" alt="wave">
+                </a>
+              </div>
+              <h3 class="text-sm font-bold tracking-tight md:text-lg text-colorprimaryblack font-outfit ">{{ $d->nama_kegiatan }}</h3>
+              <p class="text-sm text-gray-500 font-outfit">{{ $d->tanggal_kegiatan }}</p>
+            </div>
+            {{-- card --}}
+            @endforeach
+        </div>
+        {{-- kegiatan luar --}}
+      </div>
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
     </section>
     {{-- Kegiatan luar --}}
 
     {{-- footer --}}
       @include('footer')
     {{-- footer --}}
+<<<<<<< HEAD
+=======
+
+    {{-- AOS --}}
+      <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+      <script>
+        AOS.init();
+      </script>
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
   </body>
 </html>

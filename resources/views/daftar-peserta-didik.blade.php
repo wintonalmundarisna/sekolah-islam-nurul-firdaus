@@ -4,7 +4,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<<<<<<< HEAD
     <title>Daftar Peserta Didik | ISLAM NURUL FIRDAUS</title>
+=======
+    <title>Daftar Peserta Didik | SD ISLAM NURUL FIRDAUS</title>
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
 
     {{-- font outfit --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +41,7 @@
     {{-- navbar --}}
 
     {{-- Daftar Peserta Didik --}}
+<<<<<<< HEAD
     <section class="mb-20">
         <div class="bg-no-repeat bg-cover bg-[url(/public/assets/bg-pattern.png)] pt-10" style="background-position: center;">
             <div class="w-full px-4 md:px-10 lg:px-20">
@@ -52,6 +57,26 @@
             <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
                 <table class="w-full text-sm text-left rtl:text-right table-zebra">
                     <thead class="text-base font-bold uppercase text-background font-outfit bg-secondary">
+=======
+    <section class="mt-6 !overflow-hidden lg:mt-10">
+        <div class="container">
+            <div class="z-10 flex items-center justify-center gap-2 py-4">
+                <img data-aos="fade-right" data-aos-delay="30" data-aos-duration="500" data-aos-easing="ease-in-out"
+                    data-aos-mirror="true" data-aos-once="false" data-aos-anchor-placement="top-center"
+                    src="/assets/illustrasi03.png" alt="illustrasi" class="w-6">
+                <h1 data-aos="fade-up" data-aos-delay="30" data-aos-duration="500" data-aos-easing="ease-in-out"
+                    data-aos-mirror="true" data-aos-once="false" data-aos-anchor-placement="top-center"
+                    class="text-2xl font-bold text-center lg:text-3xl text-colorprimarytosca font-outfit">Daftar Peserta
+                    Didik</h1>
+                <img data-aos="fade-left" data-aos-delay="30" data-aos-duration="500" data-aos-easing="ease-in-out"
+                    data-aos-mirror="true" data-aos-once="false" data-aos-anchor-placement="top-center"
+                    src="/assets/illustrasi02.png" alt="illustrasi"class="w-6">
+            </div>
+            {{-- daftar peserta didik --}}
+            <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+                <table class="w-full text-sm text-left rtl:text-right">
+                    <thead class="text-xs uppercase text-colorprimarytosca font-outfit bg-gray-50">
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
                         <tr>
                             <th scope="col" class="px-6 py-3">
                                 Nama
@@ -77,7 +102,11 @@
                         @foreach ($data as $d)
                             <tr class="bg-white border-b hover:bg-gray-50">
                                 <td scope="row"
+<<<<<<< HEAD
                                     class="px-6 py-4 font-medium text-neutral font-outfit whitespace-nowrap">
+=======
+                                    class="px-6 py-4 font-medium text-colorprimaryblack font-outfit whitespace-nowrap">
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
                                     {{ $d->nama }}
                                 </td>
                                 <td class="px-6 py-4">
@@ -89,7 +118,11 @@
                                             class="w-16 max-w-full max-h-full md:w-32" alt="foto-siswa">
                                     @endif
                                 </td>
+<<<<<<< HEAD
                                 <td class="px-6 py-4 font-medium text-neutral font-outfit whitespace-nowrap">
+=======
+                                <td class="px-6 py-4">
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
                                     @if ($d->jk == 'L')
                                         Laki-Laki
                                     @else
@@ -97,13 +130,21 @@
                                     @endif
 
                                 </td>
+<<<<<<< HEAD
                                 <td class="px-6 py-4 font-medium text-neutral font-outfit whitespace-nowrap">
+=======
+                                <td class="px-6 py-4">
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
                                     {{ $d['tempat-lahir'] }}
                                 </td>
                                 <td class="px-6 py-4">
                                     {{ $d->agama }}
                                 </td>
+<<<<<<< HEAD
                                 <td class="px-6 py-4 font-medium text-neutral font-outfit whitespace-nowrap">
+=======
+                                <td class="px-6 py-4">
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
                                     {{ $d['rombel-saat-ini'] }}
                                 </td>
                             </tr>
@@ -119,6 +160,15 @@
     {{-- footer --}}
     @include('footer')
     {{-- footer --}}
+<<<<<<< HEAD
+=======
+
+    {{-- AOS --}}
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+>>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
 </body>
 
 </html>
