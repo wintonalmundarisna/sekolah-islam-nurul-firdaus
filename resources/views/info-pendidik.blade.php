@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Info Pendidik | ISLAM NURUL FIRDAUS</title>
+
+        {{-- font outfit --}}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+        {{-- font titan one --}}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+
+        <!-- fontawesome -->
+        <link rel="stylesheet" href="/fontawesome/css/all.min.css" />
+
+        <!-- favicon -->
+        <link rel="icon" type="image/svg+xml" href="/assets/fav-icon.png">
+
+        {{-- Flowbite --}}
+        @vite(['resources/css/app.css','resources/js/app.js'])
+
+    @vite('resources/css/app.css')
+  </head>
+
+  <body>
+    {{-- navbar --}}
+    @include('navbar')
+    {{-- navbar --}}
+
+    {{-- info pendidik --}}
+    <section class="mb-20">
+
+        <div class="bg-no-repeat bg-cover bg-[url(/public/assets/bg-pattern.png)] pt-10" style="background-position: center;">
+            <div class="w-full px-4 md:px-10 lg:px-20">
+                <div class="flex flex-col items-center justify-center gap-3 pb-10">
+                    <h1 class="text-2xl font-bold lg:text-4xl text-primary font-outfit">ISLAM <span class="text-accent">NURUL</span> <span class="text-secondary">FIRDAUS</span></h1>
+                    <h3 class="text-xl font-semibold text-center lg:text-2xl text-secondary font-outfit">Info Guru</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full px-4 mt-10 md:px-10 lg:px-20">
+            {{-- grid --}}
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+                {{-- card --}}
+                @foreach ($data as $d)
+                    <div class="max-w-sm rounded-lg shadow-lg bg-secondary rotate-2">
+                        <div class="rounded-lg bg-background -rotate-2">
+                            <div class="overflow-hidden rounded-md">
+                                <a class="flex items-center justify-center cursor-default bg-cover bg-no-repeat bg-center overflow-hidden h-[200px]">
+                                @if (@isset($d->foto))
+                                    <img class="w-auto overflow-hidden bg-center bg-no-repeat bg-cover rounded-t-lg h-44" src="{{ asset('storage/'.$d->foto) }}" alt="info-guru"/>
+                                @else
+                                    <img src="{{ asset('assets/default-teacher.jpg') }}"
+                                    class="w-auto overflow-hidden bg-center bg-no-repeat bg-cover rounded-t-lg h-44" alt="foto-guru">
+                                @endif
+                                </a>
+                            </div>
+                            <div class="p-3">
+                                <div class="flex items-center justify-between">
+                                <div>
+                                    <h5 class="mb-0.5 text-sm font-bold tracking-tight md:text-base text-secondary font-outfit line-clamp-1">{{ $d->nama }}</h5>
+                                    <p class="text-sm font-normal tracking-tight md:text-md text-accent font-outfit">{{ $d['jenis-ptk'] }}</p>
+                                </div>
+                                <a onclick="my_modal_{{ $d->id }}.showModal()" class="px-4 py-2.5 text-md font-medium text-center text-background bg-secondary rounded-md">
+                                    <i class="cursor-pointer fa-solid fa-address-card"></i>
+                                </a>
+                                {{-- modal --}}
+                                <dialog id="my_modal_{{ $d->id }}" class="modal">
+                                    <div class="modal-box">
+                                    <form method="dialog">
+                                        <button class="absolute btn btn-sm btn-circle btn-ghost right-2 top-2">✕</button>
+                                    </form>
+                                    <h3 class="mb-2 text-lg font-bold text-center border-b-2 font-outfit text-secondary border-secondary">Detail Guru</h3>
+                                    <p class="py-1 font-bold border-b-2 font-outfit text-neutral">Nama : {{ $d->nama }}</p>
+                                    <p class="py-1 border-b-2 font-outfit text-neutral">Jabatan : {{ $d->jabatan }}</p>
+                                    <p class="py-1 border-b-2 font-outfit text-neutral">Jenis PTK : {{ $d['jenis-ptk'] }}</p>
+                                    </div>
+                                </dialog>
+                                {{-- modal --}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+                {{-- card --}}
+            </div>
+        </div>
+    </section>
+    {{-- info pendidik --}}
+
+    {{-- footer --}}
+      @include('footer')
+    {{-- footer --}}
+  </body>
+</html>
