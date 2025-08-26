@@ -55,7 +55,6 @@ Route::get('/', function () {
     return view('index');
 });
 
-<<<<<<< HEAD
 Route::get('/beranda', function () {
     return view('beranda');
 });
@@ -64,8 +63,6 @@ Route::get('/sambutan-kepsek', function () {
     return view('sambutan-kepsek');
 });
 
-=======
->>>>>>> 7f1b4c08d0899433287b123e4e6f40127643ff06
 Route::get('/visi-misi-tujuan', function () {
     return view('visi-misi-tujuan');
 });
