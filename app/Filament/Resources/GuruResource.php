@@ -71,9 +71,9 @@ class GuruResource extends Resource
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'NUPTK sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 30 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NUPTK (Jangan hapus tanda @, bila ada)'),
+                            ->label('NUPTK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         Radio::make('jk')
                             ->options([
                                 'L' => 'L',
@@ -94,12 +94,12 @@ class GuruResource extends Resource
                             ->required()
                             ->label('Tanggal Lahir'),
                         TextInput::make('nip')
-                            ->label('NIP (Jangan hapus tanda @, bila ada)')
+                            ->label('NIP (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             // ->afterStateUpdated(fn ($state, $set) => $set('nip', '@ ' . $state))
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'NIP sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 20 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
                             ->maxLength(20),
                         TextInput::make('status-kepegawaian')
@@ -139,11 +139,11 @@ class GuruResource extends Resource
                             ->maxLength(5)
                             ->label('Kode Pos'),
                         TextInput::make('telepon')
-                            ->label('Telepon (Jangan hapus tanda @, bila ada)')
+                            ->label('Telepon (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ->maxLength(20),
                         TextInput::make('hp')
                             ->required()
-                            ->label('Nomor HP (Jangan hapus tanda @, bila ada)')
+                            ->label('Nomor HP (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ->maxLength(20),
                         TextInput::make('email')
                             ->email()
@@ -201,9 +201,9 @@ class GuruResource extends Resource
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'NIP sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 100 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NIP Suami / Istri (Jangan hapus tanda @, bila ada)'),
+                            ->label('NIP Suami / Istri (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('pekerjaan-suami-istri')
                             ->required()
                             ->maxLength(30)
@@ -261,7 +261,7 @@ class GuruResource extends Resource
                             ->label('Keahlian Bahasa Isyarat'),
                         TextInput::make('npwp')
                             ->maxLength(100)
-                            ->label('NPWP'),
+                            ->label('NPWP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('nama-wajib-pajak')
                             ->maxLength(100)
                             ->label('Nama Wajib Pajak'),
@@ -271,41 +271,44 @@ class GuruResource extends Resource
                         TextInput::make('bank')
                             ->maxLength(100),
                         TextInput::make('no-rekening-bank')
-                            ->label('Nomor Rekening Bank')
+                            ->label('Nomor Rekening (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ->maxLength(100),
                         TextInput::make('rekening-atas-nama')
                             ->label('Rekening Atas Nama')
                             ->maxLength(100),
                         TextInput::make('nik')
-                            ->label('NIK (Jangan hapus tanda @, bila ada)')
+                            ->label('NIK (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             // ->afterStateUpdated(fn ($state, $set) => $set('nik', '@ ' . $state))
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'NIk sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 20 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
                             ->required()
                             ->maxLength(50),
                         TextInput::make('no-kk')
-                            ->label('No KK (Jangan hapus tanda @, bila ada)')
+                            ->label('No KK (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             // ->afterStateUpdated(fn ($state, $set) => $set('no-kk', '@ ' . $state))
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'Nomor KK sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 20 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
                             ->maxLength(50),
                         TextInput::make('karpeg')
+                            ->label('Karpeg (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ->maxLength(100),
                         TextInput::make('karis-karsu')
-                            ->label('Karis / Karsu')
+                            ->label('Karis / Karsu (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ->maxLength(100),
                         TextInput::make('lintang')
+                            ->label('Lintang (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ->maxLength(100),
                         TextInput::make('bujur')
+                            ->label('Bujur (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ->maxLength(100),
                         TextInput::make('nuks')
-                            ->label('NUKS')
+                            ->label('NUKS (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ->maxLength(100),
                     ]),
             ]);

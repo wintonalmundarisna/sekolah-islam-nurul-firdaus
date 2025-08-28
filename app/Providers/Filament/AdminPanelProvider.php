@@ -34,6 +34,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(\Filament\Pages\Auth\Login::class)
+            // ->login(\Filament\Pages\Auth\Register::class)
             ->profile()
             ->darkModeBrandLogo(asset('assets/logo-new.png'))
             ->brandLogo(asset('assets/logo.png'))
