@@ -71,7 +71,7 @@ class PesertaDidikResource extends Resource
                             ->required(),
                         TextInput::make('nipd')
                             ->required()
-                            ->label('NIPD'),
+                            ->label('NIPD (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         Radio::make('jk')
                             ->options([
                                 'L' => 'L',
@@ -86,7 +86,7 @@ class PesertaDidikResource extends Resource
                             ->label('Jenis Kelamin'),
                         TextInput::make('nisn')
                             ->required()
-                            ->label('NISN'),
+                            ->label('NISN (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('tempat-lahir')
                             ->required()
                             ->label('Tempat Lahir'),
@@ -94,25 +94,19 @@ class PesertaDidikResource extends Resource
                             ->label('Tanggal Lahir')
                             ->required(),
                         TextInput::make('nik')
-                            // ->afterStateUpdated(fn($state, $set) => $set('nik', '@ ' . $state))
-                            // ->unique()
                             ->validationMessages([
-                                // 'unique' => 'NIK sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 30 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NIK (Jangan hapus tanda @, bila ada)'),
-                            // ->required(),
+                            ->label('NIK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('agama')
                             ->required(),
                         TextInput::make('alamat')
                             ->required()
                             ->columnSpanFull(),
                         TextInput::make('rt')
-                            // ->required()
                             ->label('RT')
                             ->numeric(),
                         TextInput::make('rw')
-                            // ->required()
                             ->label('RW')
                             ->numeric(),
                         TextInput::make('dusun'),
@@ -129,9 +123,9 @@ class PesertaDidikResource extends Resource
                             ->required()
                             ->label('Alat Transportasi'),
                         TextInput::make('telepon')
-                            ->label('Telepon (Jangan hapus tanda @, bila ada)'),
+                            ->label('Telepon (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('hp')
-                            ->label('Nomor HP (Jangan hapus tanda @, bila ada)'),
+                            ->label('Nomor HP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('email')
                             ->email(),
                         TextInput::make('skhun')
@@ -154,7 +148,6 @@ class PesertaDidikResource extends Resource
                             ->schema([
                                 TextInput::make('nama-ayah')
                                     ->label('Nama Ayah'),
-                                    // ->required(),
                                 TextInput::make('tahun-lahir-ayah')
                                     ->required()
                                     ->label('Tahun Lahir'),
@@ -178,19 +171,16 @@ class PesertaDidikResource extends Resource
                                     ->label('Pekerjaan Ayah'),
                                     // ->required(),
                                 TextInput::make('penghasilan-ayah')
+                                    // ->prefix('Rp')
                                     // ->currencyMask(thousandSeparator: '.', decimalSeparator: ',', precision: 2)
-                                    // ->numeric()
-                                    // ->required()
                                     ->label('Penghasilan Ayah'),
-                                // ->prefix('Rp'),
                                 TextInput::make('nik-ayah')
-                                    // ->afterStateUpdated(fn($state, $set) => $set('nik-ayah', '@ ' . $state))
                                     // ->unique()
                                     ->validationMessages([
                                         // 'unique' => 'NIK sudah ada',
-                                        'max_digits' => 'Tidak boleh lebih dari 30 angka'
+                                        'max_digits' => 'Tidak boleh lebih dari 50 angka'
                                     ])
-                                    ->label('NIK Ayah (Jangan hapus tanda @, bila ada)')
+                                    ->label('NIK Ayah (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ]),
                         Section::make('Data Ibu')
                             ->schema([
@@ -220,19 +210,14 @@ class PesertaDidikResource extends Resource
                                     ->required()
                                     ->label('Pekerjaan Ibu'),
                                 TextInput::make('penghasilan-ibu')
+                                    // ->prefix('Rp')
                                     // ->currencyMask(thousandSeparator: '.', decimalSeparator: ',', precision: 2)
-                                    ->required()
                                     ->label('Penghasilan Ibu'),
-                                // ->numeric()
-                                // ->prefix('Rp'),
                                 TextInput::make('nik-ibu')
-                                    // ->afterStateUpdated(fn($state, $set) => $set('nik-ibu', '@ ' . $state))
-                                    // ->unique()
                                     ->validationMessages([
-                                        // 'unique' => 'NIK sudah ada',
-                                        'max_digits' => 'Tidak boleh lebih dari 30 angka'
+                                        'max_digits' => 'Tidak boleh lebih dari 50 angka'
                                     ])
-                                    ->label('NIK Ibu (Jangan hapus tanda @, bila ada)')
+                                    ->label('NIK Ibu (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ]),
                         Section::make('Data Wali')
                             ->schema([
@@ -258,18 +243,14 @@ class PesertaDidikResource extends Resource
                                 TextInput::make('pekerjaan-wali')
                                     ->label('Pekerjaan Wali'),
                                 TextInput::make('penghasilan-wali')
+                                    // ->prefix('Rp')
                                     // ->currencyMask(thousandSeparator: '.', decimalSeparator: ',', precision: 2)
                                     ->label('Penghasilan Wali'),
-                                // ->numeric()
-                                // ->prefix('Rp'),
                                 TextInput::make('nik-wali')
-                                    // ->afterStateUpdated(fn($state, $set) => $set('nik-wali', '@ ' . $state))
-                                    // ->unique()
                                     ->validationMessages([
-                                        // 'unique' => 'NIK sudah ada',
-                                        'max_digits' => 'Tidak boleh lebih dari 30 angka'
+                                        'max_digits' => 'Tidak boleh lebih dari 50 angka'
                                     ])
-                                    ->label('NIK Wali (Jangan hapus tanda @, bila ada)')
+                                    ->label('NIK Wali (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ]),
                         Select::make('rombel-saat-ini')
                             ->options([
@@ -282,8 +263,8 @@ class PesertaDidikResource extends Resource
                             ])
                             ->label('Rombel Saat Ini')
                             ->required(),
-                        TextInput::make('no-ujian-nasioanl')
-                            ->label('Nomor Ujian Nasional'),
+                        TextInput::make('no-ujian-nasional')
+                            ->label('Nomor Ujian Nasional (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('no-seri-ijazah')
                             ->label('Nomor Seri Ijazah'),
                         Radio::make('penerima-kip')
@@ -299,16 +280,16 @@ class PesertaDidikResource extends Resource
                             ->required()
                             ->label('Penerima KIP'),
                         TextInput::make('no-kip')
-                            ->label('Nomor KIP'),
+                            ->label('Nomor KIP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('nama-di-kip')
                             ->label('Nama KIP'),
                         TextInput::make('no-kks')
-                            ->label('Nomor KKS'),
+                            ->label('Nomor KKS (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('no-akta-lahir')
                             ->label('Nomor Registrasi Akta Lahir'),
                         TextInput::make('bank'),
                         TextInput::make('no-rekening-bank')
-                            ->label('Nomor Rekening Bank'),
+                            ->label('Nomor Rekening Bank (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('rekening-atas-nama')
                             ->label('Rekening Atas Nama'),
                         Radio::make('layak-pip')
@@ -347,16 +328,18 @@ class PesertaDidikResource extends Resource
                             ->label('Anak Ke Berapa')
                             ->required()
                             ->numeric(),
-                        TextInput::make('lintang'),
-                        TextInput::make('bujur'),
+                        TextInput::make('lintang')
+                        ->label('Lintang (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                        TextInput::make('bujur')
+                        ->label('Bujur (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('no-kk')
                             // ->afterStateUpdated(fn($state, $set) => $set('no-kk', '@ ' . $state))
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'Nomor KK sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 30 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('Nomor KK (Jangan hapus tanda @, bila ada)'),
+                            ->label('Nomor KK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('berat-badan')
                             ->label('Berat Badan')
                             ->required()
