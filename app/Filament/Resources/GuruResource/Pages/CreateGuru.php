@@ -18,26 +18,27 @@ class CreateGuru extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         if ($data) {
-            if ($data['nuptk']) {
-                $data['nuptk'] = "@ " . $data['nuptk'];
-            }
-            if ($data['hp']) {
-                $data['hp'] = "@ " . $data['hp'];
-            }
-            if ($data['telepon']) {
-                $data['telepon'] = "@ " . $data['telepon'];
-            }
-            if ($data['nip']) {
-                $data['nip'] = "@ " . $data['nip'];
-            }
-            if ($data['nip-suami-istri']) {
-                $data['nip-suami-istri'] = "@ " . $data['nip-suami-istri'];
-            }
-            if ($data['nik']) {
-                $data['nik'] = "@ " . $data['nik'];
-            }
-            if ($data['no-kk']) {
-                $data['no-kk'] = "@ " . $data['no-kk'];
+            $fieldsToPrefix = [
+                'nuptk',
+                'nip',
+                'telepon',
+                'hp',
+                'nip-suami-istri',
+                'npwp',
+                'nik',
+                'no-kk',
+                'no-rekening-bank',
+                'karpeg',
+                'karis-karsu',
+                'lintang',
+                'bujur',
+                'nuks',
+            ];
+        
+            foreach ($fieldsToPrefix as $field) {
+                if (!empty($data[$field]) && !str_starts_with($data[$field], '@')) {
+                    $data[$field] = '@ ' . $data[$field];
+                }
             }
         }
 

@@ -69,9 +69,9 @@ class TenagaKependidikanResource extends Resource
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'NUPTK sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 30 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NUPTK (Jangan hapus tanda @, bila ada)'),
+                            ->label('NUPTK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         Radio::make('jk')
                             ->options([
                                 'L' => 'L',
@@ -94,9 +94,9 @@ class TenagaKependidikanResource extends Resource
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'NIP sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 20 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NIP (Jangan hapus tanda @, bila ada)'),
+                            ->label('NIP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('status_kepegawaian')
                             ->required()
                             ->label('Status Kepegawaian'),
@@ -123,9 +123,9 @@ class TenagaKependidikanResource extends Resource
                         TextInput::make('kode_pos')
                             ->label('Kode POS'),
                         TextInput::make('telepon')
-                            ->label('Telepon (Jangan hapus tanda @, bila ada)'),
+                            ->label('Telepon (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('hp')
-                            ->label('Nomor Handphone (Jangan hapus tanda @, bila ada)')
+                            ->label('Nomor Handphone (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ->required(),
                         TextInput::make('email')
                             ->email()
@@ -170,9 +170,9 @@ class TenagaKependidikanResource extends Resource
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'NIP sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 100 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NIP Suami / Istri (Jangan hapus tanda @, bila ada)'),
+                            ->label('NIP Suami / Istri (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('pekerjaan_suami_istri')
                             ->label('Pekerjaan Suami / Istri')
                             ->required(),
@@ -227,38 +227,41 @@ class TenagaKependidikanResource extends Resource
                             ->required()
                             ->label('Keahlian Bahasa Isyarat'),
                         TextInput::make('npwp')
-                            ->label('NPWP'),
+                            ->label('NPWP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('nama_wajib_pajak')
                             ->label('Nama Wajib Pajak'),
                         TextInput::make('kewarganegaraan')
                             ->required(),
                         TextInput::make('bank'),
                         TextInput::make('no_rekening')
-                            ->label('Nomor Rekening'),
+                            ->label('Nomor Rekening (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('rekening_atas_nama')
                             ->label('Rekening Atas Nama'),
                         TextInput::make('nik')
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'NIK sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 30 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NIK (Jangan hapus tanda @, bila ada)')
+                            ->label('NIK (simbol @ otomatis terbuat, jangan hapus bila ada)')
                             ->required(),
                         TextInput::make('no_kk')
                             // ->unique()
                             ->validationMessages([
                                 // 'unique' => 'Nomor KK sudah ada',
-                                'max_digits' => 'Tidak boleh lebih dari 30 angka'
+                                'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('Nomor KK (Jangan hapus tanda @, bila ada)'),
-                        TextInput::make('karpeg'),
+                            ->label('Nomor KK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                        TextInput::make('karpeg')
+                            ->label('Karpeg (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('karis_karsu')
-                            ->label('Karis / Karsu'),
-                        TextInput::make('lintang'),
-                        TextInput::make('bujur'),
+                            ->label('Karis / Karsu (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                        TextInput::make('lintang')
+                            ->label('Lintang (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                        TextInput::make('bujur')
+                            ->label('Bujur (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('nuks')
-                            ->label('NUKS')
+                            ->label('NUKS (simbol @ otomatis terbuat, jangan hapus bila ada)')
                     ])
             ]);
     }

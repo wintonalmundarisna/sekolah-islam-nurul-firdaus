@@ -17,26 +17,27 @@ class CreateTenagaKependidikan extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         if ($data) {
-            if ($data['nuptk']) {
-                $data['nuptk'] = "@ " . $data['nuptk'];
-            }
-            if ($data['hp']) {
-                $data['hp'] = "@ " . $data['hp'];
-            }
-            if ($data['telepon']) {
-                $data['telepon'] = "@ " . $data['telepon'];
-            }
-            if ($data['nip']) {
-                $data['nip'] = "@ " . $data['nip'];
-            }
-            if ($data['nip_suami_istri']) {
-                $data['nip_suami_istri'] = "@ " . $data['nip_suami_istri'];
-            }
-            if ($data['nik']) {
-                $data['nik'] = "@ " . $data['nik'];
-            }
-            if ($data['no_kk']) {
-                $data['no_kk'] = "@ " . $data['no_kk'];
+            $fieldsToPrefix = [
+                'nuptk',
+                'hp',
+                'telepon',
+                'nip',
+                'nip_suami_istri',
+                'npwp',
+                'no_rekening',
+                'nik',
+                'no_kk',
+                'karpeg',
+                'karis_karsu',
+                'lintang',
+                'bujur',
+                'nuks',
+            ];
+        
+            foreach ($fieldsToPrefix as $field) {
+                if (!empty($data[$field]) && !str_starts_with($data[$field], '@')) {
+                    $data[$field] = '@ ' . $data[$field];
+                }
             }
         }
 
