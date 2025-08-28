@@ -49,7 +49,7 @@
             <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
                 {{-- card --}}
                 @foreach ($data as $d)
-                    <div class="max-w-sm rounded-lg shadow-lg bg-secondary rotate-2">
+                    <div class="w-full rounded-lg shadow-lg bg-secondary rotate-2">
                         <div class="rounded-lg bg-background -rotate-2">
                             <div class="overflow-hidden rounded-md">
                                 <a class="flex items-center justify-center cursor-default bg-cover bg-no-repeat bg-center overflow-hidden h-[200px]">
