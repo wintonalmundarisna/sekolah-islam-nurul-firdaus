@@ -51,64 +51,94 @@
             {{-- gallery --}}
             <div class="w-full px-4 mt-10 md:px-10 lg:px-20">
                 <div class="flex items-center justify-center w-full mb-10">
-                    <div class="flex w-full gap-3 overflow-y-auto no-scrollbar">
+                    <div class="flex w-full gap-3 overflow-y-auto lg:scroll-m-1">
                         <form action="/gallery" method="get">
                             <input type="hidden" name="kategori" value="field_trips">
-                            <button class="bg-secondary btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit text-background category-link active whitespace-nowrap hover:bg-secondary" data-category="filed-trip" value="field_trips">Field Trip</button>
+                            <button class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
+                            {{ $tema === 'Field Trip'
+                            ? 'bg-secondary text-background hover:bg-secondary'
+                            : 'bg-background text-neutral hover:bg-background' }}" data-category="filed-trip" value="field_trips">Field Trip</button>
                         </form>
                         <form action="/gallery" method="get">
                             <input type="hidden" name="kategori" value="rakers">
                             <button
-                                class="bg-secondary btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit text-background category-link active whitespace-nowrap hover:bg-secondary"
+                                class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
+                                {{ $tema === 'Raker'
+                                ? 'bg-secondary text-background hover:bg-secondary'
+                                : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="rakers" value="rakers">Kegiatan Raker</button>
                         </form>
                         <form action="/gallery" method="get">
                             <input type="hidden" name="kategori" value="market_days">
                             <button
-                                class="bg-secondary btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit text-background category-link active whitespace-nowrap hover:bg-secondary"
+                                class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
+                                {{ $tema === 'Market Day'
+                                ? 'bg-secondary text-background hover:bg-secondary'
+                                : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="market-day" value="market_days">Market Day</button>
                         </form>
                         <form action="/gallery" method="get">
                             <input type="hidden" name="kategori" value="mpls">
                             <button
-                                class="bg-secondary btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit text-background category-link active whitespace-nowrap hover:bg-secondary"
+                                class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
+                                {{ $tema === 'Mpls'
+                                ? 'bg-secondary text-background hover:bg-secondary'
+                                : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="mpls-peserta-didik-baru" value="mpls">MPLS Peserta Didik Baru</button>
                         </form>
                         <form action="/gallery" method="get">
                             <input type="hidden" name="kategori" value="munaqosyahs">
                             <button
-                                class="bg-secondary btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit text-background category-link active whitespace-nowrap hover:bg-secondary"
+                                class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
+                                {{ $tema === 'Munaqosyah'
+                                ? 'bg-secondary text-background hover:bg-secondary'
+                                : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="munaqosyah" value="munaqosyahs">Munaqosyah</button>
                         </form>
                         <form action="/gallery" method="get">
                             <input type="hidden" name="kategori" value="parentings">
                             <button
-                                class="bg-secondary btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit text-background category-link active whitespace-nowrap hover:bg-secondary"
+                                class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
+                                {{ $tema === 'Parenting'
+                                ? 'bg-secondary text-background hover:bg-secondary'
+                                : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="parenting" value="parentings">Parenting</button>
                         </form>
                         <form action="/gallery" method="get">
                             <input type="hidden" name="kategori" value="perkajum_persaris">
                             <button
-                                class="bg-secondary btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit text-background category-link active whitespace-nowrap hover:bg-secondary"
+                                class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
+                                {{ $tema === 'Perkajum Persari'
+                                ? 'bg-secondary text-background hover:bg-secondary'
+                                : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="perkajum-dan-persari" value="perkajum_persaris">Perkajum Dan
                                 Persari</button>
                         </form>
                         <form action="/gallery" method="get">
                             <input type="hidden" name="kategori" value="pesantren_kilats">
                             <button
-                                class="bg-secondary btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit text-background category-link active whitespace-nowrap hover:bg-secondary"
+                                class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
+                                {{ $tema === 'Pesantren Kilat'
+                                ? 'bg-secondary text-background hover:bg-secondary'
+                                : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="pesantren-kilat" value="pesantren_kilats">Pesantren Kilat</button>
                         </form>
                         <form action="/gallery" method="get">
                             <input type="hidden" name="kategori" value="kurbans">
                             <button
-                                class="bg-secondary btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit text-background category-link active whitespace-nowrap hover:bg-secondary"
+                                class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
+                                {{ $tema === 'Kurban'
+                                ? 'bg-secondary text-background hover:bg-secondary'
+                                : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="qurban" value="kurbans">Qurban</button>
                         </form>
                         <form action="/gallery" method="get">
                             <input type="hidden" name="kategori" value="workshops">
                             <button
-                                class="bg-secondary btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit text-background category-link active whitespace-nowrap hover:bg-secondary"
+                                class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
+                                {{ $tema === 'Workshop'
+                                ? 'bg-secondary text-background hover:bg-secondary'
+                                : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="upgrading-dan-workshop-guru" value="workshops">Upgrading Dan Workshop
                                 Guru</button>
                         </form>

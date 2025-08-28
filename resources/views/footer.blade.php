@@ -18,7 +18,7 @@
                 <div class="flex flex-col gap-1">
                     <i class="text-lg fa-solid fa-map-location-dot text-primary"></i><a class="cursor-default font-outfit">Komplek Puri Idaman, Jl. Bintara Jaya Raya No. 354 Rt 005/Rw 003, Kel. Bintara Jaya, Kec. Bekasi Barat 17136. Telp : 021-8694 2175</a>
                     <a class="cursor-default font-outfit"><i class="text-lg fa-brands fa-whatsapp text-secondary"></i> 0896-3741-1029</a>
-                    <a class="cursor-default font-outfit"><i class="text-lg fa-regular fa-envelope text-accent"></i> thenurulfirdaus@gmail.com.com</a>
+                    <a class="cursor-default font-outfit"><i class="text-lg fa-regular fa-envelope text-accent"></i> thenurulfirdaus@gmail.com</a>
                 </div>
             </div>
             <div>
