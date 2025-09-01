@@ -46,48 +46,48 @@
         <div class="w-full px-4 mt-10 md:px-10 lg:px-20">
             {{-- grid --}}
             <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {{-- card --}}
-            @foreach ($data as $d)
-                <div class="max-w-sm rounded-lg shadow-lg bg-accent rotate-2">
-                    <div class="rounded-lg bg-background -rotate-2">
-                        <div class="overflow-hidden rounded-md">
-                            <a class="flex items-center justify-center cursor-default bg-cover bg-no-repeat bg-center overflow-hidden h-[200px]">
-                            @if (@isset($d->foto))
-                                <img class="w-auto overflow-hidden bg-center bg-no-repeat bg-cover rounded-t-lg h-44" src="{{ asset('storage/'.$d->foto) }}" alt="info-pendidik"/>
-                            @else
-                                <img src="{{ asset('assets/default-teacher.jpg') }}"
-                                class="w-auto overflow-hidden bg-center bg-no-repeat bg-cover rounded-t-lg h-44" alt="foto-pendidik">
-                            @endif
-                            </a>
-                        </div>
-                        <div class="p-3">
-                            <div class="flex items-center justify-between">
-                            <div>
-                                <h5 class="mb-0.5 text-sm font-bold tracking-tight md:text-base text-accent font-outfit line-clamp-1">{{ $d->nama }}</h5>
-                                <p class="text-sm font-normal tracking-tight md:text-md text-secondary font-outfit">{{ $d->jenis_ptk }}</p>
-                            </div>
-                            <a onclick="my_modal_{{ $d->id }}.showModal()" class="px-4 py-2.5 text-md font-medium text-center text-background bg-accent rounded-md">
-                                <i class="cursor-pointer fa-solid fa-address-card"></i>
-                            </a>
-                            {{-- modal --}}
-                            <dialog id="my_modal_{{ $d->id }}" class="modal">
-                                <div class="modal-box">
-                                <form method="dialog">
-                                    <button class="absolute btn btn-sm btn-circle btn-ghost right-2 top-2">✕</button>
-                                </form>
-                                <h3 class="mb-2 text-lg font-bold text-center border-b-2 font-outfit text-accent border-accent">Detail Pendidik</h3>
-                                <p class="py-1 font-bold border-b-2 font-outfit text-neutral">Nama : {{ $d->nama }}</p>
-                                <p class="py-1 border-b-2 font-outfit text-neutral">Jabatan : {{ $d->jabatan }}</p>
-                                <p class="py-1 border-b-2 font-outfit text-neutral">Jenis PTK : {{ $d['jenis_ptk'] }}</p>
+                {{-- card --}}
+                @foreach ($data as $d)
+                    <div class="w-full rounded-lg shadow-lg bg-accent rotate-2">
+                        <div class="rounded-lg bg-background -rotate-2">
+                                <div class="overflow-hidden rounded-md">
+                                    <a class="flex items-center justify-center cursor-default bg-cover bg-no-repeat bg-center overflow-hidden h-[200px]">
+                                    @if (@isset($d->foto))
+                                        <img class="w-auto overflow-hidden bg-center bg-no-repeat bg-cover rounded-t-lg h-44" src="{{ asset('storage/'.$d->foto) }}" alt="info-pendidik"/>
+                                    @else
+                                        <img src="{{ asset('assets/default-teacher.jpg') }}"
+                                        class="w-auto overflow-hidden bg-center bg-no-repeat bg-cover rounded-t-lg h-44" alt="foto-pendidik">
+                                    @endif
+                                    </a>
                                 </div>
-                            </dialog>
-                            {{-- modal --}}
-                            </div>
+                                <div class="p-3">
+                                    <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="mb-0.5 text-sm font-bold tracking-tight md:text-base text-accent font-outfit line-clamp-1">{{ $d->nama }}</h5>
+                                        <p class="text-sm font-normal tracking-tight md:text-md text-secondary font-outfit">{{ $d->jenis_ptk }}</p>
+                                    </div>
+                                    <a onclick="my_modal_{{ $d->id }}.showModal()" class="px-4 py-2.5 text-md font-medium text-center text-background bg-accent rounded-md">
+                                        <i class="cursor-pointer fa-solid fa-address-card"></i>
+                                    </a>
+                                    {{-- modal --}}
+                                    <dialog id="my_modal_{{ $d->id }}" class="modal">
+                                        <div class="modal-box">
+                                        <form method="dialog">
+                                            <button class="absolute btn btn-sm btn-circle btn-ghost right-2 top-2">✕</button>
+                                        </form>
+                                        <h3 class="mb-2 text-lg font-bold text-center border-b-2 font-outfit text-accent border-accent">Detail Pendidik</h3>
+                                        <p class="py-1 font-bold border-b-2 font-outfit text-neutral">Nama : {{ $d->nama }}</p>
+                                        <p class="py-1 border-b-2 font-outfit text-neutral">Jabatan : {{ $d->jabatan }}</p>
+                                        <p class="py-1 border-b-2 font-outfit text-neutral">Jenis PTK : {{ $d['jenis_ptk'] }}</p>
+                                        </div>
+                                    </dialog>
+                                    {{-- modal --}}
+                                    </div>
+                                </div>
                         </div>
                     </div>
-                </div>
                 @endforeach
-            {{-- card --}}
+                {{-- card --}}
             </div>
             {{-- grid --}}
         </div>
