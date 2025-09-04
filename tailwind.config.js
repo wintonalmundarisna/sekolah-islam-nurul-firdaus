@@ -18,6 +18,7 @@ module.exports = {
                 accent: "#F7A440", // Orange → CTA (call-to-action)
                 neutral: "#2C2C2C", // Warna teks utama
                 background: "#F5F5F5", // Background netral
+                threet: "#3396D3", // Background ketiga
             },
         },
     },
