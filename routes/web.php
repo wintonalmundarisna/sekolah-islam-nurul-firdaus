@@ -55,28 +55,31 @@ Route::get('/', function () {
     return view('index');
 });
 
-Route::get('/beranda', function () {
-    return view('beranda');
+Route::get('/yayasan/beranda/beranda', function () {
+    return view('yayasan.beranda.beranda');
 });
 
-Route::get('/sambutan-kepsek', function () {
-    return view('sambutan-kepsek');
+Route::get('/yayasan/sambutanKepsek/sambutan-kepsek', function () {
+    return view('yayasan.sambutanKepsek.sambutan-kepsek');
 });
 
-Route::get('/visi-misi-tujuan', function () {
-    return view('visi-misi-tujuan');
+Route::get('/yayasan/profile/visi-misi-tujuan', function () {
+    return view('yayasan.profile.visi-misi-tujuan');
 });
 
-Route::get('/data-sekolah', [FasilitasController::class, 'data']);
+Route::get('/yayasan/profile/data-sekolah', [FasilitasController::class, 'data']);
+// Route::get('/yayasan/profile/data-sekolah', function () {
+//     return view('yayasan.profile.data-sekolah', [FasilitasController::class, 'data']);
+// });
 
-Route::get('/info-pendidik', function () {
-    return view('info-pendidik', [
+Route::get('/yayasan/profile/info-pendidik', function () {
+    return view('yayasan.profile.info-pendidik', [
         'data' => Guru::get()
     ]);
 });
 
-Route::get('/info-tenaga-pendidik', function () {
-    return view('info-tenaga-pendidik', [
+Route::get('/yayasan/profile/info-tenaga-pendidik', function () {
+    return view('yayasan.profile.info-tenaga-pendidik', [
         'data' => TenagaKependidikan::get()
     ]);
 });
@@ -87,86 +90,86 @@ Route::get('/komite-sekolah', function () {
     ]);
 });
 
-Route::get('/kegiatan-tahunan', function () {
-    return view('kegiatan-tahunan', [
+Route::get('/yayasan/programsekolah/kegiatan-tahunan', function () {
+    return view('yayasan.programsekolah.kegiatan-tahunan', [
         'data' => KegiatanTahunan::get()
     ]);
 });
 
-Route::get('/kegiatan-unggulan', function () {
-    return view('kegiatan-unggulan', [
+Route::get('/yayasan/programsekolah/kegiatan-unggulan', function () {
+    return view('yayasan.programsekolah.kegiatan-unggulan', [
         'data' => ProgramUnggulan::get()
     ]);
 });
 
-Route::get('/program-semester', function () {
-    return view('program-semester', [
+Route::get('/yayasan/programsekolah/program-semester', function () {
+    return view('yayasan.programsekolah.program-semester', [
         'data' => ProgramSemester::get()
     ]);
 });
 
-Route::get('/ekskul', function () {
-    return view('ekskul', [
+Route::get('/yayasan/programsekolah/ekskul', function () {
+    return view('yayasan.programsekolah.ekskul', [
         'data' => Ekstrakurikuler::get()
     ]);
 });
 
-Route::get('/fasilitas-sekolah',  [FasilitasController::class, 'index']);
+Route::get('/yayasan/informasi/fasilitas-sekolah',  [FasilitasController::class, 'index']);
 
-Route::get('/kegiatan-terdekat', function () {
-    return view('kegiatan-terdekat', [
+Route::get('/yayasan/informasi/kegiatan-terdekat', function () {
+    return view('yayasan.informasi.kegiatan-terdekat', [
         'data' => KegiatanTerdekat::get()
     ]);
 });
 
-Route::get('/kegiatan-luar', function () {
-    return view('kegiatan-luar', [
+Route::get('/yayasan/informasi/kegiatan-luar', function () {
+    return view('yayasan.informasi.kegiatan-luar', [
         'data' => KegiatanLuar::get()
     ]);
 });
 
-Route::get('/alumni', function () {
-    return view('alumni', [
+Route::get('/yayasan/informasi/alumni', function () {
+    return view('yayasan.informasi.alumni', [
         'data' => Alumni::get()
     ]);
 });
 
-Route::get('/kurikulum-kelas-1', function () {
-    return view('kurikulum-kelas-1', [
+Route::get('/yayasan/kurikulum/kurikulum-kelas-1', function () {
+    return view('yayasan.kurikulum.kurikulum-kelas-1', [
         'data' => KurikulumKelasSatu::get()
     ]);
 });
 
-Route::get('/kurikulum-kelas-2', function () {
-    return view('kurikulum-kelas-2', [
+Route::get('/yayasan/kurikulum/kurikulum-kelas-2', function () {
+    return view('yayasan.kurikulum.kurikulum-kelas-2', [
         'data' => KurikulumKelasDua::get()
     ]);
 });
 
-Route::get('/kurikulum-kelas-3', function () {
-    return view('kurikulum-kelas-3', [
+Route::get('/yayasan/kurikulum/kurikulum-kelas-3', function () {
+    return view('yayasan.kurikulum.kurikulum-kelas-3', [
         'data' => KurikulumKelasTiga::get()
     ]);
 });
 
-Route::get('/kurikulum-kelas-4', function () {
-    return view('kurikulum-kelas-4', [
+Route::get('/yayasan/kurikulum/kurikulum-kelas-4', function () {
+    return view('yayasan.kurikulum.kurikulum-kelas-4', [
         'data' => KurikulumKelasEmpat::get()
     ]);
 });
-Route::get('/kurikulum-kelas-5', function () {
-    return view('kurikulum-kelas-5', [
+Route::get('/yayasan/kurikulum/kurikulum-kelas-5', function () {
+    return view('yayasan.kurikulum.kurikulum-kelas-5', [
         'data' => KurikulumKelasLima::get()
     ]);
 });
 
-Route::get('/kurikulum-kelas-6', function () {
-    return view('kurikulum-kelas-6', [
+Route::get('/yayasan/kurikulum/kurikulum-kelas-6', function () {
+    return view('yayasan.kurikulum.kurikulum-kelas-6', [
         'data' => KurikulumKelasEnam::get()
     ]);
 });
 
-Route::get('/kalender-akademik', function () {
+Route::get('/yayasan/kurikulum/kalender-akademik', function () {
     $data = KalenderAkademik::where('is_active', 1)->first();
     // dd($data);
     $filename = $data->kalender;
@@ -178,54 +181,81 @@ Route::get('/kalender-akademik', function () {
     ]);
 });
 
-Route::get('/tata-tertib-peserta-didik', function () {
-    $data = TataTertib::get()->first();
-    $filename = $data->dokumen;
-    $path = storage_path('app/public/' . $filename);
+// Route::get('/yayasan/kesiswaan/tata-tertib-peserta-didik', function () {
+//     $data = TataTertib::get()->first();
+//     $filename = $data->dokumen;
+//     $path = storage_path('app/public/' . $filename);
 
-    return Response::make(file_get_contents($path), 200, [
+//     return Response::make(file_get_contents($path), 200, [
+//         'Content-Type' => 'application/pdf',
+//         'Content-Disposition' => 'inline; filename="' . basename($path) . '"'
+//     ]);
+// });
+
+Route::get('/yayasan/kesiswaan/tata-tertib-peserta-didik', function () {
+    $data = TataTertib::first();
+
+    if (!$data || !$data->dokumen) {
+        return abort(404, 'Dokumen tidak ditemukan di database.');
+    }
+
+    $path = storage_path('app/public/' . $data->dokumen);
+
+    if (!file_exists($path)) {
+        return abort(404, 'File fisik tidak ditemukan di storage.');
+    }
+
+    return response()->file($path, [
         'Content-Type' => 'application/pdf',
         'Content-Disposition' => 'inline; filename="' . basename($path) . '"'
     ]);
 });
 
-Route::get('/program-kesiswaan', function () {
-    return view('program-kesiswaan');
+
+Route::get('/yayasan/kesiswaan/program-kesiswaan', function () {
+    return view('yayasan.kesiswaan.program-kesiswaan');
 });
 
-Route::get('/inpresik', function () {
-    return view('inpresik');
+Route::get('/yayasan/kesiswaan/inpresik', function () {
+    return view('yayasan.kesiswaan.inpresik');
 });
 
-Route::get('/gallery', [FieldTripController::class, 'index']);
+Route::get('/yayasan/gallery/gallery', [FieldTripController::class, 'index']);
 
-Route::get('/kontak', function () {
-    return view('kontak');
+Route::get('/yayasan/kontak/kontak', function () {
+    return view('yayasan.kontak.kontak');
 });
 
-Route::get('/informasi', function () {
-    return view('informasi', [
+// PPDB
+Route::get('/yayasan/ppdb/informasi', function () {
+    return view('yayasan.ppdb.informasi', [
         'data' => InformasiPpdb::get()
     ]);
 });
 
-Route::get('/form-online', function () {
-    return view('form-online');
+Route::get('/yayasan/ppdb/form-online', function () {
+    return view('yayasan.ppdb.form-online');
 });
 
-Route::get('/daftar-peserta-didik', function () {
-    return view('daftar-peserta-didik', [
-        'data' => PesertaDidik::get()
-    ]);
-});
 
-Route::get('/pengumuman', function () {
-    return view('pengumuman', [
+Route::get('/yayasan/ppdb/pengumuman', function () {
+    return view('yayasan.ppdb.pengumuman', [
         'data' => SkPenerimaanPpdb::get()
     ]);
 });
 
-Route::post('/pesan', function (Request $request) {
+Route::get('/yayasan/ppdb/ppdb-online', function () {
+    return view('yayasan.ppdb.ppdb-online');
+});
+// PPDB
+
+Route::get('/yayasan/kesiswaan/daftar-peserta-didik', function () {
+    return view('yayasan.kesiswaan.daftar-peserta-didik', [
+        'data' => PesertaDidik::get()
+    ]);
+});
+
+Route::post('/yayasan/kontak/pesan', function (Request $request) {
     $data = [
         'nama'  => $request['nama'],
         'email' => $request['email'],
@@ -234,7 +264,7 @@ Route::post('/pesan', function (Request $request) {
     ];
 
     Pesan::create($data);
-    return redirect('kontak')->with('success', 'Pesan berhasil dikirimkan.');
+    return redirect('/yayasan/kontak/kontak')->with('success', 'Pesan berhasil dikirimkan.');
 });
 
 Route::get('/show-pdf/{id}', function (Request $request, $id) {

@@ -25,7 +25,7 @@ class FasilitasController extends Controller
         } else {
             $data = Fasilitas::get();
         }
-        return view('fasilitas-sekolah', [
+        return view('yayasan.informasi.fasilitas-sekolah', [
             'data' => $data,
             'kategori' => $kategori,
         ]);
@@ -48,14 +48,14 @@ class FasilitasController extends Controller
         $totalRuangUks = $ruangUks ? $ruangUks->jumlah : 0;
         $ruangKamarMandi = Fasilitas::where('nama_fasilitas', 'Ruang Kamar Mandi')->first();
         $totalRuangKamarMandi = $ruangKamarMandi ? $ruangKamarMandi->jumlah : 0;
-        
+
         $totalRuangan = $totalRuangBelajar + $totalRuangPerpus + $totalRuangGuru + $totalRuangKepalaSekolah + $totalRuangUks + $totalRuangKamarMandi;
 
         $jmlGuru = Guru::count();
         $jmlTendik = TenagaKependidikan::count();
         $staff = $jmlGuru + $jmlTendik;
 
-        return view('data-sekolah', [
+        return view('yayasan.profile.data-sekolah', [
             'staff' => $staff,
             'siswa_laki' => $laki,
             'siswa_perempuan' => $perempuan,

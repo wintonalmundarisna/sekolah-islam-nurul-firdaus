@@ -36,7 +36,7 @@
             </a>
         </div>
         <div class="navbar-end">
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLScBWtq6WvsSDI1-h_zRex5o4nKOiKnJ1LkRt0Him1qvmc4qsg/viewform?usp=sf_link" target="_blank" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Daftar Sekarang</a>
+            <a href="/yayasan/ppdb/ppdb-online" target="_blank" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Daftar Sekarang</a>
         </div>
         </div>
     {{-- navbar --}}
@@ -55,7 +55,7 @@
                             <h1 class="text-4xl font-bold text-secondary font-outfit">FIRDAUS</h1>
                         </div>
                     </div>
-                    <p class="mt-5 text-base text-neutral font-outfit">Situs ini merupakan laman resmi untuk Sekolah Islam Nurul Firdaus untuk menampilkan informasi tentang sekolah kami.</p>
+                    <p class="mt-5 text-base text-neutral font-outfit">Mencetak generasi Islam terbaik yang berkarakter luhur, berilmu, dan siap menghadapi tantangan dunia.</p>
                 </div>
                 <div class="hidden w-1/2 md:block">
                     <img src="/assets/main-image-hero.png" alt="sekolah islam nurul firdaus" class="shadow-lg">
@@ -68,16 +68,16 @@
                     <img src="/assets/illustrasi.png" alt="illustrasi">
                 </div>
                 <div class="w-full lg:w-3/4">
-                    <h2 class="mb-6 text-xl font-semibold text-center md:text-left md:text-2xl text-neutral font-outfit">Jenjang Pendidikan Di Sekolah <span class="text-primary">Islam</span> <span class="text-accent">Nurul</span> <span class="text-secondary">Firdaus</span></h2>
-                    <div class="grid gap-4 grid-col-2 md:grid-cols-3">
+                    <h2 class="mb-6 text-xl font-semibold text-center md:text-left md:text-2xl text-secondary font-outfit">Pendidikan Berbasis Karakter Jenjang  TK, SD, dan SMP.</h2>
+                    <div class="grid gap-4 grid-col-2 md:grid-cols-3 lg:grid-cols-4">
                         {{-- card 1 --}}
                         <div class="relative w-full h-48 overflow-hidden text-center cursor-pointer md:h-72 rounded-2xl group">
                             <img src="/assets/Bg_Card_Jenjang_Jalur.png" alt="illustrasi" class="object-cover w-full h-full">
-                            <div class="absolute inset-0 bg-gradient-to-t from-primary to-primary/40">
-                                <div class="flex flex-col h-full text-center text-white px-8 !items-center !justify-center">
-                                    <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-colorprimarywhite font-outfit">Yayasan</h5>
-                                    <p class="text-center text-md lg:text-lg text-colorprimarywhite font-outfit">Informasi tentang Yayasan</p>
-                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-colorprimarywhite text-colorprimaryblack">Lihat Sekarang</a>
+                            <div class="absolute inset-0 bg-gradient-to-t from-accent to-accent/40">
+                                <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
+                                    <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">Yayasan</h5>
+                                    <p class="text-center text-md lg:text-lg text-background font-outfit">Informasi tentang Yayasan</p>
+                                    <a href="/yayasan/beranda/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Lihat Sekarang</a>
                                 </div>
                             </div>
                         </div>
@@ -85,11 +85,11 @@
                         {{-- card 2 --}}
                         <div class="relative w-full h-48 overflow-hidden text-center cursor-pointer md:h-72 rounded-2xl group">
                             <img src="/assets/Bg_Card_Jenjang_Jalur.png" alt="illustrasi" class="object-cover w-full h-full">
-                            <div class="absolute inset-0 bg-gradient-to-t from-accent to-accent/40">
-                                <div class="flex flex-col h-full text-center text-white px-8 !items-center !justify-center">
-                                    <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-colorprimarywhite font-outfit">TK</h5>
-                                    <p class="text-center text-md lg:text-lg text-colorprimarywhite font-outfit">Informasi tentang TK</p>
-                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-colorprimarywhite text-colorprimaryblack">Lihat Sekarang</a>
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary to-primary/40">
+                                <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
+                                    <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">TK</h5>
+                                    <p class="text-center text-md lg:text-lg text-background font-outfit">Informasi tentang TK</p>
+                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Lihat Sekarang</a>
                                 </div>
                             </div>
                         </div>
@@ -98,10 +98,22 @@
                         <div class="relative w-full h-48 overflow-hidden text-center cursor-pointer md:h-72 rounded-2xl group">
                             <img src="/assets/Bg_Card_Jenjang_Jalur.png" alt="illustrasi" class="object-cover w-full h-full">
                             <div class="absolute inset-0 bg-gradient-to-t from-secondary to-secondary/40">
-                                <div class="flex flex-col h-full text-center text-white px-8 !items-center !justify-center">
-                                    <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-colorprimarywhite font-outfit">SD</h5>
-                                    <p class="text-center text-md lg:text-lg text-colorprimarywhite font-outfit">Informasi tentang SD</p>
-                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-colorprimarywhite text-colorprimaryblack">Lihat Sekarang</a>
+                                <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
+                                    <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">SD</h5>
+                                    <p class="text-center text-md lg:text-lg text-background font-outfit">Informasi tentang SD</p>
+                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Lihat Sekarang</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- card 4 --}}
+                        <div class="relative w-full h-48 overflow-hidden text-center cursor-pointer md:h-72 rounded-2xl group">
+                            <img src="/assets/Bg_Card_Jenjang_Jalur.png" alt="illustrasi" class="object-cover w-full h-full">
+                            <div class="absolute inset-0 bg-gradient-to-t from-threet to-threet/40">
+                                <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
+                                    <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">SMP</h5>
+                                    <p class="text-center text-md lg:text-lg text-background font-outfit">Informasi tentang SMP</p>
+                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Lihat Sekarang</a>
                                 </div>
                             </div>
                         </div>
@@ -113,7 +125,7 @@
     {{-- content --}}
 
     {{-- footer --}}
-      @include('footer')
+      @include('footer.footer')
     {{-- footer --}}
   </body>
 </html>
