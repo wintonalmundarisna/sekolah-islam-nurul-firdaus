@@ -19,9 +19,14 @@ class EditPesertaDidik extends EditRecord
                 'nik',
                 'telepon',
                 'hp',
+                'skhun',
+                'no-kps',
                 'nik-ayah',
+                'hp-ayah',
                 'nik-ibu',
+                'hp-ibu',
                 'nik-wali',
+                'hp-wali',
                 'no-ujian-nasional',
                 'no-kip',
                 'no-kks',
@@ -50,3 +55,6 @@ class EditPesertaDidik extends EditRecord
         return $this->getResource()::getUrl('index');
     }
 }
+
+
+// done

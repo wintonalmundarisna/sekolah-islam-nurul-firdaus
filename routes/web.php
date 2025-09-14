@@ -22,6 +22,7 @@ use App\Models\KegiatanLuar;
 use App\Models\KegiatanTerdekat;
 use App\Models\Alumni;
 use App\Models\PesertaDidik;
+use App\Models\PenerimaanPpdb;
 use App\Models\KegiatanTahunan;
 use App\Models\ProgramUnggulan;
 use App\Models\ProgramSemester;
@@ -30,13 +31,13 @@ use Barryvdh\DomPDF\Facade\PDF;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\FieldTripController;
+use App\Http\Controllers\PenerimaanPpdbController;
 use App\Models\Ekstrakurikuler;
 // use App\Models\KomiteSekolah;
-// use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Response;
-
 // use PDF;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 
 /*
 |--------------------------------------------------------------------------
@@ -233,10 +234,7 @@ Route::get('/yayasan/ppdb/informasi', function () {
     ]);
 });
 
-Route::get('/yayasan/ppdb/form-online', function () {
-    return view('yayasan.ppdb.form-online');
-});
-
+Route::resource('/yayasan/ppdb/form-online', PenerimaanPpdbController::class);
 
 Route::get('/yayasan/ppdb/pengumuman', function () {
     return view('yayasan.ppdb.pengumuman', [
@@ -277,3 +275,71 @@ Route::get('/show-pdf/{id}', function (Request $request, $id) {
         'Content-Disposition' => 'inline; filename="' . basename($path) . '"'
     ]);
 });
+
+// filament preview
+// foto peserta
+// Route::get('/preview/foto/{path}', function ($path) {
+//     $decodedPath = urldecode($path); // penting kalau ada spasi atau karakter khusus
+
+//     if (!Storage::disk('local')->exists($decodedPath)) {
+//         abort(404);
+//     }
+
+//     return response()->file(storage_path('app/' . $decodedPath));
+// })->where('path', '.*')->name('preview.foto');
+
+// akte
+// Route::get('/preview/akte/{filename}', function ($filename) {
+//     $path = 'private/akte-peserta-didik/' . $filename;
+
+//     if (!Storage::disk('local')->exists($path)) {
+//         abort(404);
+//     }
+
+//     return response()->file(storage_path('app/' . $path));
+// })->name('preview.akte');
+
+// kk
+// Route::get('/preview/kk/{filename}', function ($filename) {
+//     $path = 'private/kk-peserta-didik/' . $filename;
+
+//     if (!Storage::disk('local')->exists($path)) {
+//         abort(404);
+//     }
+
+//     return response()->file(storage_path('app/' . $path));
+// })->name('preview.kk');
+
+// ktp
+// Route::get('/preview/ktp/{filename}', function ($filename) {
+//     $path = 'private/ortu-peserta-didik/' . $filename;
+
+//     if (!Storage::disk('local')->exists($path)) {
+//         abort(404);
+//     }
+
+//     return response()->file(storage_path('app/' . $path));
+// })->name('preview.ktp');
+
+Route::get('/preview/{jenis}/{filename}', function ($jenis, $filename) {
+    $folderMap = [
+        'foto' => 'private/foto-peserta-didik',
+        'ktp'  => 'private/ortu-peserta-didik',
+        'akte' => 'private/akte-peserta-didik',
+        'kk'   => 'private/kk-peserta-didik',
+    ];
+
+    if (!array_key_exists($jenis, $folderMap)) {
+        abort(404, 'Jenis file tidak dikenali');
+    }
+
+    $path = storage_path('app/' . $folderMap[$jenis] . '/' . $filename);
+    $fallback = public_path('assets/default-teacher.jpg');
+
+    return file_exists($path) && is_readable($path)
+        ? response()->file($path)
+        : response()->file($fallback);
+})->name('preview.gambar');
+
+
+// done

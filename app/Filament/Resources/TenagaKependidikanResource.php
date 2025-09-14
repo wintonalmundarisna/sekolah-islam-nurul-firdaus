@@ -71,7 +71,7 @@ class TenagaKependidikanResource extends Resource
                                 // 'unique' => 'NUPTK sudah ada',
                                 'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NUPTK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('NUPTK'),
                         Radio::make('jk')
                             ->options([
                                 'L' => 'L',
@@ -96,7 +96,7 @@ class TenagaKependidikanResource extends Resource
                                 // 'unique' => 'NIP sudah ada',
                                 'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NIP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('NIP'),
                         TextInput::make('status_kepegawaian')
                             ->required()
                             ->label('Status Kepegawaian'),
@@ -123,9 +123,9 @@ class TenagaKependidikanResource extends Resource
                         TextInput::make('kode_pos')
                             ->label('Kode POS'),
                         TextInput::make('telepon')
-                            ->label('Telepon (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Telepon'),
                         TextInput::make('hp')
-                            ->label('Nomor Handphone (simbol @ otomatis terbuat, jangan hapus bila ada)')
+                            ->label('Nomor Handphone')
                             ->required(),
                         TextInput::make('email')
                             ->email()
@@ -172,7 +172,7 @@ class TenagaKependidikanResource extends Resource
                                 // 'unique' => 'NIP sudah ada',
                                 'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NIP Suami / Istri (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('NIP Suami / Istri'),
                         TextInput::make('pekerjaan_suami_istri')
                             ->label('Pekerjaan Suami / Istri')
                             ->required(),
@@ -227,14 +227,15 @@ class TenagaKependidikanResource extends Resource
                             ->required()
                             ->label('Keahlian Bahasa Isyarat'),
                         TextInput::make('npwp')
-                            ->label('NPWP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('NPWP'),
                         TextInput::make('nama_wajib_pajak')
                             ->label('Nama Wajib Pajak'),
                         TextInput::make('kewarganegaraan')
                             ->required(),
-                        TextInput::make('bank'),
+                        TextInput::make('bank')
+                            ->label('Nama Bank'),
                         TextInput::make('no_rekening')
-                            ->label('Nomor Rekening (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Nomor Rekening'),
                         TextInput::make('rekening_atas_nama')
                             ->label('Rekening Atas Nama'),
                         TextInput::make('nik')
@@ -243,7 +244,7 @@ class TenagaKependidikanResource extends Resource
                                 // 'unique' => 'NIK sudah ada',
                                 'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NIK (simbol @ otomatis terbuat, jangan hapus bila ada)')
+                            ->label('NIK')
                             ->required(),
                         TextInput::make('no_kk')
                             // ->unique()
@@ -251,17 +252,17 @@ class TenagaKependidikanResource extends Resource
                                 // 'unique' => 'Nomor KK sudah ada',
                                 'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('Nomor KK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Nomor KK'),
                         TextInput::make('karpeg')
-                            ->label('Karpeg (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Karpeg'),
                         TextInput::make('karis_karsu')
-                            ->label('Karis / Karsu (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Karis / Karsu'),
                         TextInput::make('lintang')
-                            ->label('Lintang (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Lintang'),
                         TextInput::make('bujur')
-                            ->label('Bujur (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Bujur'),
                         TextInput::make('nuks')
-                            ->label('NUKS (simbol @ otomatis terbuat, jangan hapus bila ada)')
+                            ->label('NUKS')
                     ])
             ]);
     }
@@ -389,3 +390,5 @@ class TenagaKependidikanResource extends Resource
         ];
     }
 }
+
+// done

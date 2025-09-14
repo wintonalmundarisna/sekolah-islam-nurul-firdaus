@@ -19,9 +19,14 @@ class CreatePesertaDidik extends CreateRecord
                 'nik',
                 'telepon',
                 'hp',
+                'skhun',
+                'no-kps',
                 'nik-ayah',
+                'hp-ayah',
                 'nik-ibu',
+                'hp-ibu',
                 'nik-wali',
+                'hp-wali',
                 'no-ujian-nasional',
                 'no-kip',
                 'no-kks',
@@ -59,3 +64,5 @@ class CreatePesertaDidik extends CreateRecord
         return $this->getResource()::getUrl('index');
     }
 }
+
+// done

@@ -24,6 +24,7 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Filament\Enums\ThemeMode;
 use Hasnayeen\Themes\Http\Middleware\SetTheme;
+use App\Filament\Widgets\ExcelCacheCleanerWidget;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -51,6 +52,7 @@ class AdminPanelProvider extends PanelProvider
                 // Widgets\FasilitasChart::class,
                 // Widgets\FilamentInfoWidget::class,
                 \App\Filament\Widgets\CustomAccountWidget::class,
+                ExcelCacheCleanerWidget::class,
                 Widgets\StatsOverviewWidget::class
             ])
             ->plugin(
@@ -82,3 +84,6 @@ class AdminPanelProvider extends PanelProvider
             ]);
     }
 }
+
+
+// done

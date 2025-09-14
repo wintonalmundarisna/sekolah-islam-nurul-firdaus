@@ -25,8 +25,8 @@ class StatsOverview extends BaseWidget
         $guruP = Guru::where('jk', 'P')->count();
 
         $jmlSiswa = PesertaDidik::count();
-        $siswaLaki = PesertaDidik::where('jk', 'L')->count();
-        $siswaP = PesertaDidik::where('jk', 'P')->count();
+        $siswaLaki = PesertaDidik::where('jk', 'Laki-laki')->count();
+        $siswaP = PesertaDidik::where('jk', 'Perempuan')->count();
 
         return [
             Stat::make('Jumlah Tenaga Pendidik', $jmlTendik)
@@ -47,3 +47,6 @@ class StatsOverview extends BaseWidget
         ];
     }
 }
+
+// done
+

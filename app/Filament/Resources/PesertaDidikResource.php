@@ -10,9 +10,9 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Filament\Forms\Components\Section;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Radio;
@@ -31,6 +31,10 @@ use Filament\Tables\Actions\BulkAction;
 use ZipStream\ZipStream;
 use ZipStream\Option\Archive as ZipStreamOptions;
 use Filament\Notifications\Notification;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Schema;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use Illuminate\Support\Facades\File;
 
 class PesertaDidikResource extends Resource
 {
@@ -50,10 +54,33 @@ class PesertaDidikResource extends Resource
             ->schema([
                 Section::make()
                     ->schema([
+                        // FileUpload::make('foto')
+                        //     ->label('Foto Peserta Didik')
+                        //     ->image()
+                        //     ->disk('public')
+                        //     ->directory('peserta-didik')
+                        //     ->columnSpanFull()
+                        //     ->imageEditorAspectRatios([
+                        //         null, // ada button bebas crop
+                        //         '16:9',
+                        //         '4:3',
+                        //         '1:1',
+                        //     ])
+                        //     ->imageEditor()
+                        //     ->getUploadedFileNameForStorageUsing(
+                        //         fn(TemporaryUploadedFile $file, $component): string => 
+                        //             substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                        //             . '-foto-'                             // jenis file
+                        //             . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
+                        //             . '.' . $file->getClientOriginalExtension() // ekstensi
+                        //     )
+                        //     ->enableDownload()
+                        //     ->imageEditorMode(2),
                         FileUpload::make('foto')
+                            ->label('Foto Peserta Didik')
                             ->image()
-                            ->disk('public')
-                            ->directory('peserta-didik')
+                            ->disk('local')
+                            ->directory('private/foto-peserta-didik')
                             ->columnSpanFull()
                             ->imageEditorAspectRatios([
                                 null, // ada button bebas crop
@@ -63,45 +90,75 @@ class PesertaDidikResource extends Resource
                             ])
                             ->imageEditor()
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
+                            ->visibility('private')
+                            ->getUploadedFileUsing(function ($file) {
+                                $path = 'private/foto-peserta-didik/' . basename($file);
+                        
+                                if (!Storage::disk('local')->exists($path)) {
+                                    return null;
+                                }
+                        
+                                return [
+                                    'name' => basename($file),
+                                    'size' => Storage::disk('local')->size($path),
+                                    'url' => route('preview.gambar', ['jenis' => 'foto', 'filename' => basename($file)])
+                                ];
+                            })
+                            ->enableDownload()
                             ->imageEditorMode(2),
                         TextInput::make('nama')
-                            ->required(),
-                        TextInput::make('nipd')
                             ->required()
-                            ->label('NIPD (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->validationMessages([
+                                'required' => 'Wajib diisi!',
+                            ]),
+                        TextInput::make('nipd')
+                            ->label('NIPD'),
+                            // ->label('NIPD (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         Radio::make('jk')
                             ->options([
-                                'L' => 'L',
-                                'P' => 'P',
+                                'Laki-laki' => 'Laki-laki',
+                                'Perempuan' => 'Perempuan',
                             ])
+                            ->required()
                             ->validationMessages([
                                 'required' => 'Pilih salah satu !'
                             ])
                             ->inline()
                             ->inlineLabel(false)
-                            ->required()
                             ->label('Jenis Kelamin'),
-                        TextInput::make('nisn')
-                            ->required()
-                            ->label('NISN (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                        TextInput::make('nisn')                            
+                            ->label('NISN'),
+                            // ->label('NISN (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('tempat-lahir')
                             ->required()
+                            ->validationMessages([
+                                'required' => 'Wajib diisi!',
+                            ])
                             ->label('Tempat Lahir'),
                         DatePicker::make('tanggal-lahir')
                             ->label('Tanggal Lahir')
-                            ->required(),
+                            ->required()
+                            ->validationMessages([
+                                'required' => 'Wajib diisi!',
+                            ]),
                         TextInput::make('nik')
                             ->validationMessages([
                                 'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('NIK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
-                        TextInput::make('agama')
-                            ->required(),
+                            ->label('NIK'),
+                            // ->label('NIK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                        TextInput::make('agama'),
                         TextInput::make('alamat')
                             ->required()
+                            ->validationMessages([
+                                'required' => 'Wajib diisi!',
+                            ])
                             ->columnSpanFull(),
                         TextInput::make('rt')
                             ->label('RT')
@@ -110,22 +167,24 @@ class PesertaDidikResource extends Resource
                             ->label('RW')
                             ->numeric(),
                         TextInput::make('dusun'),
-                        TextInput::make('kelurahan')
-                            ->required(),
-                        TextInput::make('kecamatan')
-                            ->required(),
+                        TextInput::make('kelurahan'),
+                        TextInput::make('kecamatan'),
                         TextInput::make('kode-pos')
                             ->label('Kode Pos'),
                         TextInput::make('jenis-tinggal')
                             ->required()
+                            ->validationMessages([
+                                'required' => 'Wajib diisi!',
+                            ])
                             ->label('Jenis Tinggal'),
-                        TextInput::make('alat-transportasi')
-                            ->required()
+                        TextInput::make('alat-transportasi')            
                             ->label('Alat Transportasi'),
                         TextInput::make('telepon')
-                            ->label('Telepon (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Telepon'),
+                            // ->label('Telepon (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('hp')
-                            ->label('Nomor HP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Nomor HP'),
+                            // ->label('Nomor HP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('email')
                             ->email(),
                         TextInput::make('skhun')
@@ -139,24 +198,26 @@ class PesertaDidikResource extends Resource
                                 'required' => 'Pilih salah satu !'
                             ])
                             ->inline()
-                            ->inlineLabel(false)
-                            ->required()
+                            ->inlineLabel(false)    
                             ->label('Penerima KPS'),
                         TextInput::make('no-kps')
                             ->label('No KPS'),
+                            // ->label('No KPS (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         Section::make('Data Ayah')
                             ->schema([
                                 TextInput::make('nama-ayah')
                                     ->label('Nama Ayah'),
                                 TextInput::make('tahun-lahir-ayah')
-                                    ->required()
-                                    ->label('Tahun Lahir'),
+                                    ->label('Tahun Lahir Ayah'),
+                                TextInput::make('hp-ayah')
+                                    ->label('No HP Ayah'),
+                                    // ->label('No HP Ayah (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                                 Select::make('jenjang-pendidikan-ayah')
                                     ->options([
                                         'Tidak Sekolah' => 'Tidak Sekolah',
-                                        'SD' => 'SD',
-                                        'SMP' => 'SMP',
-                                        'SMA / Sederajat' => 'SMA / Sederajat',
+                                        'SD/Sederajat' => 'SD/Sederajat',
+                                        'SMP/Sederajat' => 'SMP/Sederajat',
+                                        'SMA/Sederajat' => 'SMA/Sederajat',
                                         'D1' => 'D1',
                                         'D2' => 'D2',
                                         'D3' => 'D3',
@@ -166,11 +227,18 @@ class PesertaDidikResource extends Resource
                                         'S3' => 'S3',
                                     ])
                                     ->label('Jenjang Pendidikan Ayah'),
-                                    // ->required(),
                                 TextInput::make('pekerjaan-ayah')
                                     ->label('Pekerjaan Ayah'),
-                                    // ->required(),
-                                TextInput::make('penghasilan-ayah')
+                                Select::make('penghasilan-ayah')
+                                    ->options([
+                                        'Kurang dari Rp. 500.000' => 'Kurang dari Rp. 500.000',
+                                        'Rp. 500.000 - Rp. 999.999' => 'Rp. 500.000 - Rp. 999.999',
+                                        'Rp. 1.000.000 - Rp. 1.999.999' => 'Rp. 1.000.000 - Rp. 1.999.999',
+                                        'Rp. 2.000.000 - Rp. 4.999.999' => 'Rp. 2.000.000 - Rp. 4.999.999',
+                                        'Rp. 5.000.000 - Rp. 9.999.999' => 'Rp. 5.000.000 - Rp. 9.999.999',
+                                        'Rp. 10.000.000 - Rp. 19.999.999' => 'Rp. 10.000.000 - Rp. 19.999.999',
+                                        'Diatas Rp. 20.000.000' => 'Diatas Rp. 20.000.000',
+                                    ])
                                     // ->prefix('Rp')
                                     // ->currencyMask(thousandSeparator: '.', decimalSeparator: ',', precision: 2)
                                     ->label('Penghasilan Ayah'),
@@ -180,22 +248,65 @@ class PesertaDidikResource extends Resource
                                         // 'unique' => 'NIK sudah ada',
                                         'max_digits' => 'Tidak boleh lebih dari 50 angka'
                                     ])
-                                    ->label('NIK Ayah (simbol @ otomatis terbuat, jangan hapus bila ada)')
+                                    ->label('NIK Ayah'),
+                                    // ->label('NIK Ayah (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                                FileUpload::make('foto-ktp-ayah')
+                                    ->label('Foto KTP Ayah')
+                                    ->image()
+                                    ->disk('local')
+                                    ->directory('private/ortu-peserta-didik')
+                                    ->columnSpanFull()
+                                    ->imageEditorAspectRatios([
+                                        null, // ada button bebas crop
+                                        '16:9',
+                                        '4:3',
+                                        '1:1',
+                                    ])
+                                    ->imageEditor()
+                                    ->getUploadedFileNameForStorageUsing(
+                                        fn(TemporaryUploadedFile $file, $component): string => 
+                                            substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                            . '-ktp-ayah-'                             // jenis file
+                                            . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
+                                            . '.' . $file->getClientOriginalExtension() // ekstensi
+                                    )                                    
+                                    ->visibility('private')
+                                    ->getUploadedFileUsing(function ($file) {
+                                        $path = 'private/ortu-peserta-didik/' . basename($file);
+                                
+                                        if (!Storage::disk('local')->exists($path)) {
+                                            return null;
+                                        }
+                                
+                                        return [
+                                            'name' => basename($file),
+                                            'size' => Storage::disk('local')->size($path),
+                                            // 'url'  => route('preview.gambar', ['filename' => basename($file)]),
+                                            'url' => route('preview.gambar', ['jenis' => 'ktp', 'filename' => basename($file)])
+                                        ];
+                                    })
+                                    ->enableDownload()
+                                    ->imageEditorMode(2),
                             ]),
                         Section::make('Data Ibu')
                             ->schema([
                                 TextInput::make('nama-ibu')
                                     ->required()
+                                    ->validationMessages([
+                                        'required' => 'Wajib diisi!',
+                                    ])
                                     ->label('Nama Ibu'),
                                 TextInput::make('tahun-lahir-ibu')
-                                    ->label('Tahun Lahir Ibu')
-                                    ->required(),
+                                    ->label('Tahun Lahir Ibu'),
+                                TextInput::make('hp-ibu')
+                                    ->label('No HP Ibu'),
+                                    // ->label('No HP Ibu (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                                 Select::make('jenjang-pendidikan-ibu')
                                     ->options([
                                         'Tidak Sekolah' => 'Tidak Sekolah',
-                                        'SD' => 'SD',
-                                        'SMP' => 'SMP',
-                                        'SMA / Sederajat' => 'SMA / Sederajat',
+                                        'SD/Sederajat' => 'SD/Sederajat',
+                                        'SMP/Sederajat' => 'SMP/Sederajat',
+                                        'SMA/Sederajat' => 'SMA/Sederajat',
                                         'D1' => 'D1',
                                         'D2' => 'D2',
                                         'D3' => 'D3',
@@ -205,11 +316,22 @@ class PesertaDidikResource extends Resource
                                         'S3' => 'S3',
                                     ])
                                     ->label('Jenjang Pendidikan Ibu'),
-                                    // ->required(),
                                 TextInput::make('pekerjaan-ibu')
                                     ->required()
+                                    ->validationMessages([
+                                        'required' => 'Wajib diisi!',
+                                    ])
                                     ->label('Pekerjaan Ibu'),
-                                TextInput::make('penghasilan-ibu')
+                                Select::make('penghasilan-ibu')
+                                    ->options([
+                                        'Kurang dari Rp. 500.000' => 'Kurang dari Rp. 500.000',
+                                        'Rp. 500.000 - Rp. 999.999' => 'Rp. 500.000 - Rp. 999.999',
+                                        'Rp. 1.000.000 - Rp. 1.999.999' => 'Rp. 1.000.000 - Rp. 1.999.999',
+                                        'Rp. 2.000.000 - Rp. 4.999.999' => 'Rp. 2.000.000 - Rp. 4.999.999',
+                                        'Rp. 5.000.000 - Rp. 9.999.999' => 'Rp. 5.000.000 - Rp. 9.999.999',
+                                        'Rp. 10.000.000 - Rp. 19.999.999' => 'Rp. 10.000.000 - Rp. 19.999.999',
+                                        'Diatas Rp. 20.000.000' => 'Diatas Rp. 20.000.000',
+                                    ])
                                     // ->prefix('Rp')
                                     // ->currencyMask(thousandSeparator: '.', decimalSeparator: ',', precision: 2)
                                     ->label('Penghasilan Ibu'),
@@ -217,7 +339,45 @@ class PesertaDidikResource extends Resource
                                     ->validationMessages([
                                         'max_digits' => 'Tidak boleh lebih dari 50 angka'
                                     ])
-                                    ->label('NIK Ibu (simbol @ otomatis terbuat, jangan hapus bila ada)')
+                                    ->label('NIK Ibu'),
+                                    // ->label('NIK Ibu (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                                FileUpload::make('foto-ktp-ibu')
+                                    ->label('Foto KTP Ibu')
+                                    ->image()
+                                    ->disk('local')
+                                    ->directory('private/ortu-peserta-didik')
+                                    ->columnSpanFull()
+                                    ->imageEditorAspectRatios([
+                                        null, // ada button bebas crop
+                                        '16:9',
+                                        '4:3',
+                                        '1:1',
+                                    ])
+                                    ->imageEditor()
+                                    ->getUploadedFileNameForStorageUsing(
+                                        fn(TemporaryUploadedFile $file, $component): string => 
+                                            substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                            . '-ktp-ibu-'                             // jenis file
+                                            . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
+                                            . '.' . $file->getClientOriginalExtension() // ekstensi
+                                    )                                    
+                                    ->visibility('private')
+                                    ->getUploadedFileUsing(function ($file) {
+                                        $path = 'private/ortu-peserta-didik/' . basename($file);
+                                
+                                        if (!Storage::disk('local')->exists($path)) {
+                                            return null;
+                                        }
+                                
+                                        return [
+                                            'name' => basename($file),
+                                            'size' => Storage::disk('local')->size($path),
+                                            // 'url'  => route('preview.gambar', ['filename' => basename($file)]),
+                                            'url' => route('preview.gambar', ['jenis' => 'ktp', 'filename' => basename($file)])
+                                        ];
+                                    })
+                                    ->enableDownload()
+                                    ->imageEditorMode(2),
                             ]),
                         Section::make('Data Wali')
                             ->schema([
@@ -225,12 +385,15 @@ class PesertaDidikResource extends Resource
                                     ->label('Nama Wali'),
                                 TextInput::make('tahun-lahir-wali')
                                     ->label('Tahun Lahir Wali'),
+                                TextInput::make('hp-wali')
+                                    ->label('No HP Wali'),
+                                    // ->label('No HP Wali (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                                 Select::make('jenjang-pendidikan-wali')
                                     ->options([
                                         'Tidak Sekolah' => 'Tidak Sekolah',
-                                        'SD' => 'SD',
-                                        'SMP' => 'SMP',
-                                        'SMA / Sederajat' => 'SMA / Sederajat',
+                                        'SD/Sederajat' => 'SD/Sederajat',
+                                        'SMP/Sederajat' => 'SMP/Sederajat',
+                                        'SMA/Sederajat' => 'SMA/Sederajat',
                                         'D1' => 'D1',
                                         'D2' => 'D2',
                                         'D3' => 'D3',
@@ -242,7 +405,16 @@ class PesertaDidikResource extends Resource
                                     ->label('Jenjang Pendidikan Wali'),
                                 TextInput::make('pekerjaan-wali')
                                     ->label('Pekerjaan Wali'),
-                                TextInput::make('penghasilan-wali')
+                                Select::make('penghasilan-wali')
+                                    ->options([
+                                        'Kurang dari Rp. 500.000' => 'Kurang dari Rp. 500.000',
+                                        'Rp. 500.000 - Rp. 999.999' => 'Rp. 500.000 - Rp. 999.999',
+                                        'Rp. 1.000.000 - Rp. 1.999.999' => 'Rp. 1.000.000 - Rp. 1.999.999',
+                                        'Rp. 2.000.000 - Rp. 4.999.999' => 'Rp. 2.000.000 - Rp. 4.999.999',
+                                        'Rp. 5.000.000 - Rp. 9.999.999' => 'Rp. 5.000.000 - Rp. 9.999.999',
+                                        'Rp. 10.000.000 - Rp. 19.999.999' => 'Rp. 10.000.000 - Rp. 19.999.999',
+                                        'Diatas Rp. 20.000.000' => 'Diatas Rp. 20.000.000',
+                                    ])
                                     // ->prefix('Rp')
                                     // ->currencyMask(thousandSeparator: '.', decimalSeparator: ',', precision: 2)
                                     ->label('Penghasilan Wali'),
@@ -250,7 +422,45 @@ class PesertaDidikResource extends Resource
                                     ->validationMessages([
                                         'max_digits' => 'Tidak boleh lebih dari 50 angka'
                                     ])
-                                    ->label('NIK Wali (simbol @ otomatis terbuat, jangan hapus bila ada)')
+                                    ->label('NIK Wali'),
+                                    // ->label('NIK Wali (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                                FileUpload::make('foto-ktp-wali')
+                                    ->label('Foto KTP Wali')
+                                    ->image()
+                                    ->disk('local')
+                                    ->directory('private/ortu-peserta-didik')
+                                    ->columnSpanFull()
+                                    ->imageEditorAspectRatios([
+                                        null, // ada button bebas crop
+                                        '16:9',
+                                        '4:3',
+                                        '1:1',
+                                    ])
+                                    ->imageEditor()
+                                    ->getUploadedFileNameForStorageUsing(
+                                        fn(TemporaryUploadedFile $file, $component): string => 
+                                            substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                            . '-ktp-wali-'                             // jenis file
+                                            . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
+                                            . '.' . $file->getClientOriginalExtension() // ekstensi
+                                    )                                    
+                                    ->visibility('private')
+                                    ->getUploadedFileUsing(function ($file) {
+                                        $path = 'private/ortu-peserta-didik/' . basename($file);
+                                
+                                        if (!Storage::disk('local')->exists($path)) {
+                                            return null;
+                                        }
+                                
+                                        return [
+                                            'name' => basename($file),
+                                            'size' => Storage::disk('local')->size($path),
+                                            // 'url'  => route('preview.ktp', ['filename' => basename($file)]),
+                                            'url' => route('preview.gambar', ['jenis' => 'ktp', 'filename' => basename($file)])
+                                        ];
+                                    })
+                                    ->enableDownload()
+                                    ->imageEditorMode(2),
                             ]),
                         Select::make('rombel-saat-ini')
                             ->options([
@@ -261,10 +471,10 @@ class PesertaDidikResource extends Resource
                                 'Kelas 5' => 'Kelas 5',
                                 'Kelas 6' => 'Kelas 6',
                             ])
-                            ->label('Rombel Saat Ini')
-                            ->required(),
+                            ->label('Rombel Saat Ini'),
                         TextInput::make('no-ujian-nasional')
-                            ->label('Nomor Ujian Nasional (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Nomor Ujian Nasional'),
+                            // ->label('Nomor Ujian Nasional (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('no-seri-ijazah')
                             ->label('Nomor Seri Ijazah'),
                         Radio::make('penerima-kip')
@@ -277,19 +487,59 @@ class PesertaDidikResource extends Resource
                             ])
                             ->inline()
                             ->inlineLabel(false)
-                            ->required()
                             ->label('Penerima KIP'),
                         TextInput::make('no-kip')
-                            ->label('Nomor KIP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Nomor KIP'),
+                            // ->label('Nomor KIP (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('nama-di-kip')
                             ->label('Nama KIP'),
                         TextInput::make('no-kks')
-                            ->label('Nomor KKS (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Nomor KKS'),
+                            // ->label('Nomor KKS (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('no-akta-lahir')
-                            ->label('Nomor Registrasi Akta Lahir'),
-                        TextInput::make('bank'),
+                            ->label('Nomor Registrasi Akte Lahir'),
+                        FileUpload::make('foto-akte')
+                            ->label('Foto Akte Lahir')
+                            ->image()
+                            ->disk('local')
+                            ->directory('private/akte-peserta-didik')
+                            ->columnSpanFull()
+                            ->imageEditorAspectRatios([
+                                null, // ada button bebas crop
+                                '16:9',
+                                '4:3',
+                                '1:1',
+                            ])
+                            ->imageEditor()
+                            ->getUploadedFileNameForStorageUsing(
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-akte-'                             // jenis file
+                                    . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
+                            )                                    
+                            ->visibility('private')
+                            ->getUploadedFileUsing(function ($file) {
+                                $path = 'private/akte-peserta-didik/' . basename($file);
+                        
+                                if (!Storage::disk('local')->exists($path)) {
+                                    return null;
+                                }
+                        
+                                return [
+                                    'name' => basename($file),
+                                    'size' => Storage::disk('local')->size($path),
+                                    // 'url'  => route('preview.akte', ['filename' => basename($file)]),
+                                    'url' => route('preview.gambar', ['jenis' => 'akte', 'filename' => basename($file)])
+                                ];
+                            })
+                            ->enableDownload()
+                            ->imageEditorMode(2),
+                        TextInput::make('bank')
+                            ->label('Nama Bank'),
                         TextInput::make('no-rekening-bank')
-                            ->label('Nomor Rekening Bank (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Nomor Rekening Bank'),
+                            // ->label('Nomor Rekening Bank (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('rekening-atas-nama')
                             ->label('Rekening Atas Nama'),
                         Radio::make('layak-pip')
@@ -302,8 +552,7 @@ class PesertaDidikResource extends Resource
                             ])
                             ->inline()
                             ->inlineLabel(false)
-                            ->required()
-                            ->label('Layak PIP (Usulan dari sekolah)'),
+                            ->label('Layak PIP Usulan dari sekolah'),
                         Select::make('alasan-layak-pip')
                             ->options([
                                 'Pemegang PKH/KPS/KKS' => 'Pemegang PKH/KPS/KKS',
@@ -320,33 +569,74 @@ class PesertaDidikResource extends Resource
                             ])
                             ->inline()
                             ->inlineLabel(false)
-                            ->required()
                             ->label('Kebutuhan Khusus'),
                         TextInput::make('sekolah-asal')
                             ->label('Sekolah Asal'),
                         TextInput::make('anak-ke-berapa')
                             ->label('Anak Ke Berapa')
-                            ->required()
                             ->numeric(),
                         TextInput::make('lintang')
-                        ->label('Lintang (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                          ->label('Lintang'),
+                        //   ->label('Lintang (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('bujur')
-                        ->label('Bujur (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Bujur'),
+                            // ->label('Bujur (simbol @ otomatis terbuat, jangan hapus bila ada)'),
                         TextInput::make('no-kk')
-                            // ->afterStateUpdated(fn($state, $set) => $set('no-kk', '@ ' . $state))
-                            // ->unique()
                             ->validationMessages([
-                                // 'unique' => 'Nomor KK sudah ada',
                                 'max_digits' => 'Tidak boleh lebih dari 50 angka'
                             ])
-                            ->label('Nomor KK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                            ->label('Nomor KK'),
+                            // ->label('Nomor KK (simbol @ otomatis terbuat, jangan hapus bila ada)'),
+                        FileUpload::make('foto-kk')
+                            ->label('Foto KK')
+                            ->image()
+                            ->disk('local')
+                            ->directory('private/kk-peserta-didik')
+                            ->columnSpanFull()
+                            ->imageEditorAspectRatios([
+                                null, // ada button bebas crop
+                                '16:9',
+                                '4:3',
+                                '1:1',
+                            ])
+                            ->imageEditor()
+                            ->getUploadedFileNameForStorageUsing(
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-kk-'                             // jenis file
+                                    . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
+                            )                                    
+                            ->visibility('private')
+                            ->getUploadedFileUsing(function ($file) {
+                                $path = 'private/kk-peserta-didik/' . basename($file);
+                        
+                                if (!Storage::disk('local')->exists($path)) {
+                                    return null;
+                                }
+                        
+                                return [
+                                    'name' => basename($file),
+                                    'size' => Storage::disk('local')->size($path),
+                                    // 'url'  => route('preview.kk', ['filename' => basename($file)]),
+                                    'url' => route('preview.gambar', ['jenis' => 'kk', 'filename' => basename($file)])
+                                ];
+                            })
+                            ->enableDownload()
+                            ->imageEditorMode(2),
                         TextInput::make('berat-badan')
                             ->label('Berat Badan')
                             ->required()
+                            ->validationMessages([
+                                'required' => 'Wajib diisi!',
+                            ])
                             ->numeric(),
                         TextInput::make('tinggi-badan')
                             ->label('Tinggi Badan')
                             ->required()
+                            ->validationMessages([
+                                'required' => 'Wajib diisi!',
+                            ])
                             ->numeric(),
                         TextInput::make('lingkar-kepala')
                             ->label('Lingkar Kepala')
@@ -355,7 +645,7 @@ class PesertaDidikResource extends Resource
                             ->label('Jumlah Saudara Kandung')
                             ->numeric(),
                         TextInput::make('jarak-ke-sekolah')
-                            ->label('Jarak Dari Rumah Ke Sekolah (KM)')
+                            ->label('Jarak Rumah Ke Sekolah KM')
                             ->numeric(),
                     ]),
             ]);
@@ -367,7 +657,8 @@ class PesertaDidikResource extends Resource
             ->columns([
                 ImageColumn::make('foto')
                     // ->circular(),
-                    ->defaultImageUrl(asset('assets/default-teacher.jpg')),
+                    ->getStateUsing(fn ($record) => $record->getPreviewUrl('foto', 'foto')),
+                    // ->defaultImageUrl(asset('assets/default-teacher.jpg')), // udah dipasang di model
                 TextColumn::make('nama')
                     ->sortable()
                     ->searchable(),
@@ -405,68 +696,82 @@ class PesertaDidikResource extends Resource
                                 ->fromModel(PesertaDidik::class)
                                 ->except(['id', 'created_at', 'updated_at']),
                         ]),
-                    BulkAction::make('exportImages')
-                        ->label('Export Gambar')
-                        ->icon('heroicon-o-photo') // Menambahkan ikon 
-                        ->requiresConfirmation()
-                        ->action(function ($records, $action) {
-                            $zip = new \ZipArchive();
-                            $zipFileName = tempnam(sys_get_temp_dir(), 'images') . '.zip';
-                            $missingFiles = [];
-                            if ($zip->open($zipFileName, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) === TRUE) {
-                                foreach ($records as $record) {
-                                    if (!empty($record->foto)) { // Memeriksa apakah kolom foto tidak null atau kosong 
-                                        $imagePath = storage_path('app/public/' . $record->foto);
-                                        if (file_exists($imagePath)) {
-                                            $zip->addFile($imagePath, basename($imagePath));
-                                        } else { // Tangani kasus di mana file tidak ditemukan 
-                                            $notification = Notification::make()
-                                                ->title('File tidak ditemukan')
-                                                ->body('File tidak ditemukan: ')
-                                                ->danger();
-                                            $action->failureNotification($notification);
-                                            return;
-                                            // throw new \Exception('File tidak ditemukan: ' . $record->foto);
+                        // bersihkan cache
+                        // ->after(function () {
+                        //     $files = File::allFiles(storage_path('framework/cache/data'));
+                    
+                        //     foreach ($files as $file) {
+                        //         if ($file->getMTime() < now()->subMinutes(5)->timestamp) {
+                        //             File::delete($file);
+                        //         }
+                        //     }
+                        // }),
+                    
+                BulkAction::make('exportImages')
+                    ->label('Export Gambar')
+                    ->icon('heroicon-o-photo')
+                    ->requiresConfirmation()
+                    ->action(function ($records, $action) {
+                        $zip = new \ZipArchive();
+                        $zipFileName = tempnam(sys_get_temp_dir(), 'images') . '.zip';
+
+                        if ($zip->open($zipFileName, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) === TRUE) {
+                            foreach ($records as $record) {
+                                $fields = [
+                                    // 'foto'          => 'public',
+                                    'foto'          => 'local',
+                                    'foto-akte'     => 'local',
+                                    'foto-kk'       => 'local',
+                                    'foto-ktp-ayah' => 'local',
+                                    'foto-ktp-ibu'  => 'local',
+                                    'foto-ktp-wali'  => 'local',
+                                ];
+
+                                foreach ($fields as $field => $disk) {
+                                    if (!empty($record->{$field})) {
+                                        $relativePath = $record->{$field};
+
+                                        $imagePath = ($disk === 'public')
+                                            ? storage_path('app/public/' . $relativePath)
+                                            : storage_path('app/' . $relativePath);
+
+                                        if (file_exists($imagePath) && is_readable($imagePath)) {
+                                            // Ganti slash '/' dengan underscore '_' untuk nama file di ZIP
+                                            // $fileNameInZip = str_replace('/', '_', $relativePath);
+                                            $fileNameInZip = str_replace('/', '_', $relativePath);
+
+                                            if (!$zip->addFile($imagePath, $fileNameInZip)) {
+                                                error_log("Gagal menambahkan file $imagePath ke ZIP");
+                                            }
+                                        } else {
+                                            error_log("File tidak ditemukan atau tidak bisa dibaca: $imagePath");
                                         }
                                     }
                                 }
-                                $zip->close();
-                                // Periksa apakah file ZIP ada sebelum mengirimkannya 
-                                if (file_exists($zipFileName)) {
-                                    // Mengirim file ZIP ke browser untuk diunduh 
-                                    return response()->download($zipFileName)->deleteFileAfterSend(true);
-                                } else {
-                                    // Tangani kasus di mana file ZIP tidak ada
-                                    $notification = Notification::make()
-                                        ->title('File ZIP tidak ditemukan')
-                                        ->body('File ZIP tidak ditemukan: ')
-                                        ->danger();
-                                    $action->failureNotification($notification);
-                                    return;
+                            }
 
-                                    // throw new \Exception('File ZIP tidak ditemukan.');
-                                }
+                            $zip->close();
+
+                            if (file_exists($zipFileName)) {
+                                return response()->download($zipFileName)->deleteFileAfterSend(true);
                             } else {
-                                // Tangani kasus di mana file ZIP tidak bisa dibuka 
-                                $notification = Notification::make()
-                                    ->title('Tidak dapat menemukan file ZIP')
-                                    ->body('Tidak dapat menemukan file ZIP')
-                                    ->danger();
-                                $action->failureNotification($notification);
-                                return;
-
-                                // throw new \Exception('Tidak dapat membuka file ZIP.');
+                                $action->failureNotification(
+                                    Notification::make()
+                                        ->title('File ZIP tidak ditemukan')
+                                        ->body('File ZIP gagal dibuat.')
+                                        ->danger()
+                                );
                             }
-                            // Tampilkan pesan jika ada file yang tidak ditemukan 
-                            if (!empty($missingFiles)) {
-                                $missingFilesList = implode(', ', $missingFiles);
-                                $notification = Notification::make()
-                                    ->title('File ZIP tidak ditemukan')
-                                    ->body('File ZIP tidak ditemukan: ')
-                                    ->danger();
-                                $action->failureNotification($notification);
-                            }
-                        }),
+                        } else {
+                            $action->failureNotification(
+                                Notification::make()
+                                    ->title('ZIP gagal dibuka')
+                                    ->body('Tidak bisa membuka file ZIP.')
+                                    ->danger()
+                            );
+                        }
+                        
+                    }),
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
@@ -488,3 +793,5 @@ class PesertaDidikResource extends Resource
         ];
     }
 }
+
+// done
