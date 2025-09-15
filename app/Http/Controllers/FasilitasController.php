@@ -25,7 +25,7 @@ class FasilitasController extends Controller
         } else {
             $data = Fasilitas::get();
         }
-        return view('yayasan.informasi.fasilitas-sekolah', [
+        return view('sd.informasi.fasilitas-sekolah', [
             'data' => $data,
             'kategori' => $kategori,
         ]);
@@ -55,7 +55,7 @@ class FasilitasController extends Controller
         $jmlTendik = TenagaKependidikan::count();
         $staff = $jmlGuru + $jmlTendik;
 
-        return view('yayasan.profile.data-sekolah', [
+        return view('sd.profile.data-sekolah', [
             'staff' => $staff,
             'siswa_laki' => $laki,
             'siswa_perempuan' => $perempuan,

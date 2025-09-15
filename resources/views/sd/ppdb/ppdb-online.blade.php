@@ -56,7 +56,7 @@
                                 <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
                                     <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">TK</h5>
                                     <p class="text-center text-md lg:text-lg text-background font-outfit">Pendaftaran Untuk Jenjang TK</p>
-                                    <a href="/yayasan/ppdb/form-online" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Daftar</a>
+                                    <a href="/sd/ppdb/form-online" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Daftar</a>
                                 </div>
                             </div>
                         </div>
@@ -68,7 +68,7 @@
                                 <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
                                     <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">SD</h5>
                                     <p class="text-center text-md lg:text-lg text-background font-outfit">Pendaftaran Untuk Jenjang SD</p>
-                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Daftar</a>
+                                    <a href="/sd/ppdb/form-online" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Daftar</a>
                                 </div>
                             </div>
                         </div>
@@ -80,7 +80,7 @@
                                 <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
                                     <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">SMP</h5>
                                     <p class="text-center text-md lg:text-lg text-background font-outfit">Pendaftaran Untuk Jenjang SMP</p>
-                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Daftar</a>
+                                    <a href="/sd/ppdb/form-online" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Daftar</a>
                                 </div>
                             </div>
                         </div>

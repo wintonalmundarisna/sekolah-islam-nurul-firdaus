@@ -31,19 +31,19 @@
           </svg>
         </div>
         <ul tabindex="0" class="menu menu-sm dropdown-content bg-background rounded-box z-[1] mt-3 w-80 p-2 shadow font-semibold">
-          <li><a href="/yayasan/beranda/beranda" class="font-outfit text-secondary">Beranda</a></li>
+          <li><a href="/sd/beranda/beranda" class="font-outfit text-secondary">Beranda</a></li>
           <li>
             <details>
               <summary class="font-outfit text-secondary">Profile</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
-                <li><a href="/yayasan/profile/visi-misi-tujuan" class="font-outfit text-secondary">Visi, Misi, dan Tujuan</a></li>
-                <li><a href="/yayasan/profile/data-sekolah" class="font-outfit text-secondary">Data Sekolah</a></li>
+                <li><a href="/sd/profile/visi-misi-tujuan" class="font-outfit text-secondary">Visi, Misi, dan Tujuan</a></li>
+                <li><a href="/sd/profile/data-sekolah" class="font-outfit text-secondary">Data Sekolah</a></li>
                 <li>
                   <details>
                     <summary class="font-outfit text-secondary">SDM</summary>
                     <ul class="menu dropdown-content bg-background rounded-box z-[1] w-52 p-2 shadow">
-                      <li><a href="/yayasan/profile/info-pendidik" class="font-outfit text-secondary">Info guru</a></li>
-                      <li><a href="/yayasan/profile/info-tenaga-pendidik" class="font-outfit text-secondary">Info Pendidik</a></li>
+                      <li><a href="/sd/profile/info-pendidik" class="font-outfit text-secondary">Info guru</a></li>
+                      <li><a href="/sd/profile/info-tenaga-pendidik" class="font-outfit text-secondary">Info Pendidik</a></li>
                     </ul>
                   </details>
                 </li>
@@ -59,13 +59,13 @@
                   <details>
                     <summary class="font-outfit text-secondary">Kegiatan</summary>
                     <ul class="menu dropdown-content bg-background rounded-box z-[1] w-52 p-2 shadow">
-                      <li><a href="/yayasan/programsekolah/kegiatan-tahunan" class="font-outfit text-secondary">Tahunan</a></li>
-                      <li><a href="/yayasan/programsekolah/kegiatan-unggulan" class="font-outfit text-secondary">Unggulan</a></li>
+                      <li><a href="/sd/programsekolah/kegiatan-tahunan" class="font-outfit text-secondary">Tahunan</a></li>
+                      <li><a href="/sd/programsekolah/kegiatan-unggulan" class="font-outfit text-secondary">Unggulan</a></li>
                     </ul>
                   </details>
                 </li>
-                <li><a href="/yayasan/programsekolah/program-semester" class="font-outfit text-secondary">Program Semester</a></li>
-                <li><a href="/yayasan/programsekolah/ekskul" class="font-outfit text-secondary">Ekskul</a></li>
+                <li><a href="/sd/programsekolah/program-semester" class="font-outfit text-secondary">Program Semester</a></li>
+                <li><a href="/sd/programsekolah/ekskul" class="font-outfit text-secondary">Ekskul</a></li>
               </ul>
             </details>
           </li>
@@ -73,13 +73,13 @@
             <details>
               <summary class="font-outfit text-secondary">Kurikulum</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-1" class="font-outfit text-secondary">Kurikulum Kelas 1</a></li>
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-2" class="font-outfit text-secondary">Kurikulum Kelas 2</a></li>
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-3" class="font-outfit text-secondary">Kurikulum Kelas 3</a></li>
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-4" class="font-outfit text-secondary">Kurikulum Kelas 4</a></li>
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-5" class="font-outfit text-secondary">Kurikulum Kelas 5</a></li>
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-6" class="font-outfit text-secondary">Kurikulum Kelas 6</a></li>
-                  <li><a href="/yayasan/kurikulum/kalender-akademik" target="_blank" class="font-outfit text-secondary">Kalender Akademik</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-1" class="font-outfit text-secondary">Kurikulum Kelas 1</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-2" class="font-outfit text-secondary">Kurikulum Kelas 2</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-3" class="font-outfit text-secondary">Kurikulum Kelas 3</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-4" class="font-outfit text-secondary">Kurikulum Kelas 4</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-5" class="font-outfit text-secondary">Kurikulum Kelas 5</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-6" class="font-outfit text-secondary">Kurikulum Kelas 6</a></li>
+                  <li><a href="/sd/kurikulum/kalender-akademik" target="_blank" class="font-outfit text-secondary">Kalender Akademik</a></li>
               </ul>
             </details>
           </li>
@@ -87,10 +87,10 @@
             <details>
               <summary class="font-outfit text-secondary">Kesiswaan</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-80 p-2 shadow">
-                <li><a href="/yayasan/kesiswaan/tata-tertib-peserta-didik" target="_blank" class="font-outfit text-secondary">Tata Tertib Peserta Didik</a></li>
-                <li><a href="/yayasan/kesiswaan/program-kesiswaan" class="font-outfit text-secondary">Program Kesiswaan</a></li>
-                <li><a href="/yayasan/kesiswaan/inpresik" class="font-outfit text-secondary">Inpresik (Informasi Prestasi Peserta Didik)</a></li>
-                <li><a href="/yayasan/kesiswaan/daftar-peserta-didik" class="font-outfit text-secondary">Daftar Peserta Didik</a></li>
+                <li><a href="/sd/kesiswaan/tata-tertib-peserta-didik" target="_blank" class="font-outfit text-secondary">Tata Tertib Peserta Didik</a></li>
+                <li><a href="/sd/kesiswaan/program-kesiswaan" class="font-outfit text-secondary">Program Kesiswaan</a></li>
+                <li><a href="/sd/kesiswaan/inpresik" class="font-outfit text-secondary">Inpresik (Informasi Prestasi Peserta Didik)</a></li>
+                <li><a href="/sd/kesiswaan/daftar-peserta-didik" class="font-outfit text-secondary">Daftar Peserta Didik</a></li>
               </ul>
             </details>
           </li>
@@ -98,28 +98,28 @@
             <details>
               <summary class="font-outfit text-secondary">Informasi</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-72 p-2 shadow">
-                <li><a href="/yayasan/informasi/fasilitas-sekolah" class="font-outfit text-secondary">Fasilitas Sekolah</a></li>
+                <li><a href="/sd/informasi/fasilitas-sekolah" class="font-outfit text-secondary">Fasilitas Sekolah</a></li>
                 <li>
                   <details>
                     <summary class="font-outfit text-secondary">Berita</summary>
                     <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
-                      <li><a href="/yayasan/informasi/kegiatan-luar" class="font-outfit text-secondary">Kegiatan Luar Sekolah</a></li>
-                      <li><a href="/yayasan/informasi/kegiatan-terdekat" class="font-outfit text-secondary">Kegiatan Terdekat Sekolah</a></li>
-                      <li><a href="/yayasan/informasi/alumni" class="font-outfit text-secondary">Alumni</a></li>
+                      <li><a href="/sd/informasi/kegiatan-luar" class="font-outfit text-secondary">Kegiatan Luar Sekolah</a></li>
+                      <li><a href="/sd/informasi/kegiatan-terdekat" class="font-outfit text-secondary">Kegiatan Terdekat Sekolah</a></li>
+                      <li><a href="/sd/informasi/alumni" class="font-outfit text-secondary">Alumni</a></li>
                     </ul>
                   </details>
                 </li>
               </ul>
             </details>
           </li>
-          <li><a href="/yayasan/gallery/gallery" class="font-outfit text-secondary">Gallery</a></li>
+          <li><a href="/sd/gallery/gallery" class="font-outfit text-secondary">Gallery</a></li>
           <li>
             <details>
               <summary class="font-outfit text-secondary">PPDB</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
-                <li><a href="/yayasan/ppdb/informasi" class="font-outfit text-secondary">Informasi</a></li>
-                <li><a href="/yayasan/ppdb/ppdb-online" class="font-outfit text-secondary">PPDB Online</a></li>
-                <li><a href="/yayasan/ppdb/pengumuman" class="font-outfit text-secondary">Pengumuman</a></li>
+                <li><a href="/sd/ppdb/informasi" class="font-outfit text-secondary">Informasi</a></li>
+                <li><a href="/sd/ppdb/ppdb-online" class="font-outfit text-secondary">PPDB Online</a></li>
+                <li><a href="/sd/ppdb/pengumuman" class="font-outfit text-secondary">Pengumuman</a></li>
               </ul>
             </details>
           </li>
@@ -131,19 +131,19 @@
       <div class="hidden navbar-center lg:flex">
         <a class="text-xl"><img src="../../assets/logo-new.png" alt="Logo" width="150"></a>
         <ul class="px-1 font-semibold menu menu-horizontal">
-          <li><a href="/yayasan/beranda/beranda" class="font-outfit text-secondary">Beranda</a></li>
+          <li><a href="/sd/beranda/beranda" class="font-outfit text-secondary">Beranda</a></li>
           <li>
             <details>
               <summary class="font-outfit text-secondary">Profile</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
-                <li><a href="/yayasan/profile/visi-misi-tujuan" class="font-outfit text-secondary">Visi, Misi, dan Tujuan</a></li>
-                <li><a href="/yayasan/profile/data-sekolah" class="font-outfit text-secondary">Data Sekolah</a></li>
+                <li><a href="/sd/profile/visi-misi-tujuan" class="font-outfit text-secondary">Visi, Misi, dan Tujuan</a></li>
+                <li><a href="/sd/profile/data-sekolah" class="font-outfit text-secondary">Data Sekolah</a></li>
                 <li>
                   <details>
                     <summary class="font-outfit text-secondary">SDM</summary>
                     <ul class="menu dropdown-content bg-background rounded-box z-[1] w-52 p-2 shadow">
-                      <li><a href="/yayasan/profile/info-pendidik" class="font-outfit text-secondary">Info Guru</a></li>
-                      <li><a href="/yayasan/profile/info-tenaga-pendidik" class="font-outfit text-secondary">Info Pendidik</a></li>
+                      <li><a href="/sd/profile/info-pendidik" class="font-outfit text-secondary">Info Guru</a></li>
+                      <li><a href="/sd/profile/info-tenaga-pendidik" class="font-outfit text-secondary">Info Pendidik</a></li>
                     </ul>
                   </details>
                 </li>
@@ -159,13 +159,13 @@
                   <details>
                     <summary class="font-outfit text-secondary">Kegiatan</summary>
                     <ul class="menu dropdown-content bg-background rounded-box z-[1] w-52 p-2 shadow">
-                      <li><a href="/yayasan/programsekolah/kegiatan-tahunan" class="font-outfit text-secondary">Tahunan</a></li>
-                      <li><a href="/yayasan/programsekolah/kegiatan-unggulan" class="font-outfit text-secondary">Unggulan</a></li>
+                      <li><a href="/sd/programsekolah/kegiatan-tahunan" class="font-outfit text-secondary">Tahunan</a></li>
+                      <li><a href="/sd/programsekolah/kegiatan-unggulan" class="font-outfit text-secondary">Unggulan</a></li>
                     </ul>
                   </details>
                 </li>
-                <li><a href="/yayasan/programsekolah/program-semester" class="font-outfit text-secondary">Program Semester</a></li>
-                <li><a href="/yayasan/programsekolah/ekskul" class="font-outfit text-secondary">Ekskul</a></li>
+                <li><a href="/sd/programsekolah/program-semester" class="font-outfit text-secondary">Program Semester</a></li>
+                <li><a href="/sd/programsekolah/ekskul" class="font-outfit text-secondary">Ekskul</a></li>
               </ul>
             </details>
           </li>
@@ -173,13 +173,13 @@
             <details>
               <summary class="font-outfit text-secondary">Kurikulum</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-1" class="font-outfit text-secondary">Kurikulum Kelas 1</a></li>
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-2" class="font-outfit text-secondary">Kurikulum Kelas 2</a></li>
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-3" class="font-outfit text-secondary">Kurikulum Kelas 3</a></li>
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-4" class="font-outfit text-secondary">Kurikulum Kelas 4</a></li>
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-5" class="font-outfit text-secondary">Kurikulum Kelas 5</a></li>
-                <li><a href="/yayasan/kurikulum/kurikulum-kelas-6" class="font-outfit text-secondary">Kurikulum Kelas 6</a></li>
-                <li><a href="/yayasan/kurikulum/kalender-akademik" class="font-outfit text-secondary">Kalender Akademik</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-1" class="font-outfit text-secondary">Kurikulum Kelas 1</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-2" class="font-outfit text-secondary">Kurikulum Kelas 2</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-3" class="font-outfit text-secondary">Kurikulum Kelas 3</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-4" class="font-outfit text-secondary">Kurikulum Kelas 4</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-5" class="font-outfit text-secondary">Kurikulum Kelas 5</a></li>
+                <li><a href="/sd/kurikulum/kurikulum-kelas-6" class="font-outfit text-secondary">Kurikulum Kelas 6</a></li>
+                <li><a href="/sd/kurikulum/kalender-akademik" class="font-outfit text-secondary">Kalender Akademik</a></li>
               </ul>
             </details>
           </li>
@@ -187,10 +187,10 @@
             <details>
               <summary class="font-outfit text-secondary">Kesiswaan</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-80 p-2 shadow">
-                <li><a href="/yayasan/kesiswaan/tata-tertib-peserta-didik" class="font-outfit text-secondary">Tata Tertib Peserta Didik</a></li>
-                <li><a href="/yayasan/kesiswaan/program-kesiswaan" class="font-outfit text-secondary">Program Kesiswaan</a></li>
-                <li><a href="/yayasan/kesiswaan/inpresik" class="font-outfit text-secondary">Inpresik (Informasi Prestasi Peserta Didik)</a></li>
-                <li><a href="/yayasan/kesiswaan/daftar-peserta-didik" class="font-outfit text-secondary">Daftar Peserta Didik</a></li>
+                <li><a href="/sd/kesiswaan/tata-tertib-peserta-didik" class="font-outfit text-secondary">Tata Tertib Peserta Didik</a></li>
+                <li><a href="/sd/kesiswaan/program-kesiswaan" class="font-outfit text-secondary">Program Kesiswaan</a></li>
+                <li><a href="/sd/kesiswaan/inpresik" class="font-outfit text-secondary">Inpresik (Informasi Prestasi Peserta Didik)</a></li>
+                <li><a href="/sd/kesiswaan/daftar-peserta-didik" class="font-outfit text-secondary">Daftar Peserta Didik</a></li>
               </ul>
             </details>
           </li>
@@ -198,28 +198,28 @@
             <details>
               <summary class="font-outfit text-secondary">Informasi</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-72 p-2 shadow">
-                <li><a href="/yayasan/informasi/fasilitas-sekolah" class="font-outfit text-secondary">Fasilitas Sekolah</a></li>
+                <li><a href="/sd/informasi/fasilitas-sekolah" class="font-outfit text-secondary">Fasilitas Sekolah</a></li>
                 <li>
                   <details>
                     <summary class="font-outfit text-secondary">Berita</summary>
                     <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
-                      <li><a href="/yayasan/informasi/kegiatan-luar" class="font-outfit text-secondary">Kegiatan Luar Sekolah</a></li>
-                      <li><a href="/yayasan/informasi/kegiatan-terdekat" class="font-outfit text-secondary">Kegiatan Terdekat Sekolah</a></li>
-                      <li><a href="/yayasan/informasi/alumni" class="font-outfit text-secondary">Alumni</a></li>
+                      <li><a href="/sd/informasi/kegiatan-luar" class="font-outfit text-secondary">Kegiatan Luar Sekolah</a></li>
+                      <li><a href="/sd/informasi/kegiatan-terdekat" class="font-outfit text-secondary">Kegiatan Terdekat Sekolah</a></li>
+                      <li><a href="/sd/informasi/alumni" class="font-outfit text-secondary">Alumni</a></li>
                     </ul>
                   </details>
                 </li>
               </ul>
             </details>
           </li>
-          <li><a href="/yayasan/gallery/gallery" class="font-outfit text-secondary">Gallery</a></li>
+          <li><a href="/sd/gallery/gallery" class="font-outfit text-secondary">Gallery</a></li>
           <li>
             <details>
               <summary class="font-outfit text-secondary">PPDB</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
-                <li><a href="/yayasan/ppdb/informasi" class="font-outfit text-secondary">Informasi</a></li>
-                <li><a href="/yayasan/ppdb/ppdb-online" class="font-outfit text-secondary">PPDB Online</a></li>
-                <li><a href="/yayasan/ppdb/pengumuman" class="font-outfit text-secondary">Pengumuman</a></li>
+                <li><a href="/sd/ppdb/informasi" class="font-outfit text-secondary">Informasi</a></li>
+                <li><a href="/sd/ppdb/ppdb-online" class="font-outfit text-secondary">PPDB Online</a></li>
+                <li><a href="/sd/ppdb/pengumuman" class="font-outfit text-secondary">Pengumuman</a></li>
               </ul>
             </details>
           </li>
@@ -228,7 +228,7 @@
       {{-- desktop --}}
     </div>
     <div class="navbar-end">
-      <a href="/yayasan/kontak/kontak" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Kontak Person</a>
+      <a href="/sd/kontak/kontak" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Kontak Person</a>
     </div>
   </div>
   <!-- Navbar -->

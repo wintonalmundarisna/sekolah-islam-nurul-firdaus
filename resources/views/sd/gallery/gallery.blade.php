@@ -52,14 +52,14 @@
             <div class="w-full px-4 mt-10 md:px-10 lg:px-20">
                 <div class="flex items-center justify-center w-full mb-10">
                     <div class="flex w-full gap-3 overflow-y-auto lg:scroll-m-1">
-                        <form action="/yayasan/gallery/gallery" method="get">
+                        <form action="/sd/gallery/gallery" method="get">
                             <input type="hidden" name="kategori" value="field_trips">
                             <button class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
                             {{ $tema === 'Field Trip'
                             ? 'bg-secondary text-background hover:bg-secondary'
                             : 'bg-background text-neutral hover:bg-background' }}" data-category="filed-trip" value="field_trips">Field Trip</button>
                         </form>
-                        <form action="/yayasan/gallery/gallery" method="get">
+                        <form action="/sd/gallery/gallery" method="get">
                             <input type="hidden" name="kategori" value="rakers">
                             <button
                                 class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
@@ -68,7 +68,7 @@
                                 : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="rakers" value="rakers">Kegiatan Raker</button>
                         </form>
-                        <form action="/yayasan/gallery/gallery" method="get">
+                        <form action="/sd/gallery/gallery" method="get">
                             <input type="hidden" name="kategori" value="market_days">
                             <button
                                 class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
@@ -77,7 +77,7 @@
                                 : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="market-day" value="market_days">Market Day</button>
                         </form>
-                        <form action="/yayasan/gallery/gallery" method="get">
+                        <form action="/sd/gallery/gallery" method="get">
                             <input type="hidden" name="kategori" value="mpls">
                             <button
                                 class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
@@ -86,7 +86,7 @@
                                 : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="mpls-peserta-didik-baru" value="mpls">MPLS Peserta Didik Baru</button>
                         </form>
-                        <form action="/yayasan/gallery/gallery" method="get">
+                        <form action="/sd/gallery/gallery" method="get">
                             <input type="hidden" name="kategori" value="munaqosyahs">
                             <button
                                 class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
@@ -95,7 +95,7 @@
                                 : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="munaqosyah" value="munaqosyahs">Munaqosyah</button>
                         </form>
-                        <form action="/yayasan/gallery/gallery" method="get">
+                        <form action="/sd/gallery/gallery" method="get">
                             <input type="hidden" name="kategori" value="parentings">
                             <button
                                 class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
@@ -104,7 +104,7 @@
                                 : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="parenting" value="parentings">Parenting</button>
                         </form>
-                        <form action="/yayasan/gallery/gallery" method="get">
+                        <form action="/sd/gallery/gallery" method="get">
                             <input type="hidden" name="kategori" value="perkajum_persaris">
                             <button
                                 class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
@@ -114,7 +114,7 @@
                                 data-category="perkajum-dan-persari" value="perkajum_persaris">Perkajum Dan
                                 Persari</button>
                         </form>
-                        <form action="/yayasan/gallery/gallery" method="get">
+                        <form action="/sd/gallery/gallery" method="get">
                             <input type="hidden" name="kategori" value="pesantren_kilats">
                             <button
                                 class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
@@ -123,7 +123,7 @@
                                 : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="pesantren-kilat" value="pesantren_kilats">Pesantren Kilat</button>
                         </form>
-                        <form action="/yayasan/gallery/gallery" method="get">
+                        <form action="/sd/gallery/gallery" method="get">
                             <input type="hidden" name="kategori" value="kurbans">
                             <button
                                 class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
@@ -132,7 +132,7 @@
                                 : 'bg-background text-neutral hover:bg-background' }}"
                                 data-category="qurban" value="kurbans">Qurban</button>
                         </form>
-                        <form action="/yayasan/gallery/gallery" method="get">
+                        <form action="/sd/gallery/gallery" method="get">
                             <input type="hidden" name="kategori" value="workshops">
                             <button
                                 class="bg-background btn rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit category-link active whitespace-nowrap
@@ -153,7 +153,7 @@
                     {{-- card all --}}
                     <div class="w-full rounded-lg shadow-lg bg-secondary rotate-2" data-category="filed-trip">
                         <div class="p-4 rounded-lg bg-background -rotate-2">
-                            <a class="relative flex items-center justify-center cursor-default w-full overflow-hidden bg-center bg-no-repeat bg-cover object-cover rounded-lg h-44">
+                            <a class="relative flex items-center justify-center object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg cursor-default h-44">
                                 {{-- Cek apakah file adalah gambar atau video --}}
                                 @php
                                     $fileExtension = pathinfo($d->dokumentasi, PATHINFO_EXTENSION);
@@ -162,12 +162,12 @@
                                 @endphp
                                 @if ($isImage)
                                     {{-- Jika file adalah gambar --}}
-                                    <img class="w-full overflow-hidden bg-center bg-no-repeat bg-cover object-cover rounded-lg h-44"
+                                    <img class="object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg h-44"
                                         src="{{ asset('storage/' . $d->dokumentasi) }}"
                                         alt="foto {{ $d->judul }}" />
                                 @elseif ($isVideo)
                                     {{-- Jika file adalah video --}}
-                                    <video class="w-full overflow-hidden bg-center bg-no-repeat bg-cover object-cover rounded-lg h-44" controls>
+                                    <video class="object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg h-44" controls>
                                         <source src="{{ asset('storage/' . $d->dokumentasi) }}" type="video/{{ $fileExtension }}">
                                         Your browser does not support the video tag.
                                     </video>

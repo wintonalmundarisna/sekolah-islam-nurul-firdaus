@@ -37,7 +37,7 @@ class FieldTripController extends Controller
 
         $sentenceCaseString = trim($sentenceCaseString);
 
-        return view('yayasan.gallery.gallery', [
+        return view('sd.gallery.gallery', [
             'data' => $data,
             'tema' => $sentenceCaseString
         ]);

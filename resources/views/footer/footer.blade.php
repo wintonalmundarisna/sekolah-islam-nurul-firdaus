@@ -8,10 +8,10 @@
             <div>
                 <h6 class="mb-2 text-xl font-semibold underline font-outfit text-secondary">Akses Cepat</h6>
                 <div class="flex flex-col gap-1">
-                    <a href="/yayasan/profile/data-sekolah" class="link link-hover text-neutral font-outfit">Data Sekolah</a>
-                    <a href="/yayasan/informasi/fasilitas-sekolah" class="link link-hover text-neutral font-outfit">Fasilitas Sekolah</a>
-                    <a href="/yayasan/ppdb/informasi" class="link link-hover text-neutral font-outfit">Informasi PPDB</a>
-                    <a href="/yayasan/gallery/gallery" class="link link-hover text-neutral font-outfit">Gallery</a>
+                    <a href="/sd/profile/data-sekolah" class="link link-hover text-neutral font-outfit">Data Sekolah</a>
+                    <a href="/sd/informasi/fasilitas-sekolah" class="link link-hover text-neutral font-outfit">Fasilitas Sekolah</a>
+                    <a href="/sd/ppdb/informasi" class="link link-hover text-neutral font-outfit">Informasi PPDB</a>
+                    <a href="/sd/gallery/gallery" class="link link-hover text-neutral font-outfit">Gallery</a>
                 </div>
             </div>
             <div>

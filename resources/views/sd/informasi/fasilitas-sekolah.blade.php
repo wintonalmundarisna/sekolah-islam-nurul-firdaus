@@ -50,23 +50,23 @@
             {{-- fasilitas sekolah --}}
             <div class="flex items-center justify-center w-full mb-10">
                 <div class="flex gap-3 overflow-y-auto no-scrollbar">
-                    <form action="{{ url('/yayasan/informasi/fasilitas-sekolah') }}" method="get">
+                    <form action="{{ url('/sd/informasi/fasilitas-sekolah') }}" method="get">
                         <input type="hidden" name="kategori" value="Sarana">
                         <button class="btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit bg-gray-100 bg-{{ $kategori == 'Sarana' ? 'secondary' : 'background' }} hover:bg-{{ $kategori == 'Sarana' ? 'secondary' : 'background' }} category-link active whitespace-nowrap text-{{ $kategori == 'Sarana' ? 'background' : 'neutral' }}" data-category="sarana" value="sarana">Sarana</button>
                     </form>
-                    <form action="{{ url('/yayasan/informasi/fasilitas-sekolah') }}" method="get">
+                    <form action="{{ url('/sd/informasi/fasilitas-sekolah') }}" method="get">
                         <input type="hidden" name="kategori" value="Sarana Penunjang">
                         <button class="btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit bg-gray-100 bg-{{ $kategori == 'Sarana Penunjang' ? 'secondary' : 'background' }} hover:bg-{{ $kategori == 'Sarana Penunjang' ? 'secondary' : 'background' }} category-link active whitespace-nowrap text-{{ $kategori == 'Sarana Penunjang' ? 'background' : 'neutral' }}" data-category="sarana-penunjang" value="sarana-penunjang">Sarana Penunjang</button>
                     </form>
-                    <form action="{{ url('/yayasan/informasi/fasilitas-sekolah') }}" method="get">
+                    <form action="{{ url('/sd/informasi/fasilitas-sekolah') }}" method="get">
                         <input type="hidden" name="kategori" value="Alat Peraga">
                         <button class="btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit bg-gray-100 bg-{{ $kategori == 'Alat Peraga' ? 'secondary' : 'background' }} hover:bg-{{ $kategori == 'Alat Peraga' ? 'secondary' : 'background' }} category-link active whitespace-nowrap text-{{ $kategori == 'Alat Peraga' ? 'background' : 'neutral' }}" data-category="alat-peraga" value="alat-peraga">Alat Peraga</button>
                     </form>
-                    <form action="{{ url('/yayasan/informasi/fasilitas-sekolah') }}" method="get">
+                    <form action="{{ url('/sd/informasi/fasilitas-sekolah') }}" method="get">
                         <input type="hidden" name="kategori" value="Bangunan">
                         <button class="btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit bg-gray-100 bg-{{ $kategori == 'Bangunan' ? 'secondary' : 'background' }} hover:bg-{{ $kategori == 'Bangunan' ? 'secondary' : 'background' }} category-link active whitespace-nowrap text-{{ $kategori == 'Bangunan' ? 'background' : 'neutral' }}" data-category="bangunan" value="bangunan">Bangunan</button>
                     </form>
-                    <form action="{{ url('/yayasan/informasi/fasilitas-sekolah') }}" method="get">
+                    <form action="{{ url('/sd/informasi/fasilitas-sekolah') }}" method="get">
                         <input type="hidden" name="kategori" value="Fasilitas">
                         <button class="btn btn-active rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl lg:btn-md font-outfit bg-gray-100 bg-{{ $kategori == 'Fasilitas' ? 'secondary' : 'background' }} hover:bg-{{ $kategori == 'Fasilitas' ? 'secondary' : 'background' }} category-link active whitespace-nowrap text-{{ $kategori == 'Fasilitas' ? 'background' : 'neutral' }}" data-category="fasilitas" value="fasilitas">Fasilitas</button>
                     </form>
@@ -81,7 +81,7 @@
                         data-category="{{ $d->kategori }}">
                             <div class="p-4 rounded-lg bg-background -rotate-2">
                                 <a class="relative flex items-center justify-center cursor-default bg-cover bg-no-repeat bg-center overflow-hidden h-[180px] rounded-lg">
-                                    <img class="w-full overflow-hidden bg-center bg-no-repeat bg-cover object-cover rounded-lg h-44" src="{{ asset('storage/' . $d->foto_fasilitas) }}"
+                                    <img class="object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg h-44" src="{{ asset('storage/' . $d->foto_fasilitas) }}"
                                         alt="foto {{ $d->nama_fasilitas }}" />
                                 </a>
                                 <div class="flex items-center justify-between w-full mt-3">
