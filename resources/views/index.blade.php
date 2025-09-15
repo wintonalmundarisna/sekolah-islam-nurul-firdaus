@@ -36,7 +36,7 @@
             </a>
         </div>
         <div class="navbar-end">
-            <a href="/yayasan/ppdb/ppdb-online" target="_blank" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Daftar Sekarang</a>
+            <a href="/sd/ppdb/ppdb-online" target="_blank" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Daftar Sekarang</a>
         </div>
         </div>
     {{-- navbar --}}
