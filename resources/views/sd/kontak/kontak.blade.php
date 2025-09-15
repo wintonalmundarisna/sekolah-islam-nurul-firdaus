@@ -125,7 +125,7 @@
             {{-- form --}}
             <div class="flex flex-col items-center justify-center gap-10 lg:flex-row">
                 <div class="w-full lg:w-1/2">
-                    <form action="/yayasan/kontak/pesan" method="post">
+                    <form action="/sd/kontak/pesan" method="post">
                         @csrf
                             <div class="mb-4">
                                 <label for="nama"

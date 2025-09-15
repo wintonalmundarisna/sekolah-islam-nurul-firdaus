@@ -50,7 +50,7 @@
         <div class="px-4 mt-10 md:px-10 lg:px-20">
             {{-- form online ppdb --}}
             <div class="w-full lg:max-w-screen-lg mx-auto">
-                <form action="/yayasan/ppdb/form-online" method="post" enctype="multipart/form-data">
+                <form action="/sd/ppdb/form-online" method="post" enctype="multipart/form-data">
                     @csrf
                     <div role="tablist" class="tabs tabs-lifted w-full overflow-x-auto flex-nowrap">
                         {{-- data peserta didik --}}
@@ -248,6 +248,7 @@
                                         <option value="SD/Sederajat">SD/Sederajat</option>
                                         <option value="SMP/Sederajat">SMP/Sederajat</option>
                                         <option value="SMA/Sederajat">SMA/Sederajat</option>
+                                        <option value="SMK/Sederajat">SMK/Sederajat</option>
                                         <option value="D1">D1</option>
                                         <option value="D2">D2</option>
                                         <option value="D3">D3</option>

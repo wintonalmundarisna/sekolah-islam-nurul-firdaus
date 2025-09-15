@@ -30,6 +30,7 @@ use Barryvdh\DomPDF\Facade\PDF;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\FieldTripController;
+use App\Http\Controllers\PenerimaanPpdbController;
 use App\Models\Ekstrakurikuler;
 // use App\Models\KomiteSekolah;
 // use Illuminate\Support\Facades\Storage;
@@ -233,14 +234,7 @@ Route::get('/sd/ppdb/informasi', function () {
     ]);
 });
 
-<<<<<<< Updated upstream
-Route::get('/yayasan/ppdb/form-online', function () {
-    return view('yayasan.ppdb.form-online');
-});
-
-=======
 Route::resource('/sd/ppdb/form-online', PenerimaanPpdbController::class);
->>>>>>> Stashed changes
 
 Route::get('/sd/ppdb/pengumuman', function () {
     return view('sd.ppdb.pengumuman', [
