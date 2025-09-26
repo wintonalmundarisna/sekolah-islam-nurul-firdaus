@@ -29,7 +29,16 @@
 
   <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    <div class="sticky top-0 z-20 shadow-sm md:px-10 lg:px-20 navbar bg-background">
+        <div class="navbar-start">
+            <a class="text-xl btn btn-ghost" href="/">
+                <img src="./assets/logo-new.png" alt="sd islam nurul firdaus" width="150" />
+            </a>
+        </div>
+        {{-- <div class="navbar-end">
+            <a href="/ppdb-online" target="_blank" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Daftar Sekarang</a>
+        </div> --}}
+    </div>
     {{-- navbar --}}
 
     {{-- Informasi PPDB --}}
@@ -56,7 +65,7 @@
                                 <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
                                     <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">TK</h5>
                                     <p class="text-center text-md lg:text-lg text-background font-outfit">Pendaftaran Untuk Jenjang TK</p>
-                                    <a href="/sd/ppdb/form-online" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Daftar</a>
+                                    <a href="/tk/ppdb/form-online" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Daftar</a>
                                 </div>
                             </div>
                         </div>
@@ -80,7 +89,7 @@
                                 <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
                                     <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">SMP</h5>
                                     <p class="text-center text-md lg:text-lg text-background font-outfit">Pendaftaran Untuk Jenjang SMP</p>
-                                    <a href="/sd/ppdb/form-online" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Daftar</a>
+                                    <a href="/smp/ppdb/form-online" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Daftar</a>
                                 </div>
                             </div>
                         </div>

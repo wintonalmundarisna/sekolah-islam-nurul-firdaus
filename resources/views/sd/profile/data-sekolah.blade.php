@@ -29,7 +29,7 @@
 
   <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     <section class="mb-20">
@@ -222,7 +222,7 @@
     {{-- data sekolah --}}
 
     {{-- footer --}}
-      @include('footer.footer')
+      @include('sd.footer.footer')
     {{-- footer --}}
   </body>
 </html>

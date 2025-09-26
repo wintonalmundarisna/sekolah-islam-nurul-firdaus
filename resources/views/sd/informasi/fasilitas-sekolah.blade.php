@@ -32,7 +32,7 @@
 
   <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     {{-- Fasilitas sekolah --}}
@@ -117,7 +117,7 @@
     {{-- Fasilitas sekolah --}}
 
     {{-- footer --}}
-      @include('footer.footer')
+      @include('sd.footer.footer')
     {{-- footer --}}
   </body>
 </html>

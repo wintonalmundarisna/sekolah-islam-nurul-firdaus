@@ -29,7 +29,7 @@
 
   <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     {{-- pengumuman PPDB --}}
@@ -92,7 +92,7 @@
     {{-- pengumuman PPDB --}}
 
     {{-- footer --}}
-      @include('footer.footer')
+      @include('sd.footer.footer')
     {{-- footer --}}
   </body>
 </html>

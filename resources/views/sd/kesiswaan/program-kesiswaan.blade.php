@@ -29,7 +29,7 @@
 
   <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     {{-- Program Kesiswaan --}}
@@ -54,7 +54,7 @@
     {{-- Program Kesiswaan --}}
 
     {{-- footer --}}
-      @include('footer.footer')
+      @include('sd.footer.footer')
     {{-- footer --}}
   </body>
 </html>

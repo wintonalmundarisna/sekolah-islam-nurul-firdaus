@@ -29,7 +29,7 @@
 
   <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     {{-- hero --}}
@@ -273,7 +273,7 @@
     {{-- maps --}}
 
     {{-- footer --}}
-      @include('footer.footer')
+      @include('sd.footer.footer')
     {{-- footer --}}
   </body>
 </html>

@@ -29,7 +29,7 @@
 
   <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     {{-- Kegiatan Tahunan --}}
@@ -60,7 +60,7 @@
     {{-- Kegiatan Tahunan --}}
 
     {{-- footer --}}
-      @include('footer.footer')
+      @include('sd.footer.footer')
     {{-- footer --}}
   </body>
 </html>

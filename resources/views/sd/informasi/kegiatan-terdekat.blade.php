@@ -29,7 +29,7 @@
 
   <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     {{-- Kegitan terdekat --}}
@@ -51,7 +51,7 @@
                 <div class="w-full rounded-lg shadow-lg bg-secondary rotate-2">
                 <div class="p-4 rounded-lg bg-background -rotate-2">
                     <a class="relative flex items-center justify-center">
-                        <img class="w-full overflow-hidden bg-center bg-no-repeat bg-cover object-cover rounded-lg h-44" src="{{ asset('storage/'. $d->foto_kegiatan) }}" alt="foto-ujian"/>
+                        <img class="object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg h-44" src="{{ asset('storage/'. $d->foto_kegiatan) }}" alt="foto-ujian"/>
                     </a>
                     <h3 class="mt-3 text-sm font-bold tracking-tight md:text-lg text-secondary font-outfit ">{{ $d->nama_kegiatan }}</h3>
                     <p class="text-sm text-neutral font-outfit">{{ $d->tanggal_kegiatan }}</p>
@@ -66,7 +66,7 @@
     {{-- Kegiatan terdekat --}}
 
     {{-- footer --}}
-      @include('footer.footer')
+      @include('sd.footer.footer')
     {{-- footer --}}
   </body>
 </html>

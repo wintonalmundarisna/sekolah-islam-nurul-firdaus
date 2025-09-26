@@ -118,7 +118,7 @@
               <summary class="font-outfit text-secondary">PPDB</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
                 <li><a href="/sd/ppdb/informasi" class="font-outfit text-secondary">Informasi</a></li>
-                <li><a href="/sd/ppdb/ppdb-online" class="font-outfit text-secondary">PPDB Online</a></li>
+                <li><a href="/ppdb-online" class="font-outfit text-secondary">PPDB Online</a></li>
                 <li><a href="/sd/ppdb/pengumuman" class="font-outfit text-secondary">Pengumuman</a></li>
               </ul>
             </details>
@@ -218,7 +218,7 @@
               <summary class="font-outfit text-secondary">PPDB</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
                 <li><a href="/sd/ppdb/informasi" class="font-outfit text-secondary">Informasi</a></li>
-                <li><a href="/sd/ppdb/ppdb-online" class="font-outfit text-secondary">PPDB Online</a></li>
+                <li><a href="/ppdb-online" class="font-outfit text-secondary">PPDB Online</a></li>
                 <li><a href="/sd/ppdb/pengumuman" class="font-outfit text-secondary">Pengumuman</a></li>
               </ul>
             </details>

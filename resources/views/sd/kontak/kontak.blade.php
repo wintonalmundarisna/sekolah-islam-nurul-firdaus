@@ -185,10 +185,11 @@
                                 <i class="text-2xl text-neutral fa-solid fa-square-envelope"></i>
                                 <p class="text-neutral font-outfit text-normal">thenurulfirdaus@gmail.com</p>
                             </div>
-                            <button class="w-full text-background btn btn-md bg-secondary hover:bg-secondary">
-                                <a href="https://share.google/oqxigiRiKNUYeqbZH" target="_blank">Maps </a>
-                                <i class="text-background fa-solid fa-location-dot"></i>
-                            </button>
+                            <a href="https://share.google/oqxigiRiKNUYeqbZH" target="_blank">
+                                <button class="w-full text-background btn btn-md bg-secondary hover:bg-secondary">
+                                    Maps <i class="text-background fa-solid fa-location-dot"></i>
+                                </button>
+                            </a>
                         </div>
                     </div>
                 </div>

@@ -33,7 +33,7 @@
 
 <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     {{-- Daftar Peserta Didik --}}
@@ -117,7 +117,7 @@
     {{-- Daftar Peserta Didik --}}
 
     {{-- footer --}}
-    @include('footer.footer')
+    @include('sd.footer.footer')
     {{-- footer --}}
 </body>
 

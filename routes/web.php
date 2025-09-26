@@ -242,8 +242,8 @@ Route::get('/sd/ppdb/pengumuman', function () {
     ]);
 });
 
-Route::get('/sd/ppdb/ppdb-online', function () {
-    return view('sd.ppdb.ppdb-online');
+Route::get('/ppdb-online', function () {
+    return view('ppdb-online');
 });
 // PPDB
 

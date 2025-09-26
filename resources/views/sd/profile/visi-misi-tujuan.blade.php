@@ -29,7 +29,7 @@
 
   <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     {{-- visi, misi, dan tujuan --}}
@@ -50,7 +50,7 @@
                 <div class="rounded-lg shadow-lg bg-primary rotate-2">
                     <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
                         <h5 class="mb-2 text-2xl font-bold tracking-tight text-center text-primary font-outfit">VISI</h5>
-                        <p class="font-normal text-neutral text-center font-outfit">“Mencetak generasi Islam terbaik yang berkarakter luhur, berilmu, dan siap menghadapi tantangan dunia.”</p>
+                        <p class="font-normal text-center text-neutral font-outfit">“Mencetak generasi Islam terbaik yang berkarakter luhur, berilmu, dan siap menghadapi tantangan dunia.”</p>
                     </div>
                 </div>
 
@@ -92,7 +92,7 @@
     {{-- visi, misi, dan tujuan --}}
 
     {{-- footer --}}
-      @include('footer.footer')
+      @include('sd.footer.footer')
     {{-- footer --}}
   </body>
 </html>

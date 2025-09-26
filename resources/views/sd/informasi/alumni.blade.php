@@ -30,7 +30,7 @@
 
 <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     {{-- Alumni --}}
@@ -52,7 +52,7 @@
                     <div class="w-full rounded-lg shadow-lg bg-primary rotate-2">
                         <div class="p-4 rounded-lg bg-background -rotate-2">
                             <a class="relative flex items-center justify-center">
-                                <img class="w-full overflow-hidden bg-center bg-no-repeat bg-cover object-cover rounded-lg h-44" src="{{ asset('storage/' . $d->foto) }}"
+                                <img class="object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg h-44" src="{{ asset('storage/' . $d->foto) }}"
                                     alt="foto-ujian" />
                             </a>
                             <h3 class="mt-3 text-sm font-bold tracking-tight md:text-lg text-primary font-outfit ">
@@ -69,7 +69,7 @@
     {{-- Alumni --}}
 
     {{-- footer --}}
-    @include('footer.footer')
+    @include('sd.footer.footer')
     {{-- footer --}}
 </body>
 

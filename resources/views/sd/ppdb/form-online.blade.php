@@ -30,7 +30,7 @@
 
 <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     {{-- form online PPDB --}}
@@ -49,15 +49,15 @@
 
         <div class="px-4 mt-10 md:px-10 lg:px-20">
             {{-- form online ppdb --}}
-            <div class="w-full lg:max-w-screen-lg mx-auto">
+            <div class="w-full mx-auto lg:max-w-screen-lg">
                 <form action="/sd/ppdb/form-online" method="post" enctype="multipart/form-data">
                     @csrf
-                    <div role="tablist" class="tabs tabs-lifted w-full overflow-x-auto flex-nowrap">
+                    <div role="tablist" class="w-full overflow-x-auto tabs tabs-lifted flex-nowrap">
                         {{-- data peserta didik --}}
                         <input type="radio" name="my_tabs_3"
                             class="tab whitespace-nowrap focus:outline-none focus:ring-0 focus:ring-offset-0"
                             aria-label="Step1" checked="checked" />
-                        <div class="tab-content bg-white p-4 border-gray-300 w-full rounded-md">
+                        <div class="w-full p-4 bg-white border-gray-300 rounded-md tab-content">
                             <div class="mb-3 text-center">
                                 <h3 class="pb-3 text-xl font-semibold md:text-2xl text-secondary font-outfit">Data
                                     Peserta Didik</h3>
@@ -194,7 +194,7 @@
                         <input type="radio" name="my_tabs_3"
                             class="tab whitespace-nowrap focus:outline-none focus:ring-0 focus:ring-offset-0"
                             aria-label="Step2" />
-                        <div class="tab-content bg-white p-4 border-gray-300 w-full rounded-md">
+                        <div class="w-full p-4 bg-white border-gray-300 rounded-md tab-content">
                             <div class="mb-3 text-center">
                                 <h3 class="pb-3 text-xl font-semibold md:text-2xl text-secondary font-outfit">Data Ayah
                                     Kandung</h3>
@@ -230,7 +230,7 @@
                                 </label>
                             </div>
                             <div class="mb-3">
-                                <p class="text-sm font-light text-background font-outfit p-4 rounded-md bg-secondary">
+                                <p class="p-4 text-sm font-light rounded-md text-background font-outfit bg-secondary">
                                     Kolom dibawah ini mohon diisi sebenar-benarnya, karena akan menjadi acuan untuk
                                     pengajuan bantuan dari Dinas Pendidikan Kota Bekasi bila memenuhi syarat yang
                                     ditetapkan oleh Dinas Pendidikan Kota Bekasi.</p>
@@ -266,7 +266,7 @@
                                         Pekerjaan
                                     </span>
                                     <div
-                                        class="flex flex-col gap-2 mt-3 bg-background p-2 rounded-lg border border-secondary">
+                                        class="flex flex-col gap-2 p-2 mt-3 border rounded-lg bg-background border-secondary">
                                         <div class="text-neutral font-outfit">
                                             <input type="radio" name="pekerjaan-ayah" value="Buruh"
                                                 class="radio radio-neutral" /> Buruh
@@ -366,7 +366,7 @@
                         <input type="radio" name="my_tabs_3"
                             class="tab whitespace-nowrap focus:outline-none focus:ring-0 focus:ring-offset-0"
                             aria-label="Step3" />
-                        <div class="tab-content bg-white p-4 border-gray-300 w-full rounded-md">
+                        <div class="w-full p-4 bg-white border-gray-300 rounded-md tab-content">
                             <div class="mb-3 text-center">
                                 <h3 class="pb-3 text-xl font-semibold md:text-2xl text-secondary font-outfit">Data Ibu
                                     Kandung</h3>
@@ -402,7 +402,7 @@
                                 </label>
                             </div>
                             <div class="mb-3">
-                                <p class="text-sm font-light text-background font-outfit p-4 rounded-md bg-secondary">
+                                <p class="p-4 text-sm font-light rounded-md text-background font-outfit bg-secondary">
                                     Kolom dibawah ini mohon diisi sebenar-benarnya, karena akan menjadi acuan untuk
                                     pengajuan bantuan dari Dinas Pendidikan Kota Bekasi bila memenuhi syarat yang
                                     ditetapkan oleh Dinas Pendidikan Kota Bekasi.</p>
@@ -437,7 +437,7 @@
                                         Pekerjaan
                                     </span>
                                     <div
-                                        class="flex flex-col gap-2 mt-3 bg-background p-2 rounded-lg border border-secondary">
+                                        class="flex flex-col gap-2 p-2 mt-3 border rounded-lg bg-background border-secondary">
                                         <div class="text-neutral font-outfit">
                                             <input type="radio" name="pekerjaan-ibu" value="Buruh"
                                                 class="radio radio-neutral" /> Buruh
@@ -540,7 +540,7 @@
                         <input type="radio" name="my_tabs_3"
                             class="tab whitespace-nowrap focus:outline-none focus:ring-0 focus:ring-offset-0"
                             aria-label="Step4" />
-                        <div class="tab-content bg-white p-4 border-gray-300 w-full rounded-md">
+                        <div class="w-full p-4 bg-white border-gray-300 rounded-md tab-content">
                             <div class="mb-3 text-center">
                                 <h3 class="pb-3 text-xl font-semibold md:text-2xl text-secondary font-outfit">Data Wali
                                 </h3>
@@ -572,7 +572,7 @@
                                 </label>
                             </div>
                             <div class="mb-3">
-                                <p class="text-sm font-light text-background font-outfit p-4 rounded-md bg-secondary">
+                                <p class="p-4 text-sm font-light rounded-md text-background font-outfit bg-secondary">
                                     Kolom dibawah ini mohon diisi sebenar-benarnya, karena akan menjadi acuan untuk
                                     pengajuan bantuan dari Dinas Pendidikan Kota Bekasi bila memenuhi syarat yang
                                     ditetapkan oleh Dinas Pendidikan Kota Bekasi.</p>
@@ -605,7 +605,7 @@
                                         Pekerjaan
                                     </span>
                                     <div
-                                        class="flex flex-col gap-2 mt-3 bg-background p-2 rounded-lg border border-secondary">
+                                        class="flex flex-col gap-2 p-2 mt-3 border rounded-lg bg-background border-secondary">
                                         <div class="text-neutral font-outfit">
                                             <input type="radio" name="pekerjaan-wali" value="Buruh"
                                                 class="radio radio-neutral" /> Buruh
@@ -708,7 +708,7 @@
                         <input type="radio" name="my_tabs_3"
                             class="tab whitespace-nowrap focus:outline-none focus:ring-0 focus:ring-offset-0"
                             aria-label="Step5" />
-                        <div class="tab-content bg-white p-4 border-gray-300 w-full rounded-md">
+                        <div class="w-full p-4 bg-white border-gray-300 rounded-md tab-content">
                             <div class="mb-3 text-center">
                                 <h3 class="pb-3 text-xl font-semibold md:text-2xl text-secondary font-outfit">Data
                                     Persyaratan</h3>
@@ -721,7 +721,7 @@
                                 <span
                                     class="after:content-['*'] after:ml-0.5 after:text-red-500 block text-base font-medium text-neutral font-outfit">Phas
                                     Foto 3x4</span>
-                                <input type="file" class="file-input file-input-neutral mt-3" name="foto"
+                                <input type="file" class="mt-3 file-input file-input-neutral" name="foto"
                                     required accept="image/*" />
                             </label>
                             <label class="block mb-4">
@@ -729,7 +729,7 @@
                                     class="after:content-['*'] after:ml-0.5 after:text-red-500 block text-base font-medium text-neutral font-outfit">Foto
                                     Akte
                                     Kelahiran</span>
-                                <input type="file" class="file-input file-input-neutral mt-3" name="foto-akte"
+                                <input type="file" class="mt-3 file-input file-input-neutral" name="foto-akte"
                                     required accept="image/*" />
                             </label>
                             <label class="block mb-4">
@@ -737,7 +737,7 @@
                                     class="after:content-['*'] after:ml-0.5 after:text-red-500 block text-base font-medium text-neutral font-outfit">Foto
                                     Kartu
                                     Keluarga (KK)</span>
-                                <input type="file" class="file-input file-input-neutral mt-3" name="foto-kk"
+                                <input type="file" class="mt-3 file-input file-input-neutral" name="foto-kk"
                                     required accept="image/*" />
                             </label>
                             <label class="block mb-4">
@@ -745,7 +745,7 @@
                                     class="after:content-['*'] after:ml-0.5 after:text-red-500 block text-base font-medium text-neutral font-outfit">Foto
                                     KTP
                                     Ayah</span>
-                                <input type="file" class="file-input file-input-neutral mt-3" name="foto-ktp-ayah"
+                                <input type="file" class="mt-3 file-input file-input-neutral" name="foto-ktp-ayah"
                                     accept="image/*" />
                             </label>
                             <label class="block">
@@ -753,7 +753,7 @@
                                     class="after:content-['*'] after:ml-0.5 after:text-red-500 block text-base font-medium text-neutral font-outfit">Foto
                                     KTP
                                     Ibu</span>
-                                <input type="file" class="file-input file-input-neutral mt-3" name="foto-ktp-ibu"
+                                <input type="file" class="mt-3 file-input file-input-neutral" name="foto-ktp-ibu"
                                     accept="image/*" />
                             </label>
                             <label class="block mt-3">
@@ -761,11 +761,11 @@
                                     class="after:ml-0.5 after:text-red-500 block text-base font-medium text-neutral font-outfit">Foto
                                     KTP
                                     Wali</span>
-                                <input type="file" class="file-input file-input-neutral mt-3" name="foto-ktp-wali"
+                                <input type="file" class="mt-3 file-input file-input-neutral" name="foto-ktp-wali"
                                     accept="image/*" />
                             </label>
                             {{-- Button Kirim --}}
-                            <div class="mt-6 flex gap-4 justify-start sm:gap-3">
+                            <div class="flex justify-start gap-4 mt-6 sm:gap-3">
                                 <button type="submit"
                                     class="text-white font-outfit bg-secondary focus:ring-2 focus:outline-none focus:ring-secondary font-medium rounded-lg text-base w-full sm:w-auto px-5 py-2.5 text-center">Submit</button>
                                 <button type="button"
@@ -783,7 +783,7 @@
     {{-- form online PPDB --}}
 
     {{-- footer --}}
-    @include('footer.footer')
+    @include('sd.footer.footer')
     {{-- footer --}}
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
