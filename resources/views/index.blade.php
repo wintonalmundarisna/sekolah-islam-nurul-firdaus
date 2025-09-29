@@ -35,10 +35,7 @@
                 <img src="./assets/logo-new.png" alt="sd islam nurul firdaus" width="150" />
             </a>
         </div>
-        <div class="navbar-end">
-            <a href="/ppdb-online" target="_blank" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Daftar Sekarang</a>
-        </div>
-        </div>
+    </div>
     {{-- navbar --}}
 
     {{-- content --}}

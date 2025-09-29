@@ -36,102 +36,79 @@
     <section class="relative overflow-hidden">
             <!-- Wave atas -->
             <div class="absolute top-0 left-0 z-20 w-full">
-                <img src="/assets/Wave-01.png" alt="wave" class="w-full" />
+                <img src="{{ asset('assets/Wave-01.png') }}" alt="wave" class="w-full" />
             </div>
 
-            <div class="px-4 lg:px-20 md:px-10">
-                <div class="relative">
-                    {{-- carousel --}}
-                    <div class="carousel w-full rounded-lg lg:h-[700px]">
-                        <div id="slide1" class="relative w-full carousel-item">
-                            <img
-                            src="/assets/image-01.png"
-                            class="w-full" />
-                            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                            <a href="#slide9" class="btn btn-circle">❮</a>
-                            <a href="#slide2" class="btn btn-circle">❯</a>
-                            </div>
-                        </div>
-                        <div id="slide2" class="relative w-full carousel-item">
-                            <img
-                            src="/assets/image-02.png"
-                            class="w-full" />
-                            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                            <a href="#slide1" class="btn btn-circle">❮</a>
-                            <a href="#slide3" class="btn btn-circle">❯</a>
-                            </div>
-                        </div>
-                        <div id="slide3" class="relative w-full carousel-item">
-                            <img
-                            src="/assets/image-03.png"
-                            class="w-full" />
-                            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                            <a href="#slide2" class="btn btn-circle">❮</a>
-                            <a href="#slide4" class="btn btn-circle">❯</a>
-                            </div>
-                        </div>
-                        <div id="slide4" class="relative w-full carousel-item">
-                            <img
-                            src="/assets/image-04.png"
-                            class="w-full" />
-                            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                            <a href="#slide3" class="btn btn-circle">❮</a>
-                            <a href="#slide5" class="btn btn-circle">❯</a>
-                            </div>
-                        </div>
-                        <div id="slide5" class="relative w-full carousel-item">
-                            <img
-                            src="/assets/image-05.png"
-                            class="w-full" />
-                            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                            <a href="#slide4" class="btn btn-circle">❮</a>
-                            <a href="#slide6" class="btn btn-circle">❯</a>
-                            </div>
-                        </div>
-                        <div id="slide6" class="relative w-full carousel-item">
-                            <img
-                            src="/assets/image-06.png"
-                            class="w-full" />
-                            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                            <a href="#slide5" class="btn btn-circle">❮</a>
-                            <a href="#slide7" class="btn btn-circle">❯</a>
-                            </div>
-                        </div>
-                        <div id="slide7" class="relative w-full carousel-item">
-                            <img
-                            src="/assets/image-07.png"
-                            class="w-full" />
-                            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                            <a href="#slide6" class="btn btn-circle">❮</a>
-                            <a href="#slide8" class="btn btn-circle">❯</a>
-                            </div>
-                        </div>
-                        <div id="slide8" class="relative w-full carousel-item">
-                            <img
-                            src="/assets/image-08.png"
-                            class="w-full" />
-                            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                            <a href="#slide8" class="btn btn-circle">❮</a>
-                            <a href="#slide1" class="btn btn-circle">❯</a>
-                            </div>
-                        </div>
-                        <div id="slide9" class="relative w-full carousel-item">
-                            <img
-                            src="/assets/image-09.png"
-                            class="w-full" />
-                            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                            <a href="#slide3" class="btn btn-circle">❮</a>
-                            <a href="#slide1" class="btn btn-circle">❯</a>
-                            </div>
-                        </div>
-                    </div>
-                    {{-- carousel --}}
+            <div id="indicators-carousel" class="relative z-0 w-full" data-carousel="static">
+            <!-- Carousel wrapper -->
+            <div class="relative h-56 overflow-hidden rounded-lg md:h-96 lg:h-[700px]">
+                <!-- Item 1 -->
+                <div class="hidden duration-700 ease-in-out" data-carousel-item="active">
+                    <img src="../../assets/image-01.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="image-carousel">
+                </div>
+                <!-- Item 2 -->
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="../../assets/image-02.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="image-carousel">
+                </div>
+                <!-- Item 3 -->
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="../../assets/image-03.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="image-carousel">
+                </div>
+                <!-- Item 4 -->
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="../../assets/image-04.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="image-carousel">
+                </div>
+                <!-- Item 5 -->
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="../../assets/image-05.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="image-carousel">
+                </div>
+                <!-- Item 6 -->
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="../../assets/image-06.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="image-carousel">
+                </div>
+                <!-- Item 7 -->
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="../../assets/image-07.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="image-carousel">
+                </div>
+                <!-- Item 8 -->
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="../../assets/image-08.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="image-carousel">
+                </div>
+                <!-- Item 9 -->
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="../../assets/image-09.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="image-carousel">
                 </div>
             </div>
+            <!-- Slider indicators -->
+            <div class="absolute z-30 flex space-x-3 -translate-x-1/2 rtl:space-x-reverse bottom-5 left-1/2">
+                <button type="button" class="w-3 h-3 rounded-full" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
+                <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
+                <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 3" data-carousel-slide-to="2"></button>
+                <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 4" data-carousel-slide-to="3"></button>
+                <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 5" data-carousel-slide-to="4"></button>
+            </div>
+            <!-- Slider controls -->
+            <button type="button" class="absolute top-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer start-0 group focus:outline-none" data-carousel-prev>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+                    <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/>
+                    </svg>
+                    <span class="sr-only">Previous</span>
+                </span>
+            </button>
+            <button type="button" class="absolute top-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer end-0 group focus:outline-none" data-carousel-next>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+                    <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
+                    </svg>
+                    <span class="sr-only">Next</span>
+                </span>
+            </button>
+        </div>
 
         <!-- Wave bawah -->
-        <div class="absolute bottom-0 left-0 w-full">
-            <img src="/assets/Wave-02.png" alt="wave" class="w-full" />
+        <div class="absolute bottom-0 left-0 z-20 w-full">
+            <img src="{{ asset('assets/Wave-02.png') }}" alt="wave" class="w-full" />
         </div>
     </section>
     {{-- hero --}}
@@ -207,7 +184,7 @@
 
         <div class="flex flex-col items-center justify-center gap-10 lg:flex-row">
             <div class="w-full lg:w-1/2">
-                <img src="/assets/image-kepsek.png" alt="kepsek" class="w-full mx-auto md:w-1/2 lg:w-svw lg:mx-0">
+                <img src="/assets/image-kepsek.png" alt="kepsek" class="w-full mx-auto md:w-3/4 lg:mx-0">
             </div>
             <div class="w-full lg:w-1/2">
                 <div class="rounded-lg shadow-lg bg-accent rotate-2">
