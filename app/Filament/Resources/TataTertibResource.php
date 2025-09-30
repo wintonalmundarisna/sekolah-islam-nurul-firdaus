@@ -36,6 +36,7 @@ class TataTertibResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('judul_tata_tertib')
                             ->required()
+                            ->label('Judul Tata Tertib')
                             ->maxLength(100),
                         Forms\Components\FileUpload::make('dokumen')
                             ->disk('public')
@@ -44,8 +45,11 @@ class TataTertibResource extends Resource
                             ])
                             ->directory('tata_tertib')
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['judul_tata_tertib'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
                             ->unique()
                             ->openable()

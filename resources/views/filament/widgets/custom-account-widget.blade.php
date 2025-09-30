@@ -1,4 +1,5 @@
-<div x-data="{ open: false }" class="relative w-full max-w-sm bg-white dark:bg-gray-900 rounded-lg shadow-md px-4 py-3 flex items-center gap-3 transition-all">
+<div x-data="{ open: false }"
+    class="relative w-full bg-white dark:bg-gray-900 rounded-lg shadow-md px-4 py-3 flex items-center gap-3 transition-all border border-gray-200/50 dark:border-black/50">
 
     {{-- Avatar --}}
     <div class="relative shrink-0">
@@ -7,7 +8,8 @@
             class="w-14 h-14 rounded-full border-2 border-white dark:border-gray-800 shadow ring-2 ring-indigo-500">
 
         {{-- Online indicator --}}
-        <span class="absolute bottom-0 right-0 block w-3 h-3 bg-green-500 border-2 border-white dark:border-gray-800 rounded-full"></span>
+        <span
+            class="absolute bottom-0 right-0 block w-3 h-3 bg-green-500 border-2 border-white dark:border-gray-800 rounded-full"></span>
     </div>
 
     {{-- Info --}}
@@ -29,8 +31,7 @@
             class="flex items-center justify-center w-9 h-9 bg-gray-100 dark:bg-gray-800 rounded-full hover:ring-2 ring-indigo-500 transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-700 dark:text-white" fill="none"
                 viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M5 12h14M5 12l4-4m-4 4l4 4" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l4-4m-4 4l4 4" />
             </svg>
         </button>
 
@@ -47,7 +48,6 @@
             </a>
             <form method="POST" action="{{ route('filament.admin.auth.logout') }}">
                 @csrf
-                {{-- @method('POST') --}}
                 <button type="submit"
                     class="w-full text-left flex items-center px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-white transition">
                     🚪 Keluar
@@ -58,4 +58,3 @@
 </div>
 
 {{-- done --}}
-

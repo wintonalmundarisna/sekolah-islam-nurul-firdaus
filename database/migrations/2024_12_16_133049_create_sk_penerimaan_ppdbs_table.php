@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('sk_penerimaan_ppdbs', function (Blueprint $table) {
             $table->id();
             $table->string('judul', 100);
-            $table->string('surat_keputusan', 100)->unique();
+            $table->string('surat_keputusan', 255)->unique();
             $table->timestamps();
         });
     }

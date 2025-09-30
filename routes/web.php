@@ -38,6 +38,8 @@ use Illuminate\Support\Facades\Response;
 // use PDF;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\GlobalLogoutController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -51,6 +53,13 @@ use Illuminate\Support\Facades\Log;
 */
 
 Route::redirect('/laravel/login', '/admin/login')->name('login');
+
+Route::post('/admin/logout', GlobalLogoutController::class)
+    ->name('filament.admin.auth.logout');
+
+Route::post('/tk/logout', GlobalLogoutController::class)
+    ->name('filament.tk.auth.logout');
+
 
 Route::get('/', function () {
     return view('index');
@@ -247,11 +256,33 @@ Route::get('/yayasan/ppdb/ppdb-online', function () {
 });
 // PPDB
 
+// Route::get('/yayasan/kesiswaan/daftar-peserta-didik', function () {
+//     return view('yayasan.kesiswaan.daftar-peserta-didik', [
+//         'data' => PesertaDidik::get()
+//     ]);
+// });
+
 Route::get('/yayasan/kesiswaan/daftar-peserta-didik', function () {
-    return view('yayasan.kesiswaan.daftar-peserta-didik', [
-        'data' => PesertaDidik::get()
-    ]);
+    if (request()->has('foto')) {
+        $filename = request()->get('foto');
+
+        // Cegah double 'private/' di path
+        $relativePath = str_starts_with($filename, 'private/') ? $filename : 'private/' . $filename;
+        $fullPath = storage_path('app/' . $relativePath);
+
+        if (!file_exists($fullPath)) {
+            $fullPath = public_path('images/default.jpg');
+        }
+
+        $mimeType = mime_content_type($fullPath) ?: 'image/jpeg';
+        return response()->file($fullPath, ['Content-Type' => $mimeType]);
+    }
+
+    $data = \App\Models\PesertaDidik::get();
+    return view('yayasan.kesiswaan.daftar-peserta-didik', compact('data'));
 });
+
+
 
 Route::post('/yayasan/kontak/pesan', function (Request $request) {
     $data = [
@@ -276,51 +307,6 @@ Route::get('/show-pdf/{id}', function (Request $request, $id) {
     ]);
 });
 
-// filament preview
-// foto peserta
-// Route::get('/preview/foto/{path}', function ($path) {
-//     $decodedPath = urldecode($path); // penting kalau ada spasi atau karakter khusus
-
-//     if (!Storage::disk('local')->exists($decodedPath)) {
-//         abort(404);
-//     }
-
-//     return response()->file(storage_path('app/' . $decodedPath));
-// })->where('path', '.*')->name('preview.foto');
-
-// akte
-// Route::get('/preview/akte/{filename}', function ($filename) {
-//     $path = 'private/akte-peserta-didik/' . $filename;
-
-//     if (!Storage::disk('local')->exists($path)) {
-//         abort(404);
-//     }
-
-//     return response()->file(storage_path('app/' . $path));
-// })->name('preview.akte');
-
-// kk
-// Route::get('/preview/kk/{filename}', function ($filename) {
-//     $path = 'private/kk-peserta-didik/' . $filename;
-
-//     if (!Storage::disk('local')->exists($path)) {
-//         abort(404);
-//     }
-
-//     return response()->file(storage_path('app/' . $path));
-// })->name('preview.kk');
-
-// ktp
-// Route::get('/preview/ktp/{filename}', function ($filename) {
-//     $path = 'private/ortu-peserta-didik/' . $filename;
-
-//     if (!Storage::disk('local')->exists($path)) {
-//         abort(404);
-//     }
-
-//     return response()->file(storage_path('app/' . $path));
-// })->name('preview.ktp');
-
 Route::get('/preview/{jenis}/{filename}', function ($jenis, $filename) {
     $folderMap = [
         'foto' => 'private/foto-peserta-didik',
@@ -340,6 +326,4 @@ Route::get('/preview/{jenis}/{filename}', function ($jenis, $filename) {
         ? response()->file($path)
         : response()->file($fallback);
 })->name('preview.gambar');
-
-
 // done

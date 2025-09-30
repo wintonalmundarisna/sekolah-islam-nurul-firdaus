@@ -49,9 +49,12 @@ class KalenderAkademikResource extends Resource
                             ])
                             ->directory('kalender')
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
-                            )
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['tahun_ajaran'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
+                            )            
                             ->unique()
                             ->openable()
                             ->previewable(true)

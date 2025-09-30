@@ -35,7 +35,7 @@ class MplsResource extends Resource
     protected static ?string $navigationLabel = 'MPLS';
     protected static ?int $navigationSort = 7;
     protected static ?string $navigationIcon = 'heroicon-o-home-modern';
-    protected static ?string $navigationGroup = 'Galeri';
+    protected static ?string $navigationGroup = 'Galeri SD';
     protected static ?string $panel = 'MPLS';
 
     public static function form(Form $form): Form
@@ -61,8 +61,11 @@ class MplsResource extends Resource
                             ->maxSize(512000)
                             ->preserveFilenames() // ambil nama file ori
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['judul'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
                     ])
             ]);
@@ -74,6 +77,7 @@ class MplsResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('judul')
                     ->sortable()
+                    ->limit(30)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('dokumentasi')
                     ->formatStateUsing(function ($state) {

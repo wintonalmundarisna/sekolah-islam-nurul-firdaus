@@ -42,40 +42,17 @@ class PenerimaanPpdbResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-list';
     protected static ?string $slug = 'penerimaan-ppdb';
     protected static ?string $navigationLabel = 'Penerimaan PPDB';
-    protected static ?string $navigationGroup = 'PPDB';
+    protected static ?string $navigationGroup = 'PPDB SD';
     protected static ?string $label = 'Data PPDB';
 
     protected static ?int $navigationSort = 3;
 
     public static function form(Form $form): Form
     {
-
         return $form
         ->schema([
             Section::make()
                 ->schema([
-                    // FileUpload::make('foto')
-                    //     ->label('Foto Peserta Didik')
-                    //     ->image()
-                    //     ->disk('public')
-                    //     ->directory('peserta-didik')
-                    //     ->columnSpanFull()
-                    //     ->imageEditorAspectRatios([
-                    //         null, // ada button bebas crop
-                    //         '16:9',
-                    //         '4:3',
-                    //         '1:1',
-                    //     ])
-                    //     ->imageEditor()
-                    //     ->getUploadedFileNameForStorageUsing(
-                    //         fn(TemporaryUploadedFile $file, $component): string => 
-                    //             substr(Str::uuid(), 0, 5)             // 5 digit UUID
-                    //             . '-foto-'                             // jenis file
-                    //             . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
-                    //             . '.' . $file->getClientOriginalExtension() // ekstensi
-                    //     )
-                    //     ->enableDownload()
-                    //     ->imageEditorMode(2),
                     FileUpload::make('foto')
                         ->label('Foto Peserta Didik')
                         ->image()
@@ -690,6 +667,7 @@ class PenerimaanPpdbResource extends Resource
                 // ->defaultImageUrl(asset('assets/default-teacher.jpg')), // udah dipasang di model
             TextColumn::make('nama')
                 ->sortable()
+                ->limit(40)
                 ->searchable(),
             TextColumn::make('jk')
                 ->label('Jenis Kelamin')
@@ -697,6 +675,7 @@ class PenerimaanPpdbResource extends Resource
                 ->searchable(),
             TextColumn::make('sekolah-asal')
                 ->label('Sekolah Asal')
+                ->limit(40)
                 ->sortable()
                 ->searchable(),
         ])

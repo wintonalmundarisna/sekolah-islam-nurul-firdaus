@@ -36,7 +36,7 @@ class PesantrenKilatResource extends Resource
     protected static ?string $navigationLabel = 'Pesantren Kilat';
     protected static ?int $navigationSort = 3;
     protected static ?string $navigationIcon = 'heroicon-o-bolt';
-    protected static ?string $navigationGroup = 'Galeri';
+    protected static ?string $navigationGroup = 'Galeri SD';
     protected static ?string $panel = 'Pesantren Kilat';
 
 
@@ -63,8 +63,11 @@ class PesantrenKilatResource extends Resource
                             ->maxSize(512000)
                             ->preserveFilenames() // ambil nama file ori
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['judul'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
                     ])
             ]);
@@ -75,6 +78,7 @@ class PesantrenKilatResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('judul')
+                    ->limit(40)
                     ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('dokumentasi')

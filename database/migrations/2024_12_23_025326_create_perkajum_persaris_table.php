@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('perkajum_persaris', function (Blueprint $table) {
             $table->id();
             $table->string('judul', 100);
-            $table->string('dokumentasi', 100);
+            $table->string('dokumentasi', 255);
             $table->timestamps();
         });
     }

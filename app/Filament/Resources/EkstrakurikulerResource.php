@@ -26,7 +26,7 @@ class EkstrakurikulerResource extends Resource
     protected static ?string $navigationLabel = 'Ekstrakurikuler';
     protected static ?int $navigationSort = 4;
     protected static ?string $navigationIcon = 'heroicon-o-puzzle-piece';
-    protected static ?string $navigationGroup = 'Program Sekolah';
+    protected static ?string $navigationGroup = 'Program Sekolah SD';
     protected static ?string $panel = 'Ekstrakurikuler';
 
     public static function form(Form $form): Form
@@ -38,10 +38,16 @@ class EkstrakurikulerResource extends Resource
                         Forms\Components\TextInput::make('nama_ekstrakurikuler')
                             ->label('Nama Ekstrakurikuler')
                             ->required()
+                            ->validationMessages([
+                                'required' => 'Wajib diisi!',
+                            ])
                             ->maxLength(255),
                         Forms\Components\FileUpload::make('foto')
                             ->label('Dokumentasi Ekstrakurikuler')
                             ->required()
+                            ->validationMessages([
+                                'required' => 'Wajib diisi!',
+                            ])
                             ->acceptedFileTypes(['image/*', 'video/*'])
                             ->downloadable()
                             ->previewable(true)
@@ -50,10 +56,17 @@ class EkstrakurikulerResource extends Resource
                             ->disk('public')
                             ->directory('program-skolah/ekstrakurikuler')
                             ->preserveFilenames() // ambil nama file ori
+                            // ->getUploadedFileNameForStorageUsing(
+                            //     fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                            //         ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                            // ),
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
-                            ),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['nama_ekstrakurikuler'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
+                            )
                     ])
             ]);
     }

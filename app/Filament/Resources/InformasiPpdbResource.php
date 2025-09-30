@@ -23,12 +23,12 @@ class InformasiPpdbResource extends Resource
 {
     protected static ?string $model = InformasiPpdb::class;
 
-    protected static ?string $slug = 'informasi';
+    protected static ?string $slug = 'informasi-ppdb';
     protected static ?string $label = 'Data Informasi';
     protected static ?string $navigationLabel = 'Informasi';
     protected static ?int $navigationSort = 2;
     protected static ?string $navigationIcon = 'heroicon-o-information-circle';
-    protected static ?string $navigationGroup = 'PPDB';
+    protected static ?string $navigationGroup = 'PPDB SD';
     protected static ?string $panel = 'Informasi';
 
     public static function form(Form $form): Form
@@ -63,6 +63,7 @@ class InformasiPpdbResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('judul_informasi')
                     ->label('Judul Informasi')
+                    ->limit(40)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('isi_informasi')
                     ->label('Isi Informasi')

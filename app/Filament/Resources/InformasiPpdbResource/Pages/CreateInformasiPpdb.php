@@ -29,7 +29,7 @@ class CreateInformasiPpdb extends CreateRecord
     {
         return $table->headerActions([
             CreateAction::make()->cancelAction(
-                fn() => redirect('/informasi')
+                fn() => redirect('/informasi-ppdb')
             ),
         ]);
     }

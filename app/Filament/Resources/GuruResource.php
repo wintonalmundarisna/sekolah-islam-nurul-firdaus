@@ -37,7 +37,7 @@ class GuruResource extends Resource
     protected static ?string $navigationLabel = 'Guru';
     protected static ?int $navigationSort = 2;
     protected static ?string $navigationIcon = 'heroicon-o-users';
-    protected static ?string $navigationGroup = 'Kesiswaan';
+    protected static ?string $navigationGroup = 'Kesiswaan SD';
     protected static ?string $panel = 'Guru';
 
     public static function form(Form $form): Form
@@ -58,9 +58,16 @@ class GuruResource extends Resource
                             ])
                             ->imageEditor()
                             ->imageEditorMode(2)
+                            // ->getUploadedFileNameForStorageUsing(
+                            //     fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                            //         ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                            // ),
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             ),
                         TextInput::make('nama')
                             ->required()
@@ -324,10 +331,12 @@ class GuruResource extends Resource
                     ->circular(),
                 TextColumn::make('nama')
                     ->sortable()
+                    ->limit(40)
                     ->markdown(true)
                     ->searchable(),
                 TextColumn::make('jenis-ptk')
                     ->label('Jenis PTK')
+                    ->limit(20)
                     ->searchable(),
                 TextColumn::make('jabatan')
                     ->label('Jabatan')

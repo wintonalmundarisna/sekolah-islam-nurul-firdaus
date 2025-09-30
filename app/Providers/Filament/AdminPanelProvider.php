@@ -34,13 +34,17 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->colors([
+                'primary' => Color::Lime,
+            ])
             ->login(\Filament\Pages\Auth\Login::class)
             // ->login(\Filament\Pages\Auth\Register::class)
             ->profile()
+            // ->middleware(['auth'])
             ->darkModeBrandLogo(asset('assets/logo-new.png'))
             ->brandLogo(asset('assets/logo-new.png'))
             ->favicon(asset('assets/fav-icon.png'))
-            ->brandName('SDI NUFIS')
+            ->brandName('NUFIS')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path(path: 'Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
@@ -49,11 +53,11 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 // Widgets\AccountWidget::class,
-                // Widgets\FasilitasChart::class,
                 // Widgets\FilamentInfoWidget::class,
                 \App\Filament\Widgets\CustomAccountWidget::class,
                 ExcelCacheCleanerWidget::class,
-                Widgets\StatsOverviewWidget::class
+                Widgets\StatsOverviewWidget::class,
+                // Widgets\FasilitasChart::class,
             ])
             ->plugin(
                 \Hasnayeen\Themes\ThemesPlugin::make()
@@ -71,16 +75,25 @@ class AdminPanelProvider extends PanelProvider
                 SetTheme::class
             ])
             ->navigationGroups([
-                'Program Sekolah',
-                'Kurikulum',
-                'Kesiswaan',
-                'Informasi',
-                'Galeri',
-                'PPDB',
+                'Program Sekolah SD',
+                'Kurikulum SD',
+                'Kesiswaan SD',
+                'Informasi SD',
+                'Galeri SD',
+                'PPDB SD',
+                'Pindah Panel',
                 // 'Peserta Didik',
             ])
             ->authMiddleware([
                 Authenticate::class,
+            ])
+            
+            ->navigationItems([
+                NavigationItem::make('TK')
+                    ->url('/tk') // atau route ke panel TK
+                    ->icon('heroicon-o-academic-cap')
+                    ->group('Pindah Panel')
+                    ->sort(1), // opsional, untuk urutan
             ]);
     }
 }

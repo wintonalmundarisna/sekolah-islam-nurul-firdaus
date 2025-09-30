@@ -35,7 +35,7 @@ class FieldTripResource extends Resource
     protected static ?string $navigationLabel = 'Field Trip';
     protected static ?int $navigationSort = 10;
     protected static ?string $navigationIcon = 'heroicon-o-truck';
-    protected static ?string $navigationGroup = 'Galeri';
+    protected static ?string $navigationGroup = 'Galeri SD';
     protected static ?string $panel = 'Field Trip';
 
 
@@ -62,8 +62,11 @@ class FieldTripResource extends Resource
                             ->maxSize(512000)
                             ->preserveFilenames() // ambil nama file ori
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['judul'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
                     ])
             ]);
@@ -75,6 +78,7 @@ class FieldTripResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('judul')
                     ->sortable()
+                    ->limit(40)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('dokumentasi')
                     ->formatStateUsing(function ($state) {

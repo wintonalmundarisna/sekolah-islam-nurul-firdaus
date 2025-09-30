@@ -35,7 +35,7 @@ class KurbanResource extends Resource
     protected static ?string $navigationLabel = 'Qurban';
     protected static ?int $navigationSort = 2;
     protected static ?string $navigationIcon = 'heroicon-o-bell';
-    protected static ?string $navigationGroup = 'Galeri';
+    protected static ?string $navigationGroup = 'Galeri SD';
     protected static ?string $panel = 'Qurban';
 
 
@@ -62,8 +62,11 @@ class KurbanResource extends Resource
                             ->directory('galeri/qurban')
                             ->preserveFilenames() // ambil nama file ori
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['judul'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
                     ])
             ]);
@@ -74,6 +77,7 @@ class KurbanResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('judul')
+                    ->limit(40)
                     ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('dokumentasi')

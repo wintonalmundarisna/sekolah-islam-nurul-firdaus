@@ -36,7 +36,7 @@ class KegiatanLuarResource extends Resource
     protected static ?string $navigationLabel = 'Kegiatan Luar';
     protected static ?int $navigationSort = 2;
     protected static ?string $navigationIcon = 'heroicon-o-map-pin';
-    protected static ?string $navigationGroup = 'Informasi';
+    protected static ?string $navigationGroup = 'Informasi SD';
     protected static ?string $panel = 'Kegiatan Luar';
     public static function form(Form $form): Form
     {
@@ -57,10 +57,13 @@ class KegiatanLuarResource extends Resource
                             ->image()
                             ->disk('public')
                             ->directory('informasi/kegiatan-luar')
-                            ->preserveFilenames() // ambil nama file ori
+                            ->preserveFilenames() // ambil nama file ori                            
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['nama_kegiatan'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
                             ->imageEditorAspectRatios([
                                 null, // ada button bebas crop
@@ -82,6 +85,7 @@ class KegiatanLuarResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('nama_kegiatan')
+                    ->limit(30)
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('foto_kegiatan')
                     ->searchable(),

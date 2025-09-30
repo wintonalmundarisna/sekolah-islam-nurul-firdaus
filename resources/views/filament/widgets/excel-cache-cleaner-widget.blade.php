@@ -1,7 +1,8 @@
 <x-filament::widget>
     @php $stats = $this->getCacheStats(); @endphp
 
-    <div class="bg-white dark:bg-gray-800 shadow-md rounded-lg p-6 space-y-4">
+    <div class="bg-white border border-gray-200/50 dark:border-black/50 dark:bg-gray-900 shadow-md rounded-lg p-6 space-y-4">
+
         <div class="flex items-center space-x-3">
             <svg class="w-7 h-7 text-yellow-500" fill="none" stroke="currentColor" stroke-width="2" 
                  viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

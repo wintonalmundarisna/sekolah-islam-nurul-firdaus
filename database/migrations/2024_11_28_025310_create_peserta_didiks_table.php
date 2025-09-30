@@ -44,7 +44,7 @@ return new class extends Migration
             $table->string('pekerjaan-ayah', 100)->nullable();
             $table->string('penghasilan-ayah')->nullable();
             $table->string('nik-ayah', 50)->nullable();
-            $table->string('foto-ktp-ayah', 100)->nullable();
+            $table->string('foto-ktp-ayah', 255)->nullable();
             $table->string('nama-ibu', 100);
             $table->string('tahun-lahir-ibu', 5)->nullable();
             $table->string('hp-ibu', 100)->nullable();
@@ -52,7 +52,7 @@ return new class extends Migration
             $table->string('pekerjaan-ibu', 100)->nullable();
             $table->string('penghasilan-ibu')->nullable();
             $table->string('nik-ibu', 50)->nullable();
-            $table->string('foto-ktp-ibu', 100)->nullable();
+            $table->string('foto-ktp-ibu', 255)->nullable();
             $table->string('nama-wali', 100)->nullable();
             $table->string('tahun-lahir-wali', 5)->nullable();
             $table->string('hp-wali', 100)->nullable();
@@ -60,7 +60,7 @@ return new class extends Migration
             $table->string('pekerjaan-wali', 100)->nullable();
             $table->string('penghasilan-wali')->nullable();
             $table->string('nik-wali', 50)->nullable();
-            $table->string('foto-ktp-wali', 100)->nullable();
+            $table->string('foto-ktp-wali', 255)->nullable();
             $table->string('rombel-saat-ini', 50)->nullable();
             $table->string('no-ujian-nasional', 50)->nullable();
             $table->string('no-seri-ijazah', 100)->nullable();
@@ -69,7 +69,7 @@ return new class extends Migration
             $table->string('nama-di-kip', 100)->nullable();
             $table->string('no-kks', 50)->nullable();
             $table->string('no-akta-lahir', 100)->nullable();
-            $table->string('foto-akte', 100)->nullable();
+            $table->string('foto-akte', 255)->nullable();
             $table->string('bank', 100)->nullable();
             $table->string('no-rekening-bank', 100)->nullable();
             $table->string('rekening-atas-nama', 100)->nullable();
@@ -81,7 +81,7 @@ return new class extends Migration
             $table->string('lintang', 100)->nullable();
             $table->string('bujur', 100)->nullable();
             $table->string('no-kk', 50)->nullable();
-            $table->string('foto-kk', 50)->nullable();
+            $table->string('foto-kk', 255)->nullable();
             $table->string('berat-badan', 10);
             $table->string('tinggi-badan', 10);
             $table->string('lingkar-kepala', 10)->nullable();

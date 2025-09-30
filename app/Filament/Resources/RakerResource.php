@@ -36,7 +36,7 @@ class RakerResource extends Resource
     protected static ?string $navigationLabel = 'RAKER';
     protected static ?int $navigationSort = 9;
     protected static ?string $navigationIcon = 'heroicon-o-chat-bubble-left-ellipsis';
-    protected static ?string $navigationGroup = 'Galeri';
+    protected static ?string $navigationGroup = 'Galeri SD';
     protected static ?string $panel = 'RAKER';
 
 
@@ -63,8 +63,11 @@ class RakerResource extends Resource
                             ->maxSize(512000)
                             ->preserveFilenames() // ambil nama file ori
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['judul'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
                     ])
             ]);
@@ -76,6 +79,7 @@ class RakerResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('judul')
                     ->sortable()
+                    ->limit(40)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('dokumentasi')
                     ->formatStateUsing(function ($state) {

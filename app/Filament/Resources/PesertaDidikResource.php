@@ -43,7 +43,7 @@ class PesertaDidikResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
     protected static ?string $slug = 'peserta-didik';
     protected static ?string $navigationLabel = 'Peserta Didik';
-    protected static ?string $navigationGroup = 'Kesiswaan';
+    protected static ?string $navigationGroup = 'Kesiswaan SD';
     protected static ?string $label = 'Data Peserta Didik';
 
     protected static ?int $navigationSort = 4;
@@ -54,28 +54,6 @@ class PesertaDidikResource extends Resource
             ->schema([
                 Section::make()
                     ->schema([
-                        // FileUpload::make('foto')
-                        //     ->label('Foto Peserta Didik')
-                        //     ->image()
-                        //     ->disk('public')
-                        //     ->directory('peserta-didik')
-                        //     ->columnSpanFull()
-                        //     ->imageEditorAspectRatios([
-                        //         null, // ada button bebas crop
-                        //         '16:9',
-                        //         '4:3',
-                        //         '1:1',
-                        //     ])
-                        //     ->imageEditor()
-                        //     ->getUploadedFileNameForStorageUsing(
-                        //         fn(TemporaryUploadedFile $file, $component): string => 
-                        //             substr(Str::uuid(), 0, 5)             // 5 digit UUID
-                        //             . '-foto-'                             // jenis file
-                        //             . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
-                        //             . '.' . $file->getClientOriginalExtension() // ekstensi
-                        //     )
-                        //     ->enableDownload()
-                        //     ->imageEditorMode(2),
                         FileUpload::make('foto')
                             ->label('Foto Peserta Didik')
                             ->image()
@@ -661,6 +639,7 @@ class PesertaDidikResource extends Resource
                     // ->defaultImageUrl(asset('assets/default-teacher.jpg')), // udah dipasang di model
                 TextColumn::make('nama')
                     ->sortable()
+                    ->limit(30)
                     ->searchable(),
                 TextColumn::make('nipd')
                     ->label('NIPD')
@@ -696,16 +675,6 @@ class PesertaDidikResource extends Resource
                                 ->fromModel(PesertaDidik::class)
                                 ->except(['id', 'created_at', 'updated_at']),
                         ]),
-                        // bersihkan cache
-                        // ->after(function () {
-                        //     $files = File::allFiles(storage_path('framework/cache/data'));
-                    
-                        //     foreach ($files as $file) {
-                        //         if ($file->getMTime() < now()->subMinutes(5)->timestamp) {
-                        //             File::delete($file);
-                        //         }
-                        //     }
-                        // }),
                     
                 BulkAction::make('exportImages')
                     ->label('Export Gambar')
@@ -736,8 +705,7 @@ class PesertaDidikResource extends Resource
                                             : storage_path('app/' . $relativePath);
 
                                         if (file_exists($imagePath) && is_readable($imagePath)) {
-                                            // Ganti slash '/' dengan underscore '_' untuk nama file di ZIP
-                                            // $fileNameInZip = str_replace('/', '_', $relativePath);
+                                            // Ganti / jadi _
                                             $fileNameInZip = str_replace('/', '_', $relativePath);
 
                                             if (!$zip->addFile($imagePath, $fileNameInZip)) {

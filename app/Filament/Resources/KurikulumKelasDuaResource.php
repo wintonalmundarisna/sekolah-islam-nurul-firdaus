@@ -20,7 +20,7 @@ class KurikulumKelasDuaResource extends Resource
 {
     protected static ?string $model = KurikulumKelasDua::class;
 
-    protected static ?string $navigationGroup = 'Kurikulum';
+    protected static ?string $navigationGroup = 'Kurikulum SD';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $slug = 'kurikulum-kelas-dua';
     protected static ?string $label = 'Data Kurikulum Kelas Dua';

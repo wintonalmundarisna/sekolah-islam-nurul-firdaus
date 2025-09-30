@@ -15,4 +15,10 @@ class CustomAccountWidget extends Widget
     {
         return Auth::user();
     }
+
+    protected function getLogoutFormAction(): string
+    {
+        // Wajib POST ke route logout bawaan Filament
+        return route('filament.admin.auth.logout');
+    }
 }

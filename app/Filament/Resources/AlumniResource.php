@@ -35,7 +35,7 @@ class AlumniResource extends Resource
     protected static ?string $navigationLabel = 'Alumni';
     protected static ?int $navigationSort = 4;
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
-    protected static ?string $navigationGroup = 'Informasi';
+    protected static ?string $navigationGroup = 'Informasi SD';
     protected static ?string $panel = 'Alumni';
 
 
@@ -67,9 +67,16 @@ class AlumniResource extends Resource
                             ])
                             ->imageEditor()
                             ->imageEditorMode(2)
+                            // ->getUploadedFileNameForStorageUsing(
+                            //     fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                            //         ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                            // ),
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['angkatan'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             ),
                         Forms\Components\TextInput::make('angkatan')
                             ->required()

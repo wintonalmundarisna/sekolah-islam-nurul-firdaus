@@ -29,8 +29,8 @@ class EditGuru extends EditRecord
         ];
     
         foreach ($fieldsToCheck as $field) {
-            if (isset($data[$field]) && !str_starts_with($data[$field], '@')) {
-                $data[$field] = '@ ' . $data[$field];
+            if (isset($data[$field]) && !str_starts_with($data[$field], "'")) {
+                $data[$field] = "' " . $data[$field];
             }
         }
     

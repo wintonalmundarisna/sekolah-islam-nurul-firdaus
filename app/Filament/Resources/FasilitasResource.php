@@ -35,7 +35,7 @@ class FasilitasResource extends Resource
     protected static ?string $navigationLabel = 'Fasilitas';
     protected static ?int $navigationSort = 3;
     protected static ?string $navigationIcon = 'heroicon-o-building-office-2';
-    protected static ?string $navigationGroup = 'Informasi';
+    protected static ?string $navigationGroup = 'Informasi SD';
     protected static ?string $panel = 'Fasilitas';
 
 
@@ -62,9 +62,16 @@ class FasilitasResource extends Resource
                             ->disk('public')
                             ->directory('informasi/fasilitas')
                             ->preserveFilenames() // ambil nama file ori
+                            // ->getUploadedFileNameForStorageUsing(
+                            //     fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                            //         ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                            // )
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['nama_fasilitas'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
                             ->imageEditorAspectRatios([
                                 null, // ada button bebas crop

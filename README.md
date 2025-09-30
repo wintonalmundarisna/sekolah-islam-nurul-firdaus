@@ -1,7 +1,9 @@
 ## Tentang Projek
+
 Ini adalah projek nyata untuk membuat aplikasi website sekolah dasar menggunakan LARAVEL 10, Tailwind, DaisyUI, dan MySQL
 
 ## Cara Pakai
+
 1. Clone
 2. Ketik pada terminal "npm install"
 3. Ketik "composer install"
@@ -11,3 +13,5 @@ Ini adalah projek nyata untuk membuat aplikasi website sekolah dasar menggunakan
 7. Jika ada error key generate, copas perintah key generate tsb lalu paste di terminal
 8. Ketik "npm run dev"
 9. Buka terminal baru, lalu ketik "php artisan serve" (Buka localhost yang ditampilkan di terminal pada pencarian browser)
+
+<!-- update -->

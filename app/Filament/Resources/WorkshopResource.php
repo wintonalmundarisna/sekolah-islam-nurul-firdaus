@@ -10,9 +10,9 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\Log;
 use Filament\Forms\Components\Section;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Illuminate\Support\Str;
@@ -37,7 +37,7 @@ class WorkshopResource extends Resource
     protected static ?string $navigationLabel = 'Workshop';
     protected static ?int $navigationSort = 1;
     protected static ?string $navigationIcon = 'heroicon-o-presentation-chart-bar';
-    protected static ?string $navigationGroup = 'Galeri';
+    protected static ?string $navigationGroup = 'Galeri SD';
     protected static ?string $panel = 'Galeri';
 
 
@@ -48,8 +48,7 @@ class WorkshopResource extends Resource
                 Section::make()
                     ->schema([
                         Forms\Components\TextInput::make('judul')
-                            ->required()
-                            ->maxLength(100),
+                            ->required(),
                         Forms\Components\FileUpload::make('dokumentasi')
                             ->validationMessages([
                                 'required' => 'Tidak boleh kosong'
@@ -63,9 +62,16 @@ class WorkshopResource extends Resource
                             ->directory('galeri/workshop')
                             ->maxSize(512000)
                             ->preserveFilenames() // ambil nama file ori
+                            // ->getUploadedFileNameForStorageUsing(
+                            //     fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                            //         ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                            // )
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['judul'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
                     ])
             ]);
@@ -77,6 +83,7 @@ class WorkshopResource extends Resource
             ->query(Workshop::query())
             ->columns([
                 Tables\Columns\TextColumn::make('judul')
+                    ->limit(40)
                     ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('dokumentasi')

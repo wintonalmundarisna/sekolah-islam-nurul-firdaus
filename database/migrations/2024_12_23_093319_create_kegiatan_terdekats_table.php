@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('kegiatan_terdekats', function (Blueprint $table) {
             $table->id();
             $table->string('nama_kegiatan', 150);
-            $table->string('foto_kegiatan', 100);
+            $table->string('foto_kegiatan', 255);
             $table->date('tanggal_kegiatan');
             $table->timestamps();
         });

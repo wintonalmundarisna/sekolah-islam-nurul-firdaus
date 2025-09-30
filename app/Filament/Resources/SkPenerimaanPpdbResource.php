@@ -27,7 +27,7 @@ class SkPenerimaanPpdbResource extends Resource
     protected static ?string $navigationLabel = 'SK PPDB';
     protected static ?int $navigationSort = 1;
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
-    protected static ?string $navigationGroup = 'PPDB';
+    protected static ?string $navigationGroup = 'PPDB SD';
     protected static ?string $panel = 'Guru';
 
     public static function form(Form $form): Form
@@ -71,6 +71,7 @@ class SkPenerimaanPpdbResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('judul')
                     ->sortable()
+                    ->limit(40)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('surat_keputusan')
                     ->sortable()

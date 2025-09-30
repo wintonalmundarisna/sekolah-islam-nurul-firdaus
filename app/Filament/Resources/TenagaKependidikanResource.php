@@ -10,9 +10,9 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Filament\Forms\Components\Section;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Radio;
@@ -39,7 +39,7 @@ class TenagaKependidikanResource extends Resource
     protected static ?string $label = 'Data Tenaga Kependidikan';
     protected static ?int $navigationSort = 1;
     protected static ?string $navigationLabel = 'Tenaga Kependidikan';
-    protected static ?string $navigationGroup = 'Kesiswaan';
+    protected static ?string $navigationGroup = 'Kesiswaan SD';
 
     public static function form(Form $form): Form
     {
@@ -59,9 +59,16 @@ class TenagaKependidikanResource extends Resource
                             ])
                             ->imageEditor()
                             ->imageEditorMode(2)
+                            // ->getUploadedFileNameForStorageUsing(
+                            //     fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                            //         ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                            // )
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['nama'] ?? 'tanpa-nama')->slug('-') // nama peserta
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             ),
                         TextInput::make('nama')
                             ->required(),
@@ -278,11 +285,14 @@ class TenagaKependidikanResource extends Resource
                 TextColumn::make('nama')
                     ->markdown(true)
                     ->sortable()
+                    ->limit(40)
                     ->searchable(),
                 TextColumn::make('jenis_ptk')
                     ->label('Jenis PTK')
+                    ->limit(20)
                     ->searchable(),
                 TextColumn::make('jabatan')
+                    ->limit(20)
                     ->label('Jabatan')
                     ->searchable(),
             ])

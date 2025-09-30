@@ -23,7 +23,7 @@ class KegiatanTahunanResource extends Resource
     protected static ?string $navigationLabel = 'Kegiatan Tahunan';
     protected static ?int $navigationSort = 1;
     protected static ?string $navigationIcon = 'heroicon-o-calendar-days';
-    protected static ?string $navigationGroup = 'Program Sekolah';
+    protected static ?string $navigationGroup = 'Program Sekolah SD';
     protected static ?string $panel = 'Kegiatan Tahunan';
 
     public static function form(Form $form): Form

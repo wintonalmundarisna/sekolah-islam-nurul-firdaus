@@ -38,11 +38,14 @@
 
     {{-- Daftar Peserta Didik --}}
     <section class="mb-20">
-        <div class="bg-no-repeat bg-cover bg-[url(/public/assets/bg-pattern.png)] pt-10" style="background-position: center;">
+        <div class="bg-no-repeat bg-cover bg-[url(/public/assets/bg-pattern.png)] pt-10"
+            style="background-position: center;">
             <div class="w-full px-4 md:px-10 lg:px-20">
                 <div class="flex flex-col items-center justify-center gap-3 pb-10">
-                    <h1 class="text-2xl font-bold lg:text-4xl text-primary font-outfit">ISLAM <span class="text-accent">NURUL</span> <span class="text-secondary">FIRDAUS</span></h1>
-                    <h3 class="text-xl font-semibold text-center lg:text-2xl text-secondary font-outfit">Daftar Peserta Didik</h3>
+                    <h1 class="text-2xl font-bold lg:text-4xl text-primary font-outfit">ISLAM <span
+                            class="text-accent">NURUL</span> <span class="text-secondary">FIRDAUS</span></h1>
+                    <h3 class="text-xl font-semibold text-center lg:text-2xl text-secondary font-outfit">Daftar Peserta
+                        Didik</h3>
                 </div>
             </div>
         </div>
@@ -82,15 +85,18 @@
                                 </td>
                                 <td class="px-6 py-4">
                                     @if (@isset($d->foto))
-                                        <img src="{{ asset('storage/' . $d->foto) }}"
-                                            class="w-16 max-w-full max-h-full md:w-32" alt="foto-siswa">
+                                        {{-- <img src="{{ asset('private/' . $d->foto) }}" --}}
+                                        {{-- class="w-16 max-w-full max-h-full md:w-32" alt="foto-siswa"> --}}
+
+                                        <img src="{{ url('/yayasan/kesiswaan/daftar-peserta-didik?foto=' . $d->foto) }}"
+                                            alt="Foto {{ $d->nama }}" class="w-16 max-w-full max-h-full md:w-32">
                                     @else
                                         <img src="{{ asset('assets/default-teacher.jpg') }}"
                                             class="w-16 max-w-full max-h-full md:w-32" alt="foto-siswa">
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 font-medium text-neutral font-outfit whitespace-nowrap">
-                                    @if ($d->jk == 'L')
+                                    @if ($d->jk == 'Laki-laki')
                                         Laki-Laki
                                     @else
                                         Perempuan

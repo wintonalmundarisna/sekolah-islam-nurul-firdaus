@@ -37,7 +37,7 @@ class KegiatanTerdekatResource extends Resource
     protected static ?string $navigationLabel = 'Kegiatan Terdekat';
     protected static ?int $navigationSort = 1;
     protected static ?string $navigationIcon = 'heroicon-o-clock';
-    protected static ?string $navigationGroup = 'Informasi';
+    protected static ?string $navigationGroup = 'Informasi SD';
     protected static ?string $panel = 'Kegiatan Terdekat';
     public static function form(Form $form): Form
     {
@@ -59,9 +59,16 @@ class KegiatanTerdekatResource extends Resource
                             ->disk('public')
                             ->directory('informasi/kegiatan-terdekat')
                             ->preserveFilenames() // ambil nama file ori
+                            // ->getUploadedFileNameForStorageUsing(
+                            //     fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                            //         ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                            // )
                             ->getUploadedFileNameForStorageUsing(
-                                fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                    ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['nama_kegiatan'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
                             )
                             ->imageEditorAspectRatios([
                                 null, // ada button bebas crop
@@ -83,6 +90,7 @@ class KegiatanTerdekatResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('nama_kegiatan')
+                    ->limit(30)
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('foto_kegiatan')
                     ->searchable(),

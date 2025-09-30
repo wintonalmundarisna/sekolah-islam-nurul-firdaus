@@ -20,7 +20,7 @@ class KurikulumKelasSatuResource extends Resource
 {
     protected static ?string $model = KurikulumKelasSatu::class;
 
-    protected static ?string $navigationGroup = 'Kurikulum';
+    protected static ?string $navigationGroup = 'Kurikulum SD';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $slug = 'kurikulum-kelas-satu';
     protected static ?string $label = 'Data Kurikulum Kelas Satu';
@@ -36,6 +36,9 @@ class KurikulumKelasSatuResource extends Resource
                     ->schema([
                         TextInput::make('materi')
                             ->required()
+                            ->validationMessages([
+                                'required' => 'Kolom harus diisi !'
+                            ])
                             ->maxLength(100),
                         RichEditor::make('penjabaran_materi')
                             ->label('Penjabaran Materi')

@@ -35,8 +35,8 @@ class CreatePenerimaanPpdb extends CreateRecord
             ];
         
             foreach ($fieldsToPrefix as $field) {
-                if (!empty($data[$field]) && !str_starts_with($data[$field], '@')) {
-                    $data[$field] = '@ ' . $data[$field];
+                if (!empty($data[$field]) && !str_starts_with($data[$field], "'")) {
+                    $data[$field] = "' " . $data[$field];
                 }
             }
         }
@@ -52,7 +52,7 @@ class CreatePenerimaanPpdb extends CreateRecord
     {
         return $table->headerActions([
             CreateAction::make()->cancelAction(
-                fn() => redirect('/peserta-didik')
+                fn() => redirect('/penerimaan-ppdb')
             ),
         ]);
     }

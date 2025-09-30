@@ -5,27 +5,33 @@ namespace App\Filament\Widgets;
 use Filament\Widgets\ChartWidget;
 use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
-use App\Models\Fasilitas;
+// use App\Models\Fasilitas;
+use App\Models\PesertaDidik;
 
 class FasilitasChart extends ChartWidget
 {
-    protected static ?string $heading = 'Data Fasilitas';
+    protected static ?string $heading = 'Data Siswa per Rombel';
     protected static ?int $sort = 2;
     protected int | string | array $columnSpan = 'full';
 
     protected function getData(): array
     {
-        $data = Fasilitas::select('nama_fasilitas', 'jumlah')->get();
+        $data = \App\Models\PesertaDidik::select('rombel-saat-ini')
+            ->groupBy('rombel-saat-ini')
+            ->selectRaw('count(*) as jumlah')
+            ->get();
+    
         return [
             'datasets' => [
                 [
-                    'label' => 'Data Fasilitas',
+                    'label' => 'Jumlah Siswa per Rombel',
                     'data' => $data->pluck('jumlah'),
                 ],
             ],
-            'labels' => $data->pluck('nama_fasilitas'),
+            'labels' => $data->pluck('rombel-saat-ini'),
         ];
     }
+    
 
     protected function getType(): string
     {

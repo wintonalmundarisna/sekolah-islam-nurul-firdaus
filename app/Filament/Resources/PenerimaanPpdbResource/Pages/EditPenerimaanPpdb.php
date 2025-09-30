@@ -35,8 +35,8 @@ class EditPenerimaanPpdb extends EditRecord
             ];
         
             foreach ($fieldsToPrefix as $field) {
-                if (!empty($data[$field]) && !str_starts_with($data[$field], '@')) {
-                    $data[$field] = '@ ' . $data[$field];
+                if (!empty($data[$field]) && !str_starts_with($data[$field], "'")) {
+                    $data[$field] = "' " . $data[$field];
                 }
             }
         }

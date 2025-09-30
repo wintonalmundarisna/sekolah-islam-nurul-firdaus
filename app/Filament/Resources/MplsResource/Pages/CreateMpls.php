@@ -17,7 +17,7 @@ class CreateMpls extends CreateRecord
     {
         return $table->headerActions([
             CreateAction::make()->cancelAction(
-                fn() => redirect('/qurban')
+                fn() => redirect('/mpls')
             ),
         ]);
     }

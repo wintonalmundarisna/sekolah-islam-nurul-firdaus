@@ -23,7 +23,7 @@ class ProgramUnggulanResource extends Resource
     protected static ?string $navigationLabel = 'Program Unggulan';
     protected static ?int $navigationSort = 2;
     protected static ?string $navigationIcon = 'heroicon-o-check-badge';
-    protected static ?string $navigationGroup = 'Program Sekolah';
+    protected static ?string $navigationGroup = 'Program Sekolah SD';
     protected static ?string $panel = 'Program Unggulan';
 
 

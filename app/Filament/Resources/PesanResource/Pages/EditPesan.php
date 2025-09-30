@@ -10,10 +10,9 @@ class EditPesan extends EditRecord
 {
     protected static string $resource = PesanResource::class;
 
-    protected function getHeaderActions(): array
+    protected static bool $canCreateAnother = false;
+    public function getRedirectUrl(): string
     {
-        return [
-            Actions\DeleteAction::make(),
-        ];
+        return $this->getResource()::getUrl('index');
     }
 }

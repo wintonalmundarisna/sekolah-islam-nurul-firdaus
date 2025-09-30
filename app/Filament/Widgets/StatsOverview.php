@@ -33,12 +33,12 @@ class StatsOverview extends BaseWidget
                 ->description('Laki-Laki: ' . $tendikLaki . ' | Perempuan: ' . $tendikP)
                 ->icon('heroicon-o-academic-cap')
                 ->chart([1, 1])
-                ->color('primary'),
+                ->color('success'),
             Stat::make('Jumlah Guru', $jmlGuru)
                 ->description('Laki-Laki: ' . $guruLaki . ' | Perempuan: ' . $guruP)
                 ->icon('heroicon-o-users')
                 ->chart([1, 1])
-                ->color('success'),
+                ->color('warning'),
             Stat::make('Jumlah Peserta Didik', $jmlSiswa)
                 ->description('Laki-Laki: ' . $siswaLaki . ' | Perempuan: ' . $siswaP)
                 ->icon('heroicon-o-user-group')
