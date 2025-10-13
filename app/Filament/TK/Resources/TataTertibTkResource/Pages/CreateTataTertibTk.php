@@ -17,7 +17,7 @@ class CreateTataTertibTk extends CreateRecord
     {
         return $table->headerActions([
             CreateAction::make()->cancelAction(
-                fn() => redirect('/tata-tertib')
+                fn() => redirect('/tata-tertib-tk')
             ),
         ]);
     }

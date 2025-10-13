@@ -5,6 +5,7 @@ namespace App\Filament\TK\Resources;
 use App\Filament\TK\Resources\PesertaDidikTkResource\Pages;
 use App\Filament\TK\Resources\PesertaDidikTkResource\RelationManagers;
 use App\Models\PesertaDidikTk;
+use App\Models\KelasTk;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -439,16 +440,17 @@ class PesertaDidikTkResource extends Resource
                                     ->enableDownload()
                                     ->imageEditorMode(2),
                             ]),
-                        Select::make('rombel-saat-ini')
-                            ->options([
-                                'Kelas 1A' => 'Kelas 1A',
-                                'Kelas 2' => 'Kelas 2',
-                                'Kelas 3' => 'Kelas 3',
-                                'Kelas 4' => 'Kelas 4',
-                                'Kelas 5' => 'Kelas 5',
-                                'Kelas 6' => 'Kelas 6',
-                            ])
-                            ->label('Rombel Saat Ini'),
+                            Select::make('rombel-saat-ini')
+                                ->label('Wali Kelas')
+                                ->options(
+                                    // KelasTk::all()->pluck('nama patokan', 'yang akan di input')
+                                    KelasTk::all()->pluck('rombel', 'rombel')
+                                )
+                                ->required()
+                                ->validationMessages([
+                                    'required' => 'Kolom harus diisi !'
+                                ])
+                                ->label('Rombel Saat Ini'),
                         TextInput::make('no-ujian-nasional')
                             ->label('Nomor Ujian Nasional'),
                             // ->label('Nomor Ujian Nasional (simbol @ otomatis terbuat, jangan hapus bila ada)'),

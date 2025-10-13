@@ -196,6 +196,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\Filament\AdminPanelProvider::class,
         App\Providers\Filament\TKPanelProvider::class,
+        App\Providers\Filament\SmpPanelProvider::class,
         App\Providers\RouteServiceProvider::class,
 
     ],

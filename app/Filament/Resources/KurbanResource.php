@@ -47,7 +47,7 @@ class KurbanResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('judul')
                             ->required()
-                            ->maxLength(100),
+                            ->maxLength(150),
                         Forms\Components\FileUpload::make('dokumentasi')
                             ->required()
                             ->validationMessages([

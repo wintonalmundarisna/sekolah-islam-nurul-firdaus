@@ -76,13 +76,6 @@ class GuruTkResource extends Resource
                         ->required()
                         ->maxLength(100),
                     TextInput::make('nuptk')
-                        // ->required()
-                        // ->afterStateUpdated(fn ($state, $set) => $set('nuptk', '@ ' . $state))
-                        // ->unique()
-                        ->validationMessages([
-                            // 'unique' => 'NUPTK sudah ada',
-                            'max_digits' => 'Tidak boleh lebih dari 50 angka'
-                        ])
                         ->label('NUPTK'),
                     Radio::make('jk')
                         ->options([

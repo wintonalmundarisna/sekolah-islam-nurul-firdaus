@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Storage;
 class TenagaKependidikanTk extends Model
 {
     use HasFactory;
-     protected $guarded = ['id'];
-     protected $table = 'tenaga_kependidikan_tks';
+    protected $table = 'tenaga_kependidikan_tks';
+    protected $guarded = ['id'];
     // ketika terjadi sesuatu pada model ini, maka hapus gambar di storage
     // di laravel doc namanya model event
     public static function booted()

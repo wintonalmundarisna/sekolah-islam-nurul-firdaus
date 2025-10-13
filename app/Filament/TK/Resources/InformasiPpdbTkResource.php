@@ -34,7 +34,7 @@ class InformasiPpdbTkResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-             ->schema([
+            ->schema([
                 Section::make()
                     ->schema([
                         TextInput::make('judul_informasi')

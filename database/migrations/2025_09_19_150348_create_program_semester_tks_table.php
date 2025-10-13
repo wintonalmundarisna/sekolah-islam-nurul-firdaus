@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('program_semester_tks', function (Blueprint $table) {
             $table->id();
             $table->string('judul', 100);
-            $table->string('foto', 100);
+            $table->string('foto');
             $table->timestamps();
         });
     }

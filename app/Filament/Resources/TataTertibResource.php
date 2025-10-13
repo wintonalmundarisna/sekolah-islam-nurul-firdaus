@@ -15,6 +15,9 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Illuminate\Support\Str;
 use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Toggle;
+use Filament\Tables\Columns\ToggleColumn;
+use Illuminate\Support\Facades\DB;
 
 class TataTertibResource extends Resource
 {
@@ -62,7 +65,10 @@ class TataTertibResource extends Resource
                             ->label('File PDF Tata Tertib')
                             ->acceptedFileTypes([
                                 'application/pdf', // PDF
-                            ])
+                            ]),
+                        Toggle::make('is_active')
+                            ->hidden()
+                            ->default(false),
                     ])
             ]);
     }
@@ -81,6 +87,18 @@ class TataTertibResource extends Resource
                     })
                     ->label('File Tata Tertib')
                     ->searchable(),
+                ToggleColumn::make('is_active')
+                    ->onColor('success')
+                    ->onIcon('heroicon-m-check')
+                    ->offIcon('heroicon-m-x-mark')
+                    ->offColor('danger')
+                    ->afterStateUpdated(function ($record, $state) {
+                        if ($state) {
+                            // Menonaktifkan semua toggle lainnya 
+                            DB::table('tata_tertibs')->where('id', '!=', $record->id)->update(['is_active' => false]);
+                        }
+                    })
+                    ->label('Aktif'),
             ])
             ->filters([
                 //

@@ -5,11 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use App\Models\Kelas;
 
 class Guru extends Model
 {
     use HasFactory;
     protected $guarded = ['id'];
+    protected $table = 'gurus';
 
     // ketika terjadi sesuatu pada model ini, maka hapus gambar di storage
     // di laravel doc namanya model event
@@ -28,5 +30,11 @@ class Guru extends Model
                 }
             }
         });
+    }
+
+    // satu guru bisa punya banyak kelas
+    public function kelasYangDiambil()
+    {
+        return $this->hasMany(Kelas::class, 'guru_id');
     }
 }

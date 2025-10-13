@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('judul_tata_tertib', 100);
             $table->text('dokumen');
-            // $table->boolean('is_active');
+            $table->boolean('is_active')->nullable();
             $table->timestamps();
         });
     }

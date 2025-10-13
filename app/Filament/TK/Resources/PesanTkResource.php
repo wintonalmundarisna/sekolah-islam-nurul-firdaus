@@ -14,12 +14,11 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Filament\Forms\Components\Section;
 
-
 class PesanTkResource extends Resource
 {
     protected static ?string $model = PesanTk::class;
 
-     protected static ?string $slug = 'pesan-tk';
+    protected static ?string $slug = 'pesan-tk';
     protected static ?string $label = 'Data Pesan';
     protected static ?string $navigationLabel = 'Pesan';
     protected static ?int $navigationSort = 4;

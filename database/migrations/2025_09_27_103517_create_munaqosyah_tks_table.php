@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('munaqosyah_tks', function (Blueprint $table) {
             $table->id();
-             $table->string('judul', 150);
+            $table->string('judul', 150);
             $table->string('dokumentasi', 255);
             $table->timestamps();
         });

@@ -10,7 +10,7 @@ class EditEkstrakurikulerTk extends EditRecord
 {
     protected static string $resource = EkstrakurikulerTkResource::class;
 
-   protected static bool $canCreateAnother = false;
+    protected static bool $canCreateAnother = false;
 
     public function getRedirectUrl(): string
     {

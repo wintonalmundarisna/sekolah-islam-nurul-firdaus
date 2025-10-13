@@ -1,0 +1,129 @@
+<?php
+
+namespace App\Filament\Smp\Resources;
+
+use App\Filament\Smp\Resources\KalenderAkademikSmpResource\Pages;
+use App\Filament\Smp\Resources\KalenderAkademikSmpResource\RelationManagers;
+use App\Models\KalenderAkademikSmp;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Section;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
+use Filament\Forms\Components\Toggle;
+
+class KalenderAkademikSmpResource extends Resource
+{
+    protected static ?string $model = KalenderAkademikSmp::class;
+
+    protected static ?string $slug = 'kalender-akademik-smp';
+    protected static ?string $label = 'Data Kalender Akademik';
+    protected static ?string $navigationLabel = 'Kalender Akademik';
+    protected static ?int $navigationSort = 2;
+    protected static ?string $navigationIcon = 'heroicon-o-calendar-days';
+    protected static ?string $panel = 'smp';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+        ->schema([
+            TextInput::make('tahun_ajaran')
+                ->label('Tahun Ajaran')
+                ->required()
+                ->columnSpanFull(),
+            FileUpload::make('kalender')
+                ->disk('public')
+                ->validationMessages([
+                    'required' => 'Tidak boleh kosong'
+                ])
+                ->directory('kalender')
+                ->getUploadedFileNameForStorageUsing(
+                    fn(TemporaryUploadedFile $file, $component): string => 
+                        substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                        . '-foto-'                             // jenis file
+                        . str($component->getLivewire()->data['tahun_ajaran'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                        . '.' . $file->getClientOriginalExtension() // ekstensi
+                )
+                ->unique()
+                ->openable()
+                ->previewable(true)
+                ->preserveFilenames() // ambil nama file ori
+                ->downloadable()
+                ->required()
+                ->columnSpanFull()
+                ->appendFiles()
+                ->label('File PDF Kalender')
+                ->acceptedFileTypes([
+                    'application/pdf', // PDF
+                ]),
+            Toggle::make('is_active')
+                ->hidden()
+                ->default(false),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+        ->columns([
+            Tables\Columns\TextColumn::make('tahun_ajaran')
+                ->label('Tahun Ajaran')
+                ->searchable(),
+            Tables\Columns\TextColumn::make('kalender')
+                ->formatStateUsing(function ($state) {
+                    return basename($state);
+                })
+                ->searchable(),
+            Tables\Columns\ToggleColumn::make('is_active')
+                ->onColor('success')
+                ->onIcon('heroicon-m-check')
+                ->offIcon('heroicon-m-x-mark')
+                ->offColor('danger')
+                ->afterStateUpdated(function ($record, $state) {
+                    if ($state) {
+                        // Menonaktifkan semua toggle lainnya 
+                        DB::table('kalender_akademik_smps')->where('id', '!=', $record->id)->update(['is_active' => false]);
+                    }
+                })
+                ->label('Aktif'),
+        ])
+        ->filters([
+            //
+        ])
+        ->actions([
+            Tables\Actions\ViewAction::make(),
+            Tables\Actions\EditAction::make()
+                ->color('warning'),
+            Tables\Actions\DeleteAction::make(),
+        ])
+        ->bulkActions([
+            Tables\Actions\BulkActionGroup::make([
+                Tables\Actions\DeleteBulkAction::make(),
+            ]),
+        ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListKalenderAkademikSmps::route('/'),
+            'create' => Pages\CreateKalenderAkademikSmp::route('/create'),
+            'edit' => Pages\EditKalenderAkademikSmp::route('/{record}/edit'),
+        ];
+    }
+}

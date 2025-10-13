@@ -30,7 +30,7 @@ class MplsTkResource extends Resource
 {
     protected static ?string $model = MplsTk::class;
 
-     protected static ?string $slug = 'mpls-tk';
+    protected static ?string $slug = 'mpls-tk';
     protected static ?string $label = 'Data MPLS';
     protected static ?string $navigationLabel = 'MPLS';
     protected static ?int $navigationSort = 7;

@@ -10,11 +10,6 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Widgets;
-use Filament\Navigation\NavigationGroup;
-use App\Filament\Resources\GuruResource;
-use Filament\Navigation\NavigationItem;
-use Filament\Pages\Dashboard;
-use Filament\Navigation\NavigationBuilder;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -22,6 +17,11 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Filament\Navigation\NavigationGroup;
+use App\Filament\Resources\GuruResource;
+use Filament\Navigation\NavigationItem;
+use Filament\Pages\Dashboard;
+use Filament\Navigation\NavigationBuilder;
 use Filament\Enums\ThemeMode;
 use Hasnayeen\Themes\Http\Middleware\SetTheme;
 use App\Filament\Widgets\ExcelCacheCleanerWidget;
@@ -94,6 +94,13 @@ class AdminPanelProvider extends PanelProvider
                     ->icon('heroicon-o-academic-cap')
                     ->group('Pindah Panel')
                     ->sort(1), // opsional, untuk urutan
+            ])
+            ->navigationItems([
+                NavigationItem::make('SMP')
+                    ->url('/smp') // atau route ke panel TK
+                    ->icon('heroicon-o-academic-cap')
+                    ->group('Pindah Panel')
+                    ->sort(2), // opsional, untuk urutan
             ]);
     }
 }

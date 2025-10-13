@@ -94,4 +94,10 @@ class PesertaDidikTk extends Model
             Storage::disk('public')->delete($path);
         }
     }
+
+    // kasih alias supaya bisa dipanggil normal seperti rombel_saat_ini
+    // public function getRombelSaatIniAttribute()
+    // {
+    //     return $this->attributes['rombel-saat-ini'] ?? null;
+    // }
 }

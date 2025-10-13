@@ -14,7 +14,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Filament\Forms\Components\Section;
 
-
 class KegiatanTahunanTkResource extends Resource
 {
     protected static ?string $model = KegiatanTahunanTk::class;

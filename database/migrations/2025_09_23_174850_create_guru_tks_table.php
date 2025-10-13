@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nama', 100);
             $table->string('foto')->nullable();
-            $table->string('nuptk', 50)->nullable()->unique();
+            $table->string('nuptk', 50)->nullable();
             $table->string('jk', 10);
             $table->string('tempat-lahir', 50);
             $table->date('tanggal-lahir');

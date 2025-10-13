@@ -41,48 +41,48 @@ class AlumniTkResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-        ->schema([
-            Section::make()
-                ->schema([
-                    Forms\Components\FileUpload::make('foto')
-                        ->required()
-                        ->image()
-                        ->validationMessages([
-                            'required' => 'Tidak boleh kosong'
-                        ])
-                        // ->acceptedFileTypes(['image/*', 'video/*'])
-                        ->downloadable()
-                        ->previewable(true)
-                        ->openable(true)
-                        ->maxSize(512000)
-                        ->disk('public')
-                        ->directory('informasi/alumni')
-                        ->preserveFilenames() // ambil nama file ori
-                        ->imageEditorAspectRatios([
-                            null, // ada button bebas crop
-                            '16:9',
-                            '4:3',
-                            '1:1',
-                        ])
-                        ->imageEditor()
-                        ->imageEditorMode(2)
-                        // ->getUploadedFileNameForStorageUsing(
-                        //     fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                        //         ->prepend(substr(Str::uuid(), 0, 5) . '_'),
-                        // ),
-                        ->getUploadedFileNameForStorageUsing(
-                            fn(TemporaryUploadedFile $file, $component): string => 
-                                substr(Str::uuid(), 0, 5)             // 5 digit UUID
-                                . '-foto-'                             // jenis file
-                                . str($component->getLivewire()->data['angkatan'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
-                                . '.' . $file->getClientOriginalExtension() // ekstensi
-                        ),
-                    Forms\Components\TextInput::make('angkatan')
-                        ->required()
-                        ->numeric()
-                        ->maxLength(100),
-                ])
-        ]);
+            ->schema([
+                Section::make()
+                    ->schema([
+                        Forms\Components\FileUpload::make('foto')
+                            ->required()
+                            ->image()
+                            ->validationMessages([
+                                'required' => 'Tidak boleh kosong'
+                            ])
+                            // ->acceptedFileTypes(['image/*', 'video/*'])
+                            ->downloadable()
+                            ->previewable(true)
+                            ->openable(true)
+                            ->maxSize(512000)
+                            ->disk('public')
+                            ->directory('informasi/alumni')
+                            ->preserveFilenames() // ambil nama file ori
+                            ->imageEditorAspectRatios([
+                                null, // ada button bebas crop
+                                '16:9',
+                                '4:3',
+                                '1:1',
+                            ])
+                            ->imageEditor()
+                            ->imageEditorMode(2)
+                            // ->getUploadedFileNameForStorageUsing(
+                            //     fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                            //         ->prepend(substr(Str::uuid(), 0, 5) . '_'),
+                            // ),
+                            ->getUploadedFileNameForStorageUsing(
+                                fn(TemporaryUploadedFile $file, $component): string => 
+                                    substr(Str::uuid(), 0, 5)             // 5 digit UUID
+                                    . '-foto-'                             // jenis file
+                                    . str($component->getLivewire()->data['angkatan'] ?? 'tanpa-nama')->slug('-') // nama kegiatan
+                                    . '.' . $file->getClientOriginalExtension() // ekstensi
+                            ),
+                        Forms\Components\TextInput::make('angkatan')
+                            ->required()
+                            ->numeric()
+                            ->maxLength(100),
+                    ])
+            ]);
     }
 
     public static function table(Table $table): Table

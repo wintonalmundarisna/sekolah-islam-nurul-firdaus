@@ -10,7 +10,7 @@ class MplsTk extends Model
 {
     use HasFactory;
     protected $table = 'mpls_tks';
-     protected $guarded = ['id'];
+    protected $guarded = ['id'];
     public static function booted()
     {
         static::deleted(function ($guru) {
