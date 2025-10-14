@@ -41,7 +41,7 @@ class FieldTripTkResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-             ->schema([
+            ->schema([
                 Section::make()
                     ->schema([
                         Forms\Components\TextInput::make('judul')

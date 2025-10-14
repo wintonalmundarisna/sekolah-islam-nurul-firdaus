@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tenaga_kependidikan_tks', function (Blueprint $table) {
-             $table->id();
+            $table->id();
             $table->string('foto', 255)->nullable();
             $table->string('nama', 50);
             $table->string('nuptk', 50)->nullable();

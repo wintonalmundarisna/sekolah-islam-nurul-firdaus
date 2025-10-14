@@ -10,7 +10,7 @@ class EditKurbanTk extends EditRecord
 {
     protected static string $resource = KurbanTkResource::class;
 
-     protected static bool $canCreateAnother = false;
+    protected static bool $canCreateAnother = false;
 
     public function getRedirectUrl(): string
     {

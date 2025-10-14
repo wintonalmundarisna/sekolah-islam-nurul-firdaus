@@ -7,6 +7,7 @@ use App\Models\PesertaDidikTk;
 use App\Models\TenagaKependidikanTk;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Filament\Support\Enums\IconPosition;
 
 class StatsOverview extends BaseWidget
 {
@@ -30,14 +31,17 @@ class StatsOverview extends BaseWidget
             Stat::make('Jumlah Tenaga Pendidik', $jmlTendik)
                 ->description("Laki-Laki: $tendikLaki | Perempuan: $tendikP")
                 ->icon('heroicon-o-academic-cap')
+                ->chart([1, 1])
                 ->color('danger'),
             Stat::make('Jumlah Guru', $jmlGuru)
                 ->description("Laki-Laki: $guruLaki | Perempuan: $guruP")
                 ->icon('heroicon-o-users')
+                ->chart([1, 1])
                 ->color('warning'),
             Stat::make('Jumlah Peserta Didik', $jmlSiswa)
                 ->description("Laki-Laki: $siswaLaki | Perempuan: $siswaP")
                 ->icon('heroicon-o-user-group')
+                ->chart([1, 1])
                 ->color('success'),
         ];
     }

@@ -14,4 +14,4 @@ Ini adalah projek nyata untuk membuat aplikasi website sekolah dasar menggunakan
 8. Ketik "npm run dev"
 9. Buka terminal baru, lalu ketik "php artisan serve" (Buka localhost yang ditampilkan di terminal pada pencarian browser)
 
-<!-- update -->
+<!-- update, oke sudah terbaru -->

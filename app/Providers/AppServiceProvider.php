@@ -8,6 +8,18 @@ use Filament\Facades\Filament;
 use Filament\Http\Responses\Auth\Contracts\LoginResponse;
 use App\Http\Responses\LoginResponse as CustomLoginResponse;
 use Filament\Widgets\AccountWidget;
+use App\Observers\PesertaDidikTkObserver;
+use App\Observers\PesertaDidikObserver;
+use App\Observers\PesertaDidikSmpObserver;
+use App\Models\PesertaDidikTk;
+use App\Models\PesertaDidik;
+use App\Models\PesertaDidikSmp;
+use App\Models\KelasTk;
+use App\Models\Kelas;
+use App\Models\KelasSmp;
+use App\Observers\KelasTkObserver;
+use App\Observers\KelasObserver;
+use App\Observers\KelasSmpObserver;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +36,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+
+        // untuk hitung jumlah_siswa pada kelasTk
+        PesertaDidikTk::observe(PesertaDidikTkObserver::class);
+        PesertaDidik::observe(PesertaDidikObserver::class);
+        PesertaDidikSmp::observe(PesertaDidikSmpObserver::class);
+
+        // ketika rombel pada kelas dihapus, maka rombel-saat-ini pada peserta didik lakukan ini
+        KelasTk::observe(KelasTkObserver::class);
+        Kelas::observe(KelasObserver::class);
+        KelasSmp::observe(KelasSmpObserver::class);
+
         AccountWidget::macro('getLogoutUrl', function () {
             // arahkan ke logout admin (bisa dipakai panel lain juga)
             return url('/admin/logout');

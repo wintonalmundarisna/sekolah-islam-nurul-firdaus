@@ -17,7 +17,8 @@ class CreateKurikulumKelasDuaTk extends CreateRecord
     {
         return $table->headerActions([
             CreateAction::make()->cancelAction(
-                fn() => redirect('/kurikulum-kelas-dua-tk')
+                // fn() => redirect('/kurikulum-kelas-dua-tk')
+                fn() => redirect('/kurikulum-tk-b')
             ),
         ]);
     }

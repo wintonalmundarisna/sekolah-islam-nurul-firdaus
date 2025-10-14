@@ -11,7 +11,7 @@ use Filament\Tables\Table;
 class CreateProgramUnggulanTk extends CreateRecord
 {
     protected static string $resource = ProgramUnggulanTkResource::class;
-     protected static bool $canCreateAnother = false;
+    protected static bool $canCreateAnother = false;
 
     public function table(Table $table): Table
     {

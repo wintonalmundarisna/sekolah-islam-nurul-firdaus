@@ -89,7 +89,14 @@ class TKPanelProvider extends PanelProvider
                     ->url('/admin') // atau route ke panel TK
                     ->icon('heroicon-o-academic-cap')
                     ->group('Pindah Panel')
+                    ->sort(1), // opsional, untuk urutan
+            ])
+            ->navigationItems([
+                NavigationItem::make('SMP')
+                    ->url('/smp') // atau route ke panel TK
+                    ->icon('heroicon-o-academic-cap')
+                    ->group('Pindah Panel')
                     ->sort(2), // opsional, untuk urutan
-            ]);;
+            ]);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\PesertaDidikResource\Pages;
 use App\Filament\Resources\PesertaDidikResource\RelationManagers;
 use App\Models\PesertaDidik;
+use App\Models\Kelas;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -439,15 +440,25 @@ class PesertaDidikResource extends Resource
                                     })
                                     ->enableDownload()
                                     ->imageEditorMode(2),
-                            ]),
+                                ]),
+                        // Select::make('rombel-saat-ini')
+                        //     ->options([
+                        //         'Kelas 1A' => 'Kelas 1A',
+                        //         'Kelas 2' => 'Kelas 2',
+                        //         'Kelas 3' => 'Kelas 3',
+                        //         'Kelas 4' => 'Kelas 4',
+                        //         'Kelas 5' => 'Kelas 5',
+                        //         'Kelas 6' => 'Kelas 6',
+                        //     ])
+                        // TextInput::make('rombel-saat-ini')
                         Select::make('rombel-saat-ini')
-                            ->options([
-                                'Kelas 1A' => 'Kelas 1A',
-                                'Kelas 2' => 'Kelas 2',
-                                'Kelas 3' => 'Kelas 3',
-                                'Kelas 4' => 'Kelas 4',
-                                'Kelas 5' => 'Kelas 5',
-                                'Kelas 6' => 'Kelas 6',
+                            ->label('Wali Kelas')
+                            ->options(
+                                Kelas::all()->pluck('rombel', 'rombel')
+                            )
+                            ->required()
+                            ->validationMessages([
+                                'required' => 'Kolom harus diisi !'
                             ])
                             ->label('Rombel Saat Ini'),
                         TextInput::make('no-ujian-nasional')

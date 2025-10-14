@@ -22,9 +22,9 @@ class KurikulumKelasSatuTkResource extends Resource
 
     protected static ?string $navigationGroup = 'Kurikulum TK';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $slug = 'kurikulum-kelas-satu-tk';
-    protected static ?string $label = 'Data Kurikulum Kelas Satu';
-    protected static ?string $navigationLabel = 'Kelas Satu';
+    protected static ?string $slug = 'kurikulum-tk-a';
+    protected static ?string $label = 'Data Kurikulum TK A';
+    protected static ?string $navigationLabel = 'TK A';
     protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form

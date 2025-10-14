@@ -27,7 +27,7 @@ class CreateKalenderAkademikTk extends CreateRecord
     {
         return $table->headerActions([
             CreateAction::make()->cancelAction(
-                fn() => redirect('/kalender-akademik')
+                fn() => redirect('/kalender-akademik-tk')
             ),
         ]);
     }
