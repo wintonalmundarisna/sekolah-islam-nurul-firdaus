@@ -6,9 +6,13 @@ use App\Models\Fasilitas;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreFasilitasRequest;
 use App\Http\Requests\UpdateFasilitasRequest;
+use App\Models\FasilitasTk;
 use App\Models\PesertaDidik;
+use App\Models\PesertaDidikTk;
 use App\Models\Guru;
+use App\Models\GuruTk;
 use App\Models\TenagaKependidikan;
+use App\Models\TenagaKependidikanTk;
 use Illuminate\Http\Request;
 
 
@@ -25,11 +29,26 @@ class FasilitasController extends Controller
         } else {
             $data = Fasilitas::get();
         }
-        return view('yayasan.informasi.fasilitas-sekolah', [
+        return view('sd.informasi.fasilitas-sekolah', [
             'data' => $data,
             'kategori' => $kategori,
         ]);
     }
+
+    public function indextk(Request $request)
+    {
+        $kategori = $request->kategori;
+        if ($request->kategori) {
+            $data = FasilitasTk::where('kategori', $kategori)->get();
+        } else {
+            $data = FasilitasTk::get();
+        }
+        return view('tk.informasi.fasilitas-sekolah', [
+            'data' => $data,
+            'kategori' => $kategori,
+        ]);
+    }
+
     public function data()
     {
         $jmlSiswa = PesertaDidik::count();
@@ -55,7 +74,47 @@ class FasilitasController extends Controller
         $jmlTendik = TenagaKependidikan::count();
         $staff = $jmlGuru + $jmlTendik;
 
-        return view('yayasan.profile.data-sekolah', [
+        return view('sd.profile.data-sekolah', [
+            'staff' => $staff,
+            'siswa_laki' => $laki,
+            'siswa_perempuan' => $perempuan,
+            'semua_siswa' => $jmlSiswa,
+            'ruang_belajar' => $totalRuangBelajar,
+            'ruang_perpus' => $totalRuangPerpus,
+            'ruang_guru' => $totalRuangGuru,
+            'ruang_kepala_sekolah' => $totalRuangKepalaSekolah,
+            'ruang_uks' => $totalRuangUks,
+            'ruang_kamar_mandi' => $totalRuangKamarMandi,
+            'total_ruangan' => $totalRuangan,
+        ]);
+    }
+
+    public function datatk()
+    {
+        $jmlSiswa = PesertaDidikTk::count();
+        $laki = PesertaDidikTk::where('jk', 'L')->count();
+        $perempuan = PesertaDidikTk::where('jk', 'P')->count();
+
+        $ruangBelajar = FasilitasTk::where('nama_fasilitas', 'Ruang Belajar')->first();
+        $totalRuangBelajar = $ruangBelajar ? $ruangBelajar->jumlah : 0;
+        $ruangPerpus = FasilitasTk::where('nama_fasilitas', 'Ruang Perpustakaan')->first();
+        $totalRuangPerpus = $ruangPerpus ? $ruangPerpus->jumlah : 0;
+        $ruangGuru = FasilitasTk::where('nama_fasilitas', 'Ruang Guru')->first();
+        $totalRuangGuru = $ruangGuru ? $ruangGuru->jumlah : 0;
+        $ruangKepalaSekolah = FasilitasTk::where('nama_fasilitas', 'Ruang Kepala Sekolah')->first();
+        $totalRuangKepalaSekolah = $ruangKepalaSekolah ? $ruangKepalaSekolah->jumlah : 0;
+        $ruangUks = FasilitasTk::where('nama_fasilitas', 'Ruang UKS')->first();
+        $totalRuangUks = $ruangUks ? $ruangUks->jumlah : 0;
+        $ruangKamarMandi = FasilitasTk::where('nama_fasilitas', 'Ruang Kamar Mandi')->first();
+        $totalRuangKamarMandi = $ruangKamarMandi ? $ruangKamarMandi->jumlah : 0;
+
+        $totalRuangan = $totalRuangBelajar + $totalRuangPerpus + $totalRuangGuru + $totalRuangKepalaSekolah + $totalRuangUks + $totalRuangKamarMandi;
+
+        $jmlGuru = GuruTk::count();
+        $jmlTendik = TenagaKependidikanTk::count();
+        $staff = $jmlGuru + $jmlTendik;
+
+        return view('tk.profile.data-sekolah', [
             'staff' => $staff,
             'siswa_laki' => $laki,
             'siswa_perempuan' => $perempuan,

@@ -22,7 +22,6 @@ use App\Models\KegiatanLuar;
 use App\Models\KegiatanTerdekat;
 use App\Models\Alumni;
 use App\Models\PesertaDidik;
-use App\Models\PenerimaanPpdb;
 use App\Models\KegiatanTahunan;
 use App\Models\ProgramUnggulan;
 use App\Models\ProgramSemester;
@@ -31,15 +30,31 @@ use Barryvdh\DomPDF\Facade\PDF;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\FieldTripController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\PenerimaanPpdbController;
+use App\Http\Controllers\PenerimaanPpdbTkController;
+use App\Models\AlumniTk;
 use App\Models\Ekstrakurikuler;
+use App\Models\EkstrakurikulerTk;
+use App\Models\GuruTk;
+use App\Models\KalenderAkademikTk;
+use App\Models\KegiatanLuarTk;
+use App\Models\KegiatanTahunanTk;
+use App\Models\KegiatanTerdekatTk;
+use App\Models\KurikulumKelasDuaTk;
+use App\Models\KurikulumKelasSatuTk;
+use App\Models\PesertaDidikTk;
+use App\Models\ProgramSemesterTk;
+use App\Models\ProgramUnggulanTk;
+use App\Models\SkPpdbTk;
+use App\Models\TataTertibTk;
+use App\Models\TenagaKependidikanTk;
 // use App\Models\KomiteSekolah;
+// use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Response;
+
 // use PDF;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\GlobalLogoutController;
-
 
 /*
 |--------------------------------------------------------------------------
@@ -54,42 +69,33 @@ use App\Http\Controllers\GlobalLogoutController;
 
 Route::redirect('/laravel/login', '/admin/login')->name('login');
 
-Route::post('/admin/logout', GlobalLogoutController::class)
-    ->name('filament.admin.auth.logout');
-
-Route::post('/tk/logout', GlobalLogoutController::class)
-    ->name('filament.tk.auth.logout');
-
-
 Route::get('/', function () {
     return view('index');
 });
 
-Route::get('/yayasan/beranda/beranda', function () {
-    return view('yayasan.beranda.beranda');
+// FOLDER SD
+Route::get('/sd/beranda/beranda', function () {
+    return view('sd.beranda.beranda');
 });
 
-Route::get('/yayasan/sambutanKepsek/sambutan-kepsek', function () {
-    return view('yayasan.sambutanKepsek.sambutan-kepsek');
+Route::get('/sd/sambutanKepsek/sambutan-kepsek', function () {
+    return view('sd.sambutanKepsek.sambutan-kepsek');
 });
 
-Route::get('/yayasan/profile/visi-misi-tujuan', function () {
-    return view('yayasan.profile.visi-misi-tujuan');
+Route::get('/sd/profile/visi-misi-tujuan', function () {
+    return view('sd.profile.visi-misi-tujuan');
 });
 
-Route::get('/yayasan/profile/data-sekolah', [FasilitasController::class, 'data']);
-// Route::get('/yayasan/profile/data-sekolah', function () {
-//     return view('yayasan.profile.data-sekolah', [FasilitasController::class, 'data']);
-// });
+Route::get('/sd/profile/data-sekolah', [FasilitasController::class, 'data']);
 
-Route::get('/yayasan/profile/info-pendidik', function () {
-    return view('yayasan.profile.info-pendidik', [
+Route::get('/sd/profile/info-pendidik', function () {
+    return view('sd.profile.info-pendidik', [
         'data' => Guru::get()
     ]);
 });
 
-Route::get('/yayasan/profile/info-tenaga-pendidik', function () {
-    return view('yayasan.profile.info-tenaga-pendidik', [
+Route::get('/sd/profile/info-tenaga-pendidik', function () {
+    return view('sd.profile.info-tenaga-pendidik', [
         'data' => TenagaKependidikan::get()
     ]);
 });
@@ -100,86 +106,86 @@ Route::get('/komite-sekolah', function () {
     ]);
 });
 
-Route::get('/yayasan/programsekolah/kegiatan-tahunan', function () {
-    return view('yayasan.programsekolah.kegiatan-tahunan', [
+Route::get('/sd/programsekolah/kegiatan-tahunan', function () {
+    return view('sd.programsekolah.kegiatan-tahunan', [
         'data' => KegiatanTahunan::get()
     ]);
 });
 
-Route::get('/yayasan/programsekolah/kegiatan-unggulan', function () {
-    return view('yayasan.programsekolah.kegiatan-unggulan', [
+Route::get('/sd/programsekolah/kegiatan-unggulan', function () {
+    return view('sd.programsekolah.kegiatan-unggulan', [
         'data' => ProgramUnggulan::get()
     ]);
 });
 
-Route::get('/yayasan/programsekolah/program-semester', function () {
-    return view('yayasan.programsekolah.program-semester', [
+Route::get('/sd/programsekolah/program-semester', function () {
+    return view('sd.programsekolah.program-semester', [
         'data' => ProgramSemester::get()
     ]);
 });
 
-Route::get('/yayasan/programsekolah/ekskul', function () {
-    return view('yayasan.programsekolah.ekskul', [
+Route::get('/sd/programsekolah/ekskul', function () {
+    return view('sd.programsekolah.ekskul', [
         'data' => Ekstrakurikuler::get()
     ]);
 });
 
-Route::get('/yayasan/informasi/fasilitas-sekolah',  [FasilitasController::class, 'index']);
+Route::get('/sd/informasi/fasilitas-sekolah',  [FasilitasController::class, 'index']);
 
-Route::get('/yayasan/informasi/kegiatan-terdekat', function () {
-    return view('yayasan.informasi.kegiatan-terdekat', [
+Route::get('/sd/informasi/kegiatan-terdekat', function () {
+    return view('sd.informasi.kegiatan-terdekat', [
         'data' => KegiatanTerdekat::get()
     ]);
 });
 
-Route::get('/yayasan/informasi/kegiatan-luar', function () {
-    return view('yayasan.informasi.kegiatan-luar', [
+Route::get('/sd/informasi/kegiatan-luar', function () {
+    return view('sd.informasi.kegiatan-luar', [
         'data' => KegiatanLuar::get()
     ]);
 });
 
-Route::get('/yayasan/informasi/alumni', function () {
-    return view('yayasan.informasi.alumni', [
+Route::get('/sd/informasi/alumni', function () {
+    return view('sd.informasi.alumni', [
         'data' => Alumni::get()
     ]);
 });
 
-Route::get('/yayasan/kurikulum/kurikulum-kelas-1', function () {
-    return view('yayasan.kurikulum.kurikulum-kelas-1', [
+Route::get('/sd/kurikulum/kurikulum-kelas-1', function () {
+    return view('sd.kurikulum.kurikulum-kelas-1', [
         'data' => KurikulumKelasSatu::get()
     ]);
 });
 
-Route::get('/yayasan/kurikulum/kurikulum-kelas-2', function () {
-    return view('yayasan.kurikulum.kurikulum-kelas-2', [
+Route::get('/sd/kurikulum/kurikulum-kelas-2', function () {
+    return view('sd.kurikulum.kurikulum-kelas-2', [
         'data' => KurikulumKelasDua::get()
     ]);
 });
 
-Route::get('/yayasan/kurikulum/kurikulum-kelas-3', function () {
-    return view('yayasan.kurikulum.kurikulum-kelas-3', [
+Route::get('/sd/kurikulum/kurikulum-kelas-3', function () {
+    return view('sd.kurikulum.kurikulum-kelas-3', [
         'data' => KurikulumKelasTiga::get()
     ]);
 });
 
-Route::get('/yayasan/kurikulum/kurikulum-kelas-4', function () {
-    return view('yayasan.kurikulum.kurikulum-kelas-4', [
+Route::get('/sd/kurikulum/kurikulum-kelas-4', function () {
+    return view('sd.kurikulum.kurikulum-kelas-4', [
         'data' => KurikulumKelasEmpat::get()
     ]);
 });
-Route::get('/yayasan/kurikulum/kurikulum-kelas-5', function () {
-    return view('yayasan.kurikulum.kurikulum-kelas-5', [
+Route::get('/sd/kurikulum/kurikulum-kelas-5', function () {
+    return view('sd.kurikulum.kurikulum-kelas-5', [
         'data' => KurikulumKelasLima::get()
     ]);
 });
 
-Route::get('/yayasan/kurikulum/kurikulum-kelas-6', function () {
-    return view('yayasan.kurikulum.kurikulum-kelas-6', [
+Route::get('/sd/kurikulum/kurikulum-kelas-6', function () {
+    return view('sd.kurikulum.kurikulum-kelas-6', [
         'data' => KurikulumKelasEnam::get()
     ]);
 });
 
-Route::get('/yayasan/kurikulum/kalender-akademik', function () {
+Route::get('/sd/kurikulum/kalender-akademik', function () {
     $data = KalenderAkademik::where('is_active', 1)->first();
     // dd($data);
     $filename = $data->kalender;
@@ -191,18 +197,7 @@ Route::get('/yayasan/kurikulum/kalender-akademik', function () {
     ]);
 });
 
-// Route::get('/yayasan/kesiswaan/tata-tertib-peserta-didik', function () {
-//     $data = TataTertib::get()->first();
-//     $filename = $data->dokumen;
-//     $path = storage_path('app/public/' . $filename);
-
-//     return Response::make(file_get_contents($path), 200, [
-//         'Content-Type' => 'application/pdf',
-//         'Content-Disposition' => 'inline; filename="' . basename($path) . '"'
-//     ]);
-// });
-
-Route::get('/yayasan/kesiswaan/tata-tertib-peserta-didik', function () {
+Route::get('/sd/kesiswaan/tata-tertib-peserta-didik', function () {
     $data = TataTertib::first();
 
     if (!$data || !$data->dokumen) {
@@ -222,69 +217,47 @@ Route::get('/yayasan/kesiswaan/tata-tertib-peserta-didik', function () {
 });
 
 
-Route::get('/yayasan/kesiswaan/program-kesiswaan', function () {
-    return view('yayasan.kesiswaan.program-kesiswaan');
+Route::get('/sd/kesiswaan/program-kesiswaan', function () {
+    return view('sd.kesiswaan.program-kesiswaan');
 });
 
-Route::get('/yayasan/kesiswaan/inpresik', function () {
-    return view('yayasan.kesiswaan.inpresik');
+Route::get('/sd/kesiswaan/inpresik', function () {
+    return view('sd.kesiswaan.inpresik');
 });
 
-Route::get('/yayasan/gallery/gallery', [FieldTripController::class, 'index']);
+Route::get('/sd/gallery/gallery', [FieldTripController::class, 'index']);
 
-Route::get('/yayasan/kontak/kontak', function () {
-    return view('yayasan.kontak.kontak');
+Route::get('/sd/kontak/kontak', function () {
+    return view('sd.kontak.kontak');
 });
 
 // PPDB
-Route::get('/yayasan/ppdb/informasi', function () {
-    return view('yayasan.ppdb.informasi', [
+Route::get('/sd/ppdb/informasi', function () {
+    return view('sd.ppdb.informasi', [
         'data' => InformasiPpdb::get()
     ]);
 });
 
-Route::resource('/yayasan/ppdb/form-online', PenerimaanPpdbController::class);
+Route::resource('/sd/ppdb/form-online', PenerimaanPpdbController::class);
 
-Route::get('/yayasan/ppdb/pengumuman', function () {
-    return view('yayasan.ppdb.pengumuman', [
+Route::get('/sd/ppdb/pengumuman', function () {
+    return view('sd.ppdb.pengumuman', [
         'data' => SkPenerimaanPpdb::get()
     ]);
 });
 
-Route::get('/yayasan/ppdb/ppdb-online', function () {
-    return view('yayasan.ppdb.ppdb-online');
+Route::get('/ppdb-online', function () {
+    return view('ppdb-online');
 });
 // PPDB
 
-// Route::get('/yayasan/kesiswaan/daftar-peserta-didik', function () {
-//     return view('yayasan.kesiswaan.daftar-peserta-didik', [
-//         'data' => PesertaDidik::get()
-//     ]);
-// });
-
-Route::get('/yayasan/kesiswaan/daftar-peserta-didik', function () {
-    if (request()->has('foto')) {
-        $filename = request()->get('foto');
-
-        // Cegah double 'private/' di path
-        $relativePath = str_starts_with($filename, 'private/') ? $filename : 'private/' . $filename;
-        $fullPath = storage_path('app/' . $relativePath);
-
-        if (!file_exists($fullPath)) {
-            $fullPath = public_path('images/default.jpg');
-        }
-
-        $mimeType = mime_content_type($fullPath) ?: 'image/jpeg';
-        return response()->file($fullPath, ['Content-Type' => $mimeType]);
-    }
-
-    $data = \App\Models\PesertaDidik::get();
-    return view('yayasan.kesiswaan.daftar-peserta-didik', compact('data'));
+Route::get('/sd/kesiswaan/daftar-peserta-didik', function () {
+    return view('sd.kesiswaan.daftar-peserta-didik', [
+        'data' => PesertaDidik::get()
+    ]);
 });
 
-
-
-Route::post('/yayasan/kontak/pesan', function (Request $request) {
+Route::post('/sd/kontak/pesan', function (Request $request) {
     $data = [
         'nama'  => $request['nama'],
         'email' => $request['email'],
@@ -293,7 +266,7 @@ Route::post('/yayasan/kontak/pesan', function (Request $request) {
     ];
 
     Pesan::create($data);
-    return redirect('/yayasan/kontak/kontak')->with('success', 'Pesan berhasil dikirimkan.');
+    return redirect('/sd/kontak/kontak')->with('success', 'Pesan berhasil dikirimkan.');
 });
 
 Route::get('/show-pdf/{id}', function (Request $request, $id) {
@@ -307,23 +280,176 @@ Route::get('/show-pdf/{id}', function (Request $request, $id) {
     ]);
 });
 
-Route::get('/preview/{jenis}/{filename}', function ($jenis, $filename) {
-    $folderMap = [
-        'foto' => 'private/foto-peserta-didik',
-        'ktp'  => 'private/ortu-peserta-didik',
-        'akte' => 'private/akte-peserta-didik',
-        'kk'   => 'private/kk-peserta-didik',
-    ];
 
-    if (!array_key_exists($jenis, $folderMap)) {
-        abort(404, 'Jenis file tidak dikenali');
+// FOLDER TK
+Route::get('/tk/beranda/beranda', function () {
+    return view('tk.beranda.beranda');
+});
+
+Route::get('/tk/sambutanKepsek/sambutan-kepsek', function () {
+    return view('tk.sambutanKepsek.sambutan-kepsek');
+});
+
+Route::get('/tk/profile/visi-misi-tujuan', function () {
+    return view('tk.profile.visi-misi-tujuan');
+});
+
+Route::get('/tk/profile/data-sekolah', [FasilitasController::class, 'datatk']);
+
+Route::get('/tk/profile/info-pendidik', function () {
+    return view('tk.profile.info-pendidik', [
+        'data' => GuruTk::get()
+    ]);
+});
+
+Route::get('/tk/profile/info-tenaga-pendidik', function () {
+    return view('tk.profile.info-tenaga-pendidik', [
+        'data' => TenagaKependidikanTk::get()
+    ]);
+});
+
+Route::get('/tk/programsekolah/kegiatan-tahunan', function () {
+    return view('tk.programsekolah.kegiatan-tahunan', [
+        'data' => KegiatanTahunanTk::get()
+    ]);
+});
+
+Route::get('/tk/programsekolah/kegiatan-unggulan', function () {
+    return view('tk.programsekolah.kegiatan-unggulan', [
+        'data' => ProgramUnggulanTk::get()
+    ]);
+});
+
+Route::get('/tk/programsekolah/program-semester', function () {
+    return view('tk.programsekolah.program-semester', [
+        'data' => ProgramSemesterTk::get()
+    ]);
+});
+
+Route::get('/tk/programsekolah/ekskul', function () {
+    return view('tk.programsekolah.ekskul', [
+        'data' => EkstrakurikulerTk::get()
+    ]);
+});
+
+Route::get('/tk/informasi/fasilitas-sekolah',  [FasilitasController::class, 'indextk']);
+
+Route::get('/tk/informasi/kegiatan-terdekat', function () {
+    return view('tk.informasi.kegiatan-terdekat', [
+        'data' => KegiatanTerdekatTk::get()
+    ]);
+});
+
+Route::get('/tk/informasi/kegiatan-luar', function () {
+    return view('tk.informasi.kegiatan-luar', [
+        'data' => KegiatanLuarTk::get()
+    ]);
+});
+
+Route::get('/tk/informasi/alumni', function () {
+    return view('tk.informasi.alumni', [
+        'data' => AlumniTk::get()
+    ]);
+});
+
+Route::get('/tk/kurikulum/kurikulum-tk-a', function () {
+    return view('tk.kurikulum.kurikulum-tk-a', [
+        'data' => KurikulumKelasSatuTk::get()
+    ]);
+});
+
+Route::get('/tk/kurikulum/kurikulum-tk-b', function () {
+    return view('tk.kurikulum.kurikulum-tk-b', [
+        'data' => KurikulumKelasDuaTk::get()
+    ]);
+});
+
+Route::get('/tk/kurikulum/kalender-akademik', function () {
+    // dd(KalenderAkademikTk::where('is_active', 1));
+    if (!KalenderAkademikTk::where('is_active', 1)->exists()) {
+        return view('tk.kalendertk.kalendertk');
+    } else {
+        $data = KalenderAkademikTk::where('is_active', 1)->first();
+        // dd($data);
+        $filename = $data->kalender;
+        $path = storage_path('app/public/' . $filename);
+
+
+        return Response::make(file_get_contents($path), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="' . basename($path) . '"'
+        ]);
+    }
+});
+
+Route::get('/tk/kesiswaan/tata-tertib-peserta-didik', function () {
+    $data = TataTertibTk::first();
+
+    if (!$data || !$data->dokumen) {
+        return abort(404, 'Dokumen tidak ditemukan di database.');
     }
 
-    $path = storage_path('app/' . $folderMap[$jenis] . '/' . $filename);
-    $fallback = public_path('assets/default-teacher.jpg');
+    $path = storage_path('app/public/' . $data->dokumen);
 
-    return file_exists($path) && is_readable($path)
-        ? response()->file($path)
-        : response()->file($fallback);
-})->name('preview.gambar');
-// done
+    if (!file_exists($path)) {
+        return abort(404, 'File fisik tidak ditemukan di storage.');
+    }
+
+    return response()->file($path, [
+        'Content-Type' => 'application/pdf',
+        'Content-Disposition' => 'inline; filename="' . basename($path) . '"'
+    ]);
+});
+
+
+Route::get('/tk/kesiswaan/program-kesiswaan', function () {
+    return view('tk.kesiswaan.program-kesiswaan');
+});
+
+Route::get('/tk/kesiswaan/inpresik', function () {
+    return view('tk.kesiswaan.inpresik');
+});
+
+Route::get('/tk/gallery/gallery', [GalleryController::class, 'index']);
+
+Route::get('/tk/kontak/kontak', function () {
+    return view('tk.kontak.kontak');
+});
+
+// PPDB
+Route::get('/tk/ppdb/informasi', function () {
+    return view('tk.ppdb.informasi', [
+        'data' => InformasiPpdb::get()
+    ]);
+});
+
+Route::resource('/tk/ppdb/form-online', PenerimaanPpdbTkController::class);
+
+Route::get('/tk/ppdb/pengumuman', function () {
+    return view('tk.ppdb.pengumuman', [
+        'data' => SkPpdbTk::get()
+    ]);
+});
+
+Route::get('/ppdb-online', function () {
+    return view('ppdb-online');
+});
+// PPDB
+
+Route::get('/tk/kesiswaan/daftar-peserta-didik', function () {
+    return view('tk.kesiswaan.daftar-peserta-didik', [
+        'data' => PesertaDidikTk::get()
+    ]);
+});
+
+Route::post('/tk/kontak/pesan', function (Request $request) {
+    $data = [
+        'nama'  => $request['nama'],
+        'email' => $request['email'],
+        'judul' => $request['judul'],
+        'pesan' => $request['pesan'],
+    ];
+
+    Pesan::create($data);
+    return redirect('/tk/kontak/kontak')->with('success', 'Pesan berhasil dikirimkan.');
+});

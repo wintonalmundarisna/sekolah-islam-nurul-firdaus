@@ -14,7 +14,7 @@ class PenerimaanPpdbController extends Controller
      */
     public function index()
     {
-        return view('yayasan.ppdb.form-online');
+        return view('sd.ppdb.form-online');
     }
 
     /**
@@ -59,7 +59,6 @@ class PenerimaanPpdbController extends Controller
             'jenjang-pendidikan-wali',
             'pekerjaan-wali',
             'penghasilan-wali',
-            
             'foto' => 'image|max:5120', // kalau ada upload file 5 mb
             'foto-akte' => 'image|max:5120',
             'foto-kk' => 'image|max:5120',
@@ -108,7 +107,7 @@ class PenerimaanPpdbController extends Controller
         foreach (['hp-ayah', 'hp-ibu', 'hp-wali'] as $field) {
             if (!empty($validated[$field])) {
                 // Pastikan tidak double @
-                $validated[$field] = ltrim($validated[$field]); 
+                $validated[$field] = ltrim($validated[$field]);
                 if (!Str::startsWith($validated[$field], '@')) {
                     $validated[$field] = '@ ' . $validated[$field];
                 }
@@ -117,7 +116,6 @@ class PenerimaanPpdbController extends Controller
 
         // Simpan ke database
         PenerimaanPpdb::create($validated);
-        
         return redirect()->route('form-online.index')->with('success', 'Peserta berhasil mendaftar!');
     }
 

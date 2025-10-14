@@ -1,18 +1,9 @@
 <footer class="w-full px-4 py-8 mx-auto md:px-10 lg:px-20 bg-background">
-        <div class="grid grid-cols-1 gap-6 text-base-content md:grid-cols-3 lg:grid-cols-4">
+        <div class="grid grid-cols-1 gap-6 text-base-content md:grid-cols-3">
             <div class="relative">
                 <img src="/assets/sun-vector.svg" alt="illustrasi" class="absolute w-20 -top-16">
                 <img src="/assets/logo-new.png" alt="logo-sekolah" class="pt-2" width="200">
                 <p class="mt-2 text-sm text-neutral font-outfit">SD Islam Nurul Firdaus merupakan salah satu lembaga pendidikan Tingkat Sekolah Dasar Islam yang berada di bawah naungan Dinas Pendidikan Kota Bekasi.</p>
-            </div>
-            <div>
-                <h6 class="mb-2 text-xl font-semibold underline font-outfit text-secondary">Akses Cepat</h6>
-                <div class="flex flex-col gap-1">
-                    <a href="/yayasan/profile/data-sekolah" class="link link-hover text-neutral font-outfit">Data Sekolah</a>
-                    <a href="/yayasan/informasi/fasilitas-sekolah" class="link link-hover text-neutral font-outfit">Fasilitas Sekolah</a>
-                    <a href="/yayasan/ppdb/informasi" class="link link-hover text-neutral font-outfit">Informasi PPDB</a>
-                    <a href="/yayasan/gallery/gallery" class="link link-hover text-neutral font-outfit">Gallery</a>
-                </div>
             </div>
             <div>
                 <div class="flex flex-col gap-1">

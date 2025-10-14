@@ -35,10 +35,7 @@
                 <img src="./assets/logo-new.png" alt="sd islam nurul firdaus" width="150" />
             </a>
         </div>
-        <div class="navbar-end">
-            <a href="/yayasan/ppdb/ppdb-online" target="_blank" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Daftar Sekarang</a>
-        </div>
-        </div>
+    </div>
     {{-- navbar --}}
 
     {{-- content --}}
@@ -89,7 +86,7 @@
                                 <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
                                     <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">TK</h5>
                                     <p class="text-center text-md lg:text-lg text-background font-outfit">Informasi tentang TK</p>
-                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Lihat Sekarang</a>
+                                    <a href="/tk/beranda/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Lihat Sekarang</a>
                                 </div>
                             </div>
                         </div>
@@ -101,7 +98,7 @@
                                 <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
                                     <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">SD</h5>
                                     <p class="text-center text-md lg:text-lg text-background font-outfit">Informasi tentang SD</p>
-                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Lihat Sekarang</a>
+                                    <a href="/sd/beranda/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Lihat Sekarang</a>
                                 </div>
                             </div>
                         </div>
@@ -113,7 +110,7 @@
                                 <div class="flex flex-col h-full text-center text-background px-8 !items-center !justify-center">
                                     <h5 class="mb-2 text-2xl font-semibold text-center lg:text-4xl text-background font-outfit">SMP</h5>
                                     <p class="text-center text-md lg:text-lg text-background font-outfit">Informasi tentang SMP</p>
-                                    <a href="/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Lihat Sekarang</a>
+                                    <a href="/smp/beranda/beranda" class="mt-6 rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-background text-neutral">Lihat Sekarang</a>
                                 </div>
                             </div>
                         </div>

@@ -10,41 +10,32 @@ class PenerimaanPpdb extends Model
 {
     use HasFactory;
     protected $guarded = ['id'];
+    // untuk menampilkan gambar
+    // public function getPreviewUrl($jenis, $field)
+    // {
+    //     if (!$this->{$field}) {
+    //         return asset('assets/default-teacher.jpg');
+    //     }
+
+    //     $path = storage_path('app/' . $this->{$field});
+
+    //     return file_exists($path) && is_readable($path)
+    //         ? 'data:image/' . pathinfo($path, PATHINFO_EXTENSION) . ';base64,' . base64_encode(file_get_contents($path))
+    //         : asset('assets/default-teacher.jpg');
+    // }
 
     public function getPreviewUrl($jenis, $field)
     {
-        $filename = $this->{$field};
+        $path = storage_path('app/' . $this->{$field});
+        $fallback = public_path('assets/default-teacher.jpg');
 
-        // Jika field kosong/null, langsung pakai fallback
-        if (empty($filename)) {
-            $fallback = public_path('assets/default-teacher.jpg');
+        $target = file_exists($path) && is_readable($path) ? $path : $fallback;
 
-            if (!file_exists($fallback) || !is_readable($fallback)) {
-                return ''; // fallback pun tidak ada
-            }
-
-            return 'data:image/' . pathinfo($fallback, PATHINFO_EXTENSION) . ';base64,' . base64_encode(file_get_contents($fallback));
-        }
-
-        $path = storage_path('app/' . $filename);
-
-        if (!file_exists($path) || !is_readable($path)) {
-            // fallback jika file asli tidak ditemukan
-            $fallback = public_path('assets/default-teacher.jpg');
-
-            if (!file_exists($fallback) || !is_readable($fallback)) {
-                return '';
-            }
-
-            return 'data:image/' . pathinfo($fallback, PATHINFO_EXTENSION) . ';base64,' . base64_encode(file_get_contents($fallback));
-        }
-
-        // file asli ditemukan
-        return 'data:image/' . pathinfo($path, PATHINFO_EXTENSION) . ';base64,' . base64_encode(file_get_contents($path));
+        return 'data:image/' . pathinfo($target, PATHINFO_EXTENSION) . ';base64,' . base64_encode(file_get_contents($target));
     }
 
-      // daftar semua field yang berupa file
-      protected static array $fileFields = [
+    // daftar semua field yang berupa file
+    protected static array $fileFields = [
         'foto',
         'foto-ktp-ayah',
         'foto-ktp-ibu',
