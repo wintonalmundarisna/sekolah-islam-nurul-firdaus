@@ -130,19 +130,19 @@
                 <div class="rounded-lg shadow-lg bg-primary rotate-2">
                     <div class="p-6 bg-white rounded-lg shadow-lg -rotate-2">
                         <div class="w-full mx-auto mt-4">
-                            <h1 class="text-2xl font-bold text-start lg:text-3xl text-primary font-outfit mb-4">Program dan Kurikulum</h1>
+                            <h1 class="mb-4 text-2xl font-bold text-start lg:text-3xl text-primary font-outfit">Program dan Kurikulum</h1>
                             <ul class="text-base text-start text-neutral font-outfit">
-                                <li><i class="fa-solid fa-check mr-2 text-yellow-300"></i> Kurikulum Islami</li>
-                                <li><i class="fa-solid fa-check mr-2 text-yellow-300"></i> Kegiatan Belajar Sambil Bermain</li>
-                                <li><i class="fa-solid fa-check mr-2 text-yellow-300"></i> Outing Class</li>
-                                <li><i class="fa-solid fa-check mr-2 text-yellow-300"></i> Parenting Class</li>
+                                <li><i class="mr-2 text-yellow-300 fa-solid fa-check"></i> Kurikulum Islami</li>
+                                <li><i class="mr-2 text-yellow-300 fa-solid fa-check"></i> Kegiatan Belajar Sambil Bermain</li>
+                                <li><i class="mr-2 text-yellow-300 fa-solid fa-check"></i> Outing Class</li>
+                                <li><i class="mr-2 text-yellow-300 fa-solid fa-check"></i> Parenting Class</li>
                             </ul>
                         </div>
                     </div>
                 </div>
               </div>
               <div class="w-full lg:w-1/2">
-                <img src="/assets/image-kurikulum.png" alt="kurikulum" class="object-cover mx-auto bg-center bg-no-repeat w-9/12">
+                <img src="/assets/image-kurikulum.png" alt="kurikulum" class="object-cover w-9/12 mx-auto bg-center bg-no-repeat">
               </div>
             </div>
         </div>
@@ -164,7 +164,7 @@
             </div>
             <div class="w-full lg:w-1/2">
                 <div class="rounded-lg shadow-lg bg-primary rotate-2">
-                    <div class="p-6 rounded-lg shadow-lg bg-white -rotate-2">
+                    <div class="p-6 bg-white rounded-lg shadow-lg -rotate-2">
                         <h3 class="mb-3 text-xl font-bold text-accent font-outfit lg:text-left lg:mt-0">SAMBUTAN KEPALA SEKOLAH <br> <span class="text-primary">ISLAM</span> <span class="text-accent">NURUL</span> <span class="text-secondary">FIRDAUS</span></h3>
                         <p class="mb-3 font-bold text-primary">Syukron Hidayatullah, S.Pd.</p>
                         <p class="text-base leading-relaxed text-justify text-neutral font-outfit">Bismillahirrohmanirrohiim…</p>
@@ -172,7 +172,7 @@
                         <p class="mb-3 text-base leading-relaxed text-justify text-neutral font-outfit">Selamat datang di Website sekolah kami SD Islam Nurul Firdaus yang saya tujukan untuk seluruh unsur pimpinan, guru, karyawan dan siswa serta khalayak umum.</p>
                         <p class="mb-3 text-base leading-relaxed text-justify text-neutral font-outfit">Alhamdulillahi rabbil ‘alamiin, puji syukur marilah kita panjatkan kepada Tuhan Yang Maha Esa yang telah memberikan limpahan rahmat, nikmat, dan karuniaNya sehingga saya mampu menuliskan kata sambutan Kepala Sekolah dalam rangka penerbitan webs...</p>
                         <div class="mt-6">
-                            <a href="/sd/sambutanKepsek/sambutan-kepsek" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="/tk/sambutanKepsek/sambutan-kepsek" class="rounded-tl-xl md:rounded-tl-3xl md:rounded-br-3xl rounded-br-xl btn lg:btn-md font-outfit bg-accent text-background hover:bg-accent">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
@@ -193,7 +193,7 @@
         <div class="flex flex-col-reverse items-center justify-center gap-10 lg:flex-row">
           <div class="w-full lg:w-1/2">
             <div class="rounded-lg shadow-lg bg-primary rotate-2">
-                <div class="p-6 rounded-lg shadow-lg bg-white -rotate-2">
+                <div class="p-6 bg-white rounded-lg shadow-lg -rotate-2">
                     <p class="text-base leading-relaxed text-justify text-neutral font-outfit">
                         Islam Nurul Firdaus merupakan salah satu lembaga pendidikan Tingkat Sekolah Dasar Islam yang berada di bawah naungan Dinas Pendidikan Kota Bekasi. Terletak di Komplek Puri Idaman Jl. Bintara Jaya Raya No. 354 Kel. Bintara Jaya Kec. Bekasi Barat Kota Bekasi. Berdiri sejak tahun 2010 dan telah menghasilkan lulusan berkarakter religius menggunakan kurikulum Diknas, Kurikulum Agama Islam, dan muatan lokal. Sekolah ini menanamkan nilai berbasis karakter dan kreativitas yaitu “Three Best Education; Best Character, Best Moeslem, Best Achievement”, sehingga sekolah ini menjadi pilihan yang tepat untuk  mempersiapkan generasi yang merindukan surga dan siap memimpin dunia sejak dini.
                     </p>

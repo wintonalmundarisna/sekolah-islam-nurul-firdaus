@@ -115,10 +115,10 @@
           <li><a href="/sd/gallery/gallery" class="font-outfit text-secondary">Gallery</a></li>
           <li>
             <details>
-              <summary class="font-outfit text-secondary">PPDB</summary>
+              <summary class="font-outfit text-secondary">SPMB</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
                 <li><a href="/sd/ppdb/informasi" class="font-outfit text-secondary">Informasi</a></li>
-                <li><a href="/ppdb-online" class="font-outfit text-secondary">PPDB Online</a></li>
+                <li><a href="/ppdb-online" class="font-outfit text-secondary">SPMB Online</a></li>
                 <li><a href="/sd/ppdb/pengumuman" class="font-outfit text-secondary">Pengumuman</a></li>
               </ul>
             </details>
@@ -126,10 +126,10 @@
         </ul>
       </div>
       {{-- mobile --}}
-      <a class="lg:hidden"><img src="../../assets/logo-new.png" alt="Logo" width="150"></a>
+      <a href="/sd/beranda/beranda" class="lg:hidden"><img src="../../assets/logo-new.png" alt="Logo" width="150"></a>
       {{-- desktop --}}
       <div class="hidden navbar-center lg:flex">
-        <a class="text-xl"><img src="../../assets/logo-new.png" alt="Logo" width="150"></a>
+        <a href="/sd/beranda/beranda" class="text-xl"><img src="../../assets/logo-new.png" alt="Logo" width="150"></a>
         <ul class="px-1 font-semibold menu menu-horizontal">
           <li><a href="/sd/beranda/beranda" class="font-outfit text-secondary">Beranda</a></li>
           <li>
@@ -164,7 +164,7 @@
                     </ul>
                   </details>
                 </li>
-                <li><a href="/sd/programsekolah/program-semester" class="font-outfit text-secondary">Winton
+                <li><a href="/sd/programsekolah/program-semester" class="font-outfit text-secondary">Program Semester
                 </a></li>
                 <li><a href="/sd/programsekolah/ekskul" class="font-outfit text-secondary">Ekskul</a></li>
               </ul>
@@ -216,10 +216,10 @@
           <li><a href="/sd/gallery/gallery" class="font-outfit text-secondary">Gallery</a></li>
           <li>
             <details>
-              <summary class="font-outfit text-secondary">PPDB</summary>
+              <summary class="font-outfit text-secondary">SPMB</summary>
               <ul class="menu dropdown-content bg-background rounded-box z-[1] w-64 p-2 shadow">
                 <li><a href="/sd/ppdb/informasi" class="font-outfit text-secondary">Informasi</a></li>
-                <li><a href="/ppdb-online" class="font-outfit text-secondary">PPDB Online</a></li>
+                <li><a href="/ppdb-online" class="font-outfit text-secondary">SPMB Online</a></li>
                 <li><a href="/sd/ppdb/pengumuman" class="font-outfit text-secondary">Pengumuman</a></li>
               </ul>
             </details>

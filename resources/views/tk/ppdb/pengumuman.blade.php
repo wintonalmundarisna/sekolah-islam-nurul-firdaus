@@ -48,12 +48,12 @@
             <div class="grid w-full grid-cols-1 mx-auto gap-y-10 lg:max-w-screen-lg">
                 <div class="rounded-lg shadow-lg bg-primary rotate-2">
                     <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
-                            <h5 class="mb-4 text-2xl font-semibold tracking-tight text-center text-primary font-outfit">PENGUMUMAN PPDB TAHUN AJARAN 2024-2025</h5>
+                            <h5 class="mb-4 text-2xl font-semibold tracking-tight text-center text-primary font-outfit">PENGUMUMAN SPMB TAHUN AJARAN 2024-2025</h5>
                             <p class="mb-3 text-base font-bold leading-relaxed text-neutral font-outfit text-start">
                                 <i>Assalaamu‘alaikum Warahmatullahi Wabarakaatuh</i>
                             </p>
                             <p class="mb-3 text-base leading-relaxed text-justify text-neutral font-outfit">Alhamdulillah segala puji hanya milik Allah SWT. Shalawat dan salam selalu tercurahkan kepada utusan dan hamba Allah yaitu Nabi Muhammad SAW.</p>
-                            <p class="mb-3 text-base leading-relaxed text-justify text-neutral font-outfit">Panitia Penerimaan Peserta Didik Baru (PPDB) Sekolah Dasar Islam Terpadu SD ISLAM NURUL FIRDAUS Tahun Ajaran 2024-2025, berdasarkan hasil Tes Kemampuan Dasar, Tes Kematangan Belajar dan Wawancara Orang Tua/Wali dengan sekolah yang diselenggarakan pada setiap periode pendaftaran menghasilkan keputusan sebagai berikut :</p>
+                            <p class="mb-3 text-base leading-relaxed text-justify text-neutral font-outfit">Panitia Sistem Penerimaan Murid Baru (SPMB) Sekolah Dasar Islam Terpadu SD ISLAM NURUL FIRDAUS Tahun Ajaran 2024-2025, berdasarkan hasil Tes Kemampuan Dasar, Tes Kematangan Belajar dan Wawancara Orang Tua/Wali dengan sekolah yang diselenggarakan pada setiap periode pendaftaran menghasilkan keputusan sebagai berikut :</p>
                             <div class="space-y-3">
                                 @php
                                     $count = 1;
@@ -77,7 +77,7 @@
                                 @endforeach
                             </div>
                             <p class="mt-3 mb-3 text-base leading-relaxed text-justify text-neutral font-outfit">
-                                Keputusan Panitia PPDB dan Dewan Guru SD ISLAM NURUL FIRDAUS ini tidak dapat diganggu gugat.
+                                Keputusan Panitia SPMB dan Dewan Guru SD ISLAM NURUL FIRDAUS ini tidak dapat diganggu gugat.
                             </p>
                             <p class="mb-3 text-base leading-relaxed text-justify text-neutral font-outfit">Demikian pengumuman kelulusan ini kami sampaikan, untuk dapat di maklumi.</p>
                             <p class="mb-3 text-base leading-relaxed text-justify text-neutral font-outfit">Terimakasih, alhamdulillah jaza kumullahu khoiro</p>

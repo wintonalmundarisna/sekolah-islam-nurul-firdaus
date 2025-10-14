@@ -46,20 +46,27 @@
 
         <div class="w-full px-4 mt-10 md:px-10 lg:px-20">
             {{-- grid --}}
-            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {{-- card --}}
                 @foreach ($data as $d)
                     <div class="w-full rounded-lg shadow-lg bg-secondary rotate-2">
                         <div class="rounded-lg bg-background -rotate-2">
                             <div class="overflow-hidden rounded-md">
-                                <a class="flex items-center justify-center cursor-default bg-cover bg-no-repeat bg-center overflow-hidden h-[200px]">
-                                @if (@isset($d->foto))
-                                    <img class="w-auto overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg h-44" src="{{ asset('storage/'.$d->foto) }}" alt="info-guru"/>
-                                @else
-                                    <img src="{{ asset('assets/default-teacher.jpg') }}"
-                                    class="w-auto overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg h-44" alt="foto-guru">
-                                @endif
-                                </a>
+                                <div class="flex items-center justify-center h-[250px] overflow-hidden bg-center bg-no-repeat bg-cover cursor-default">
+                                    @if (@isset($d->foto))
+                                    <img
+                                        src="{{ asset('storage/'.$d->foto) }}"
+                                        alt="foto-guru"
+                                        class="object-cover object-center w-full h-full"
+                                    />
+                                    @else
+                                    <img
+                                        src="{{ asset('assets/default-teacher.jpg') }}"
+                                        alt="default-foto-guru"
+                                        class="object-cover object-center w-full h-full"
+                                    />
+                                    @endif
+                                </div>
                             </div>
                             <div class="p-3">
                                 <div class="flex items-center justify-between">

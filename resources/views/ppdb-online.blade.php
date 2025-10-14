@@ -47,7 +47,7 @@
             <div class="w-full px-4 md:px-10 lg:px-20">
                 <div class="flex flex-col items-center justify-center gap-3 pb-10">
                     <h1 class="text-2xl font-bold lg:text-4xl text-primary font-outfit">ISLAM <span class="text-accent">NURUL</span> <span class="text-secondary">FIRDAUS</span></h1>
-                    <h3 class="text-xl font-semibold text-center lg:text-2xl text-secondary font-outfit">Pedaftaran Online PPDB</h3>
+                    <h3 class="text-xl font-semibold text-center lg:text-2xl text-secondary font-outfit">Pedaftaran Online SPMB</h3>
                 </div>
             </div>
         </div>

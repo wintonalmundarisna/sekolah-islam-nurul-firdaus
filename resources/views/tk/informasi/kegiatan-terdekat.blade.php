@@ -50,8 +50,8 @@
                 @foreach ($data as $d)
                 <div class="w-full rounded-lg shadow-lg bg-secondary rotate-2">
                 <div class="p-4 rounded-lg bg-background -rotate-2">
-                    <a class="relative flex items-center justify-center">
-                        <img class="object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg h-44" src="{{ asset('storage/'. $d->foto_kegiatan) }}" alt="foto-ujian"/>
+                    <a class="relative flex items-center justify-center cursor-default bg-cover bg-no-repeat bg-center overflow-hidden h-[250px] rounded-lg">
+                        <img class="object-cover w-full h-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg" src="{{ asset('storage/'. $d->foto_kegiatan) }}" alt="foto-ujian"/>
                     </a>
                     <h3 class="mt-3 text-sm font-bold tracking-tight md:text-lg text-secondary font-outfit ">{{ $d->nama_kegiatan }}</h3>
                     <p class="text-sm text-neutral font-outfit">{{ $d->tanggal_kegiatan }}</p>

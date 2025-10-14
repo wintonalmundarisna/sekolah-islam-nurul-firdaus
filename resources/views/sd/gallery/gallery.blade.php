@@ -148,12 +148,12 @@
         @endif
 
         <div class="px-4 md:px-10 lg:px-20">
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($data as $d)
                     {{-- card all --}}
                     <div class="w-full rounded-lg shadow-lg bg-secondary rotate-2" data-category="filed-trip">
                         <div class="p-4 rounded-lg bg-background -rotate-2">
-                            <a class="relative flex items-center justify-center object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg cursor-default h-44">
+                            <a class="relative flex items-center justify-center object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg cursor-default h-[250px]">
                                 {{-- Cek apakah file adalah gambar atau video --}}
                                 @php
                                     $fileExtension = pathinfo($d->dokumentasi, PATHINFO_EXTENSION);
@@ -162,12 +162,12 @@
                                 @endphp
                                 @if ($isImage)
                                     {{-- Jika file adalah gambar --}}
-                                    <img class="object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg h-44"
+                                    <img class="object-cover w-full h-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg"
                                         src="{{ asset('storage/' . $d->dokumentasi) }}"
                                         alt="foto {{ $d->judul }}" />
                                 @elseif ($isVideo)
                                     {{-- Jika file adalah video --}}
-                                    <video class="object-cover w-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg h-44" controls>
+                                    <video class="object-cover w-full h-full overflow-hidden bg-center bg-no-repeat bg-cover rounded-lg" controls>
                                         <source src="{{ asset('storage/' . $d->dokumentasi) }}" type="video/{{ $fileExtension }}">
                                         Your browser does not support the video tag.
                                     </video>
