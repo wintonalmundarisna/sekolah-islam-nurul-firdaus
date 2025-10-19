@@ -23,11 +23,11 @@ class SkPpdbSmpResource extends Resource
     protected static ?string $model = SkPpdbSmp::class;
 
     protected static ?string $slug = 'sk-ppdb-smp';
-    protected static ?string $label = 'Data SK PPDB';
-    protected static ?string $navigationLabel = 'SK PPDB';
-    protected static ?int $navigationSort = 1;
+    protected static ?string $label = 'Pengumuman SPMB';
+    protected static ?string $navigationLabel = 'Pengumuman';
+    protected static ?int $navigationSort = 3;
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
-    protected static ?string $navigationGroup = 'PPDB SMP';
+    protected static ?string $navigationGroup = 'SPMB SMP';
     protected static ?string $panel = 'Guru';
 
     public static function form(Form $form): Form

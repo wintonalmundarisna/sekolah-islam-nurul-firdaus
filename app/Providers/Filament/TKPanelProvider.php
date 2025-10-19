@@ -77,7 +77,7 @@ class TKPanelProvider extends PanelProvider
                 'Kesiswaan TK',
                 'Informasi TK',
                 'Galeri TK',
-                'PPDB TK',
+                'SPMB TK',
                 'Pindah Panel',
                 // 'Peserta Didik',
             ])

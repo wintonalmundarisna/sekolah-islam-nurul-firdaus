@@ -20,6 +20,7 @@ use App\Models\KelasSmp;
 use App\Observers\KelasTkObserver;
 use App\Observers\KelasObserver;
 use App\Observers\KelasSmpObserver;
+// use Illuminate\Database\Eloquent\Model;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -36,6 +37,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+
+        // cek n+1 dengan mencegah lazy loading penyebab n+1
+        // Model::preventLazyLoading(! $this->app->isProduction());
 
         // untuk hitung jumlah_siswa pada kelasTk
         PesertaDidikTk::observe(PesertaDidikTkObserver::class);

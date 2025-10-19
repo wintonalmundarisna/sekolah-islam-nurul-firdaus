@@ -138,82 +138,46 @@
         <div class="w-full px-4 md:px-10 lg:px-20">
             {{-- grid --}}
             <div class="grid grid-cols-1 gap-5 mt-4 lg:mt-8 md:grid-cols-2 lg:grid-cols-3">
-                {{-- card-1 --}}
-                <div class="rounded-lg shadow-lg bg-accent rotate-2">
-                    <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
-                        <h5 class="mb-2 text-xl font-bold tracking-tight lg:text-2xl text-accent font-outfit">Jumlah Ruang Belajar</h5>
-                        <div class="flex items-center justify-between w-full gap-5">
-                            <h5 class="font-bold tracking-tight text-7xl text-accent font-outfit">{{ $ruang_belajar }}</h5>
-                            <img src="/assets/illustrasi_04.png" alt="illustrasi" class="w-24">
+                @foreach ($fasilitas as $item)
+                    @if ($item->id % 2 == 0)
+                        <div class="rounded-lg shadow-lg bg-accent rotate-2">
+                            <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
+                                <h5 class="mb-2 text-xl font-bold tracking-tight lg:text-2xl text-accent font-outfit">
+                                    Jumlah {{ $item->nama_fasilitas }}</h5>
+                                <div class="flex items-center justify-between w-full gap-5">
+                                    <h5 class="font-bold tracking-tight text-7xl text-accent font-outfit">
+                                        {{ $item->jumlah }}</h5>
+                                    <img src="/assets/illustrasi_04.png" alt="illustrasi" class="w-24">
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-
-                {{-- card-2 --}}
-                <div class="rounded-lg shadow-lg bg-secondary rotate-2">
-                    <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
-                        <h5 class="mb-2 text-xl font-bold tracking-tight lg:text-2xl text-secondary font-outfit">Jumlah Ruang Guru</h5>
-                        <div class="flex items-center justify-between w-full gap-5">
-                            <h5 class="font-bold tracking-tight text-7xl text-secondary font-outfit">{{ $ruang_guru }}</h5>
-                            <img src="/assets/illustrasi_04.png" alt="illustrasi" class="w-24">
+                    {{-- @elseif ($item->id % 3 == 0)
+                        <div class="rounded-lg shadow-lg bg-secondary rotate-2">
+                            <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
+                                <h5
+                                    class="mb-2 text-xl font-bold tracking-tight lg:text-2xl text-secondary font-outfit">
+                                    Jumlah {{ $item->nama_fasilitas }}</h5>
+                                <div class="flex items-center justify-between w-full gap-5">
+                                    <h5 class="font-bold tracking-tight text-7xl text-secondary font-outfit">
+                                        {{ $item->jumlah }}</h5>
+                                    <img src="/assets/illustrasi_04.png" alt="illustrasi" class="w-24">
+                                </div>
+                            </div>
+                        </div> --}}
+                    @else
+                        <div class="rounded-lg shadow-lg bg-primary rotate-2">
+                            <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
+                                <h5 class="mb-2 text-xl font-bold tracking-tight lg:text-2xl text-primary font-outfit">
+                                    Jumlah {{ $item->nama_fasilitas }}</h5>
+                                <div class="flex items-center justify-between w-full gap-5">
+                                    <h5 class="font-bold tracking-tight text-7xl text-primary font-outfit">
+                                        {{ $item->jumlah }}</h5>
+                                    <img src="/assets/illustrasi_04.png" alt="illustrasi" class="w-24">
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-
-                {{-- card-3 --}}
-                <div class="rounded-lg shadow-lg bg-primary rotate-2">
-                    <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
-                        <h5 class="mb-2 text-xl font-bold tracking-tight lg:text-2xl text-primary font-outfit">Jumlah Ruang Perpustakaan</h5>
-                        <div class="flex items-center justify-between w-full gap-5">
-                            <h5 class="font-bold tracking-tight text-7xl text-primary font-outfit">{{ $ruang_perpus }}</h5>
-                            <img src="/assets/illustrasi_04.png" alt="illustrasi" class="w-24">
-                        </div>
-                    </div>
-                </div>
-
-                {{-- card-4 --}}
-                <div class="rounded-lg shadow-lg bg-secondary rotate-2">
-                    <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
-                        <h5 class="mb-2 text-xl font-bold tracking-tight lg:text-2xl text-secondary font-outfit">Jumlah Ruang Kepala Sekolah</h5>
-                        <div class="flex items-center justify-between w-full gap-5">
-                            <h5 class="font-bold tracking-tight text-7xl text-secondary font-outfit">{{ $ruang_kepala_sekolah }}</h5>
-                            <img src="/assets/illustrasi_04.png" alt="illustrasi" class="w-24">
-                        </div>
-                    </div>
-                </div>
-
-                {{-- card-5 --}}
-                <div class="rounded-lg shadow-lg bg-accent rotate-2">
-                    <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
-                        <h5 class="mb-2 text-xl font-bold tracking-tight lg:text-2xl text-accent font-outfit">Jumlah Ruang UKS</h5>
-                        <div class="flex items-center justify-between w-full gap-5">
-                            <h5 class="font-bold tracking-tight text-7xl text-accent font-outfit">{{ $ruang_uks }}</h5>
-                            <img src="/assets/illustrasi_04.png" alt="illustrasi" class="w-24">
-                        </div>
-                    </div>
-                </div>
-
-                {{-- card-6 --}}
-                <div class="rounded-lg shadow-lg bg-primary rotate-2">
-                    <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
-                        <h5 class="mb-2 text-xl font-bold tracking-tight lg:text-2xl text-primary font-outfit">Jumlah Ruang Kamar Mandi</h5>
-                        <div class="flex items-center justify-between w-full gap-5">
-                            <h5 class="font-bold tracking-tight text-7xl text-primary font-outfit">{{ $ruang_kamar_mandi }}</h5>
-                            <img src="/assets/illustrasi_04.png" alt="illustrasi" class="w-24">
-                        </div>
-                    </div>
-                </div>
-
-                {{-- card-7 --}}
-                <div class="rounded-lg shadow-lg bg-accent rotate-2">
-                    <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
-                        <h5 class="mb-2 text-xl font-bold tracking-tight lg:text-2xl text-accent font-outfit">Total Jumlah Ruangan</h5>
-                        <div class="flex items-center justify-between w-full gap-5">
-                            <h5 class="font-bold tracking-tight text-7xl text-accent font-outfit">{{ $total_ruangan }}</h5>
-                            <img src="/assets/illustrasi_04.png" alt="illustrasi" class="w-24">
-                        </div>
-                    </div>
-                </div>
+                    @endif
+                @endforeach
             </div>
         </div>
         {{-- data ruangan --}}

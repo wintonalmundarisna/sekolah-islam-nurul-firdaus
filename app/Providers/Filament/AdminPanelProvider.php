@@ -80,7 +80,7 @@ class AdminPanelProvider extends PanelProvider
                 'Kesiswaan SD',
                 'Informasi SD',
                 'Galeri SD',
-                'PPDB SD',
+                'SPMB SD',
                 'Pindah Panel',
                 // 'Peserta Didik',
             ])

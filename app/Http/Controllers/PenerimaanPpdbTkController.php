@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\PenerimaanPpdbTk;
+use App\Models\InformasiPpdbTk;
 use Illuminate\Support\Str;
 use Illuminate\Http\UploadedFile;
 
@@ -12,7 +13,13 @@ class PenerimaanPpdbTkController extends Controller
     //
     public function index()
     {
-        return view('tk.ppdb.form-online');
+        $informasi = InformasiPpdbTk::where('judul_informasi', 'Pembukaan SPMB')->first();
+
+        if ($informasi && $informasi->is_active == 1) {
+            return view('tk.ppdb.form-online');
+        } else {
+            return abort(503, 'SPMB Ditutup');
+        }
     }
 
     /**
@@ -100,20 +107,20 @@ class PenerimaanPpdbTkController extends Controller
             }
         }
 
-        // menambahkan @ ada no hp
-        // Tambahin prefix '@ ' kalau fieldnya ada
+        // menambahkan ' pada no hp
+        // Tambahin prefix '' ' kalau fieldnya ada
         foreach (['hp-ayah', 'hp-ibu', 'hp-wali'] as $field) {
             if (!empty($validated[$field])) {
-                // Pastikan tidak double @
+                // Pastikan tidak double '
                 $validated[$field] = ltrim($validated[$field]);
-                if (!Str::startsWith($validated[$field], '@')) {
-                    $validated[$field] = '@ ' . $validated[$field];
+                if (!Str::startsWith($validated[$field], "'")) {
+                    $validated[$field] = "' " . $validated[$field];
                 }
             }
         }
 
         // Simpan ke database
         PenerimaanPpdbTk::create($validated);
-        return redirect()->route('form-online.index')->with('success', 'Peserta berhasil mendaftar!');
+        return redirect()->route('form-online.tk.index')->with('success', 'Peserta berhasil mendaftar!');
     }
 }

@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Section;
 use Filament\Tables\Columns\ToggleColumn;
 use Illuminate\Support\Facades\DB;
@@ -26,9 +27,9 @@ class InformasiPpdbTkResource extends Resource
     protected static ?string $slug = 'informasi-ppdb-tk';
     protected static ?string $label = 'Data Informasi';
     protected static ?string $navigationLabel = 'Informasi';
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
     protected static ?string $navigationIcon = 'heroicon-o-information-circle';
-    protected static ?string $navigationGroup = 'PPDB TK';
+    protected static ?string $navigationGroup = 'SPMB TK';
     protected static ?string $panel = 'Informasi';
 
     public static function form(Form $form): Form
@@ -37,10 +38,13 @@ class InformasiPpdbTkResource extends Resource
             ->schema([
                 Section::make()
                     ->schema([
-                        TextInput::make('judul_informasi')
-                            ->required()
+                        Select::make('judul_informasi')
+                            ->options([
+                                'Pembukaan SPMB' => 'Pembukaan SPMB',
+                                'Penutupan SPMB' => 'Penutupan SPMB',
+                            ])
                             ->label('Judul Informasi')
-                            ->maxLength(100),
+                            ->required(),
                         RichEditor::make('isi_informasi')
                             ->label('Isi Informasi')
                             ->required()
@@ -49,7 +53,6 @@ class InformasiPpdbTkResource extends Resource
                                 'required' => 'Kolom harus diisi !'
                             ])
                             ->disableToolbarButtons(['attachFiles', 'link', 'blockquote', 'codeBlock', 'h2', 'h3', 'bulletList', 'orderedList', 'italic', 'strike', 'underline', 'bold']),
-
                         Toggle::make('is_active')
                             ->hidden()
                             ->default(false),

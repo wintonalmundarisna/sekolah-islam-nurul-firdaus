@@ -77,7 +77,7 @@ class SmpPanelProvider extends PanelProvider
                 'Kesiswaan SMP',
                 'Informasi SMP',
                 'Galeri SMP',
-                'PPDB SMP',
+                'SPMB SMP',
                 'Pindah Panel',
                 // 'Peserta Didik',
             ])

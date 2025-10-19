@@ -18,16 +18,15 @@ use Filament\Forms\Components\Section;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Illuminate\Support\Str;
 
-
 class SkPenerimaanPpdbResource extends Resource
 {
     protected static ?string $model = SkPenerimaanPpdb::class;
     protected static ?string $slug = 'sk-penerimaan-ppdb';
-    protected static ?string $label = 'Data SK PPDB';
-    protected static ?string $navigationLabel = 'SK PPDB';
-    protected static ?int $navigationSort = 1;
+    protected static ?string $label = 'Pengumuman SPMB';
+    protected static ?string $navigationLabel = 'Pengumuman';
+    protected static ?int $navigationSort = 3;
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
-    protected static ?string $navigationGroup = 'PPDB SD';
+    protected static ?string $navigationGroup = 'SPMB SD';
     protected static ?string $panel = 'Guru';
 
     public static function form(Form $form): Form

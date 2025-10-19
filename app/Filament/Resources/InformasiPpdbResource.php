@@ -18,6 +18,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\Section;
 use Filament\Tables\Columns\ToggleColumn;
 use Illuminate\Support\Facades\DB;
+use Filament\Forms\Components\Select;
 
 class InformasiPpdbResource extends Resource
 {
@@ -26,9 +27,9 @@ class InformasiPpdbResource extends Resource
     protected static ?string $slug = 'informasi-ppdb';
     protected static ?string $label = 'Data Informasi';
     protected static ?string $navigationLabel = 'Informasi';
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
     protected static ?string $navigationIcon = 'heroicon-o-information-circle';
-    protected static ?string $navigationGroup = 'PPDB SD';
+    protected static ?string $navigationGroup = 'SPMB SD';
     protected static ?string $panel = 'Informasi';
 
     public static function form(Form $form): Form
@@ -37,10 +38,13 @@ class InformasiPpdbResource extends Resource
             ->schema([
                 Section::make()
                     ->schema([
-                        TextInput::make('judul_informasi')
-                            ->required()
+                        Select::make('judul_informasi')
+                            ->options([
+                                'Pembukaan SPMB' => 'Pembukaan SPMB',
+                                'Penutupan SPMB' => 'Penutupan SPMB',
+                            ])
                             ->label('Judul Informasi')
-                            ->maxLength(100),
+                            ->required(),
                         RichEditor::make('isi_informasi')
                             ->label('Isi Informasi')
                             ->required()

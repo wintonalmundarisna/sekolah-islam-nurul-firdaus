@@ -85,8 +85,7 @@
                                 </td>
                                 <td class="px-6 py-4">
                                     @if (@isset($d->foto))
-                                        {{-- <img src="{{ asset('private/' . $d->foto) }}" --}}
-                                        {{-- class="w-16 max-w-full max-h-full md:w-32" alt="foto-siswa"> --}}
+                                        {{-- <img src="{{ asset('private/' . $d->foto) }}" class="w-16 max-w-full max-h-full md:w-32" alt="foto-siswa"> --}}
 
                                         <img src="{{ url('/tk/kesiswaan/daftar-peserta-didik?foto=' . $d->foto) }}"
                                             alt="Foto {{ $d->nama }}" class="w-16 max-w-full max-h-full md:w-32">

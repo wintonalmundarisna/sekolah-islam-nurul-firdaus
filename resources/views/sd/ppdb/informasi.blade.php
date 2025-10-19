@@ -47,18 +47,29 @@
             {{-- informasi ppdb --}}
             <div class="grid w-full grid-cols-1 mx-auto gap-y-10 lg:max-w-screen-lg">
                 {{-- card --}}
-                <div class="rounded-lg shadow-lg bg-primary rotate-2">
-                    <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
-                        @foreach ($data as $d)
-                            @if ($d->is_active)
-                            <h5 class="mb-4 text-2xl font-bold tracking-tight text-center text-primary font-outfit">{{ $d->judul_informasi }}</h5>
-                            <p class="text-base leading-relaxed text-justify text-neutral font-outfit">
-                                {!! $d->isi_informasi !!}
-                            </p>
-                            @endif
-                        @endforeach
-                    </div>
-                </div>
+                @foreach ($data as $d)
+                    @if ($d->judul_informasi == "Pembukaan SPMB")
+                        <div class="rounded-lg shadow-lg bg-primary rotate-2">
+                            <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
+                                <h5 class="mb-4 text-2xl font-bold tracking-tight text-center text-primary font-outfit">
+                                    {{ $d->judul_informasi }}</h5>
+                                <p class="text-base leading-relaxed text-justify text-neutral font-outfit">
+                                    {!! $d->isi_informasi !!}
+                                </p>
+                            </div>
+                        </div>
+                    @else
+                        <div class="rounded-lg shadow-lg bg-accent rotate-2">
+                            <div class="p-6 rounded-lg shadow-lg bg-background -rotate-2">
+                                <h5 class="mb-4 text-2xl font-bold tracking-tight text-center text-accent font-outfit">
+                                    {{ $d->judul_informasi }}</h5>
+                                <p class="text-base leading-relaxed text-justify text-neutral font-outfit">
+                                    {!! $d->isi_informasi !!}
+                                </p>
+                            </div>
+                        </div>
+                    @endif
+                @endforeach
             </div>
             {{-- informasi ppdb --}}
         </div>

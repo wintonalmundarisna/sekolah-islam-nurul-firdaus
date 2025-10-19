@@ -90,7 +90,7 @@
                 <li><a href="/sd/kesiswaan/tata-tertib-peserta-didik" target="_blank" class="font-outfit text-secondary">Tata Tertib Peserta Didik</a></li>
                 <li><a href="/sd/kesiswaan/program-kesiswaan" class="font-outfit text-secondary">Program Kesiswaan</a></li>
                 <li><a href="/sd/kesiswaan/inpresik" class="font-outfit text-secondary">Inpresik (Informasi Prestasi Peserta Didik)</a></li>
-                <li><a href="/sd/kesiswaan/daftar-peserta-didik" class="font-outfit text-secondary">Daftar Peserta Didik</a></li>
+                <li><a href="{{ route('sd.kesiswaan.daftar-peserta-didik') }}" class="font-outfit text-secondary">Daftar Peserta Didik</a></li>
               </ul>
             </details>
           </li>
@@ -191,7 +191,7 @@
                 <li><a href="/sd/kesiswaan/tata-tertib-peserta-didik" class="font-outfit text-secondary">Tata Tertib Peserta Didik</a></li>
                 <li><a href="/sd/kesiswaan/program-kesiswaan" class="font-outfit text-secondary">Program Kesiswaan</a></li>
                 <li><a href="/sd/kesiswaan/inpresik" class="font-outfit text-secondary">Inpresik (Informasi Prestasi Peserta Didik)</a></li>
-                <li><a href="/sd/kesiswaan/daftar-peserta-didik" class="font-outfit text-secondary">Daftar Peserta Didik</a></li>
+                <li><a href="{{ route('sd.kesiswaan.daftar-peserta-didik') }}" class="font-outfit text-secondary">Daftar Peserta Didik</a></li>
               </ul>
             </details>
           </li>

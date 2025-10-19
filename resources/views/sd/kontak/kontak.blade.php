@@ -91,7 +91,7 @@
 
 <body>
     {{-- navbar --}}
-    @include('navbar.navbar')
+    @include('sd.navbar.navbar')
     {{-- navbar --}}
 
     <!-- Popup sukses -->

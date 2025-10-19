@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Form Online PPDB | ISLAM NURUL FIRDAUS</title>
+    <title>Form Online SPMB | ISLAM NURUL FIRDAUS</title>
 
     {{-- font outfit --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,67 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @vite('resources/css/app.css')
+
+    <style>
+        /* CSS untuk popup */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .popup-overlay.show {
+            display: block;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .popup.show {
+            display: block;
+        }
+
+        .popup h2 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+
+        .popup p {
+            color: #555;
+        }
+
+        .popup button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .popup button:hover {
+            background-color: #45a049;
+        }
+    </style>
 </head>
 
 <body>
@@ -50,7 +111,7 @@
         <div class="px-4 mt-10 md:px-10 lg:px-20">
             {{-- form online ppdb --}}
             <div class="w-full mx-auto lg:max-w-screen-lg">
-                <form action="/sd/ppdb/form-online" method="post" enctype="multipart/form-data">
+                <form action="{{ route('form-online.sd.store') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div role="tablist" class="w-full overflow-x-auto tabs tabs-lifted flex-nowrap">
                         {{-- data peserta didik --}}
@@ -786,7 +847,38 @@
     @include('sd.footer.footer')
     {{-- footer --}}
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {{-- sukses --}}
+     <!-- Popup sukses -->
+     <div class="popup-overlay" id="popup-overlay"></div>
+     <div class="popup" id="popup">
+         <h2>Sukses!</h2>
+         <p>Pendaftaran Berhasil</p> <button onclick="closePopup()">Tutup</button>
+     </div>
+ 
+     @if (session('success'))
+         <script>
+             document.addEventListener('DOMContentLoaded', function() {
+                 showPopup();
+             });
+         </script>
+     @endif
+    {{-- sukses --}}
+
+    <script>
+        // JavaScript untuk mengontrol popup
+        function showPopup() {
+            document.getElementById('popup').classList.add('show');
+            document.getElementById('popup-overlay').classList.add('show');
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('show');
+            document.getElementById('popup-overlay').classList.remove('show');
+        }
+    </script>
+
+    {{-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
         @if (session('success'))
@@ -812,7 +904,7 @@
                 timerProgressBar: true
             });
         @endif
-    </script>
+    </script> --}}
 
 </body>
 

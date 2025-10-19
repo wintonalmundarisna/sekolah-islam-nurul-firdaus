@@ -42,10 +42,10 @@ class PenerimaanPpdbTkResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-list';
     protected static ?string $slug = 'penerimaan-ppdb-tk';
-    protected static ?string $navigationLabel = 'Penerimaan PPDB';
-    protected static ?string $navigationGroup = 'PPDB TK';
-    protected static ?string $label = 'Data PPDB';
-    protected static ?int $navigationSort = 3;
+    protected static ?string $navigationLabel = 'SPMB Online';
+    protected static ?string $navigationGroup = 'SPMB TK';
+    protected static ?string $label = 'Data SPMB';
+    protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form
     {
@@ -467,7 +467,6 @@ class PenerimaanPpdbTkResource extends Resource
                             ->options(
                                 KelasTk::all()->pluck('rombel', 'rombel')
                             )
-                            ->required()
                             ->validationMessages([
                                 'required' => 'Kolom harus diisi !'
                             ])

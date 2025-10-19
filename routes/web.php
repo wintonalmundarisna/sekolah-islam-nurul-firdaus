@@ -5,8 +5,10 @@ use App\Models\FieldTrip;
 use App\Models\SkPenerimaanPpdb;
 use App\Models\Guru;
 use App\Models\Pesan;
+use App\Models\PesanTk;
 use App\Models\KalenderAkademik;
 use App\Models\InformasiPpdb;
+use App\Models\InformasiPpdbTk;
 use App\Models\TataTertib;
 use App\Models\Workshop;
 use App\Models\Parenting;
@@ -186,15 +188,19 @@ Route::get('/sd/kurikulum/kurikulum-kelas-6', function () {
 });
 
 Route::get('/sd/kurikulum/kalender-akademik', function () {
-    $data = KalenderAkademik::where('is_active', 1)->first();
-    // dd($data);
-    $filename = $data->kalender;
-    $path = storage_path('app/public/' . $filename);
+    if (!KalenderAkademik::where('is_active', 1)->exists()) {
+        return abort(404, 'File tidak ditemukan');
+    } else {
+        $data = KalenderAkademik::where('is_active', 1)->first();
+        $filename = $data->kalender;
 
-    return Response::make(file_get_contents($path), 200, [
-        'Content-Type' => 'application/pdf',
-        'Content-Disposition' => 'inline; filename="' . basename($path) . '"'
-    ]);
+        $path = storage_path('app/public/' . $filename);
+
+        return Response::make(file_get_contents($path), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="' . basename($path) . '"'
+        ]);
+    }
 });
 
 Route::get('/sd/kesiswaan/tata-tertib-peserta-didik', function () {
@@ -234,16 +240,31 @@ Route::get('/sd/kontak/kontak', function () {
 // PPDB
 Route::get('/sd/ppdb/informasi', function () {
     return view('sd.ppdb.informasi', [
-        'data' => InformasiPpdb::get()
+        'data' => InformasiPpdb::where('is_active', 1)->get()
     ]);
 });
 
-Route::resource('/sd/ppdb/form-online', PenerimaanPpdbController::class);
+// Route::resource('/sd/ppdb/form-online', PenerimaanPpdbController::class);
+Route::resource('/sd/ppdb/form-online', PenerimaanPpdbController::class)->names([
+    'index'  => 'form-online.sd.index',
+    'store'  => 'form-online.sd.store',
+    'create' => 'form-online.sd.create',
+    'show'   => 'form-online.sd.show',
+    'edit'   => 'form-online.sd.edit',
+    'update' => 'form-online.sd.update',
+    'destroy'=> 'form-online.sd.destroy',
+]);
 
 Route::get('/sd/ppdb/pengumuman', function () {
-    return view('sd.ppdb.pengumuman', [
-        'data' => SkPenerimaanPpdb::get()
-    ]);
+    $data = SkPenerimaanPpdb::all();
+
+    if($data->isEmpty()) {
+        return abort(503);
+    } else {
+        return view('sd.ppdb.pengumuman', [
+            'data' => $data
+        ]);
+    }
 });
 
 Route::get('/ppdb-online', function () {
@@ -252,10 +273,24 @@ Route::get('/ppdb-online', function () {
 // PPDB
 
 Route::get('/sd/kesiswaan/daftar-peserta-didik', function () {
-    return view('sd.kesiswaan.daftar-peserta-didik', [
-        'data' => PesertaDidik::get()
-    ]);
-});
+    if (request()->has('foto')) {
+        $filename = request()->get('foto');
+
+    //   Cegah double 'private/' di path
+        $relativePath = str_starts_with($filename, 'private/') ? $filename : 'private/' . $filename;
+        $fullPath = storage_path('app/' . $relativePath);
+
+        if (!file_exists($fullPath)) {
+            $fullPath = public_path('images/default.jpg');
+        }
+
+        $mimeType = mime_content_type($fullPath) ?: 'image/jpeg';
+        return response()->file($fullPath, ['Content-Type' => $mimeType]);
+    }
+
+    $data = \App\Models\PesertaDidik::get();
+    return view('sd.kesiswaan.daftar-peserta-didik', compact('data'));
+})->name('sd.kesiswaan.daftar-peserta-didik');
 
 Route::post('/sd/kontak/pesan', function (Request $request) {
     $data = [
@@ -365,15 +400,13 @@ Route::get('/tk/kurikulum/kurikulum-tk-b', function () {
 });
 
 Route::get('/tk/kurikulum/kalender-akademik', function () {
-    // dd(KalenderAkademikTk::where('is_active', 1));
     if (!KalenderAkademikTk::where('is_active', 1)->exists()) {
-        return view('tk.kalendertk.kalendertk');
+        return abort(404, 'File tidak ditemukan');
     } else {
         $data = KalenderAkademikTk::where('is_active', 1)->first();
-        // dd($data);
         $filename = $data->kalender;
-        $path = storage_path('app/public/' . $filename);
 
+        $path = storage_path('app/public/' . $filename);
 
         return Response::make(file_get_contents($path), 200, [
             'Content-Type' => 'application/pdf',
@@ -419,15 +452,42 @@ Route::get('/tk/kontak/kontak', function () {
 // PPDB
 Route::get('/tk/ppdb/informasi', function () {
     return view('tk.ppdb.informasi', [
-        'data' => InformasiPpdb::get()
+        'data' => InformasiPpdbTk::where('is_active', 1)->get()
     ]);
 });
 
-Route::resource('/tk/ppdb/form-online', PenerimaanPpdbTkController::class);
+// Route::resource('/tk/ppdb/form-online', PenerimaanPpdbTkController::class)->name('form-online.tk.index');
+Route::resource('/tk/ppdb/form-online', PenerimaanPpdbTkController::class)->names([
+    'index'  => 'form-online.tk.index',
+    'store'  => 'form-online.tk.store',
+    'create' => 'form-online.tk.create',
+    'show'   => 'form-online.tk.show',
+    'edit'   => 'form-online.tk.edit',
+    'update' => 'form-online.tk.update',
+    'destroy'=> 'form-online.tk.destroy',
+]);
+
 
 Route::get('/tk/ppdb/pengumuman', function () {
-    return view('tk.ppdb.pengumuman', [
-        'data' => SkPpdbTk::get()
+    $data = SkPpdbTk::all();
+
+    if($data->isEmpty()) {
+        return abort(503);
+    } else {
+        return view('tk.ppdb.pengumuman', [
+            'data' => $data
+        ]);
+    }
+})->name('tk.ppdb.pengumuman');
+
+Route::get('/show-pdf-tk/{id}', function (Request $request, $id) {
+    $data = SkPpdbTk::find($id);
+    $filename = $data->surat_keputusan;
+    $path = storage_path('app/public/' . $filename);
+
+    return Response::make(file_get_contents($path), 200, [
+        'Content-Type' => 'application/pdf',
+        'Content-Disposition' => 'inline; filename="' . basename($path) . '"'
     ]);
 });
 
@@ -437,10 +497,24 @@ Route::get('/ppdb-online', function () {
 // PPDB
 
 Route::get('/tk/kesiswaan/daftar-peserta-didik', function () {
-    return view('tk.kesiswaan.daftar-peserta-didik', [
-        'data' => PesertaDidikTk::get()
-    ]);
-});
+    if (request()->has('foto')) {
+        $filename = request()->get('foto');
+
+    //   Cegah double 'private/' di path
+        $relativePath = str_starts_with($filename, 'private/') ? $filename : 'private/' . $filename;
+        $fullPath = storage_path('app/' . $relativePath);
+
+        if (!file_exists($fullPath)) {
+            $fullPath = public_path('images/default.jpg');
+        }
+
+        $mimeType = mime_content_type($fullPath) ?: 'image/jpeg';
+        return response()->file($fullPath, ['Content-Type' => $mimeType]);
+    }
+    
+    $data = \App\Models\PesertaDidikTk::get();
+    return view('tk.kesiswaan.daftar-peserta-didik', compact('data'));
+})->name('tk.kesiswaan.daftar-peserta-didik');
 
 Route::post('/tk/kontak/pesan', function (Request $request) {
     $data = [
@@ -450,6 +524,26 @@ Route::post('/tk/kontak/pesan', function (Request $request) {
         'pesan' => $request['pesan'],
     ];
 
-    Pesan::create($data);
+    PesanTk::create($data);
     return redirect('/tk/kontak/kontak')->with('success', 'Pesan berhasil dikirimkan.');
 });
+
+Route::get('/preview/{jenis}/{filename}', function ($jenis, $filename) {
+    $folderMap = [
+        'foto' => 'private/foto-peserta-didik',
+        'ktp'  => 'private/ortu-peserta-didik',
+        'akte' => 'private/akte-peserta-didik',
+        'kk'   => 'private/kk-peserta-didik',
+    ];
+
+    if (!array_key_exists($jenis, $folderMap)) {
+        abort(404, 'Jenis file tidak dikenali');
+    }
+
+    $path = storage_path('app/' . $folderMap[$jenis] . '/' . $filename);
+    $fallback = public_path('assets/default-teacher.jpg');
+
+    return file_exists($path) && is_readable($path)
+        ? response()->file($path)
+        : response()->file($fallback);
+})->name('preview.gambar');
